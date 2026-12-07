@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="trueBannerTitle trueBannerDesc">
+  <title id="trueBannerTitle">TRUE</title>
+  <desc id="trueBannerDesc">Dark banner with a glowing ECG waveform and the text TRUE, a local-first Windows workspace for ECG and HRV, respiration, sleep, and drinking (lick) analysis.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#050A13"/>
+      <stop offset="0.55" stop-color="#08111F"/>
+      <stop offset="1" stop-color="#0B1A2B"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0C1A2B" stop-opacity="0.96"/>
+      <stop offset="1" stop-color="#081320" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0891B2"/>
+      <stop offset="0.45" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#67E8F9"/>
+    </linearGradient>
+    <radialGradient id="glowLeft" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#0E7490" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#0E7490" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRight" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#0891B2" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#0891B2" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#164E63" stroke-width="1" opacity="0.42"/>
+    </pattern>
+    <filter id="softGlow" x="-20%" y="-60%" width="140%" height="220%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="frame">
+      <rect width="1200" height="320" rx="24"/>
+    </clipPath>
+    <clipPath id="panelClip">
+      <rect x="650" y="48" width="500" height="224" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="320" fill="url(#bg)"/>
+    <circle cx="1180" cy="20" r="300" fill="url(#glowRight)"/>
+    <circle cx="560" cy="330" r="240" fill="url(#glowLeft)"/>
+    <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="23.25" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>
+
+    <g font-family="Segoe UI, Inter, Arial, sans-serif">
+      <rect x="64" y="56" width="38" height="3" rx="1.5" fill="#22D3EE"/>
+      <text x="64" y="88" fill="#67E8F9" font-size="13" font-weight="600" letter-spacing="3.2">WINDOWS DESKTOP · LOCAL-FIRST</text>
+      <text x="58" y="184" fill="#F8FAFC" font-size="96" font-weight="700" letter-spacing="16">TRUE</text>
+      <text x="64" y="222" fill="#CBD5E1" font-size="23">Physiological signal analysis, in one workspace.</text>
+      <text x="64" y="254" fill="#7DD3FC" font-size="13" font-weight="600" letter-spacing="1.7">ECG / HRV   ·   RESPIRATION   ·   SLEEP   ·   DRINKING (LICK)</text>
+      <text x="64" y="288" fill="#64748B" font-size="12" letter-spacing="0.6">No account · No cloud upload · No telemetry</text>
+    </g>
+
+    <g>
+      <rect x="650" y="48" width="500" height="224" rx="18" fill="url(#panel)" stroke="#164E63" stroke-width="1.2"/>
+      <g clip-path="url(#panelClip)">
+        <rect x="666" y="102" width="468" height="126" fill="url(#grid)" opacity="0.55"/>
+        <path d="M 666 165 H 704 L 712 165 L 720 165 L 727 139 L 735 191 L 743 109 L 753 199 L 761 159 L 770 165 H 812 L 822 149 L 832 177 L 840 165 H 884 L 896 137 L 906 193 L 916 155 L 926 165 H 970 L 980 147 L 990 179 L 998 165 H 1040 L 1050 151 L 1058 175 L 1066 165 H 1134" fill="none" stroke="url(#wave)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#softGlow)"/>
+        <circle cx="743" cy="109" r="4.2" fill="#A5F3FC" stroke="#0E7490" stroke-width="1.4"/>
+        <circle cx="906" cy="193" r="3.4" fill="#67E8F9" stroke="#0E7490" stroke-width="1.2"/>
+      </g>
+      <circle cx="678" cy="80" r="4" fill="#22D3EE"/>
+      <g font-family="Segoe UI, Inter, Arial, sans-serif">
+        <text x="692" y="85" fill="#67E8F9" font-size="12" font-weight="600" letter-spacing="2.1">SIGNAL REVIEW</text>
+        <text x="1130" y="85" fill="#64748B" font-size="11" text-anchor="end" letter-spacing="1.4">4 DOMAINS</text>
+      </g>
+      <g font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.9" text-anchor="middle">
+        <rect x="674" y="236" width="105" height="22" rx="11" fill="#0F2238" stroke="#1E3A5F"/>
+        <text x="726.5" y="251" fill="#94A3B8">ECG / HRV</text>
+        <rect x="789" y="236" width="105" height="22" rx="11" fill="#0F2238" stroke="#1E3A5F"/>
+        <text x="841.5" y="251" fill="#94A3B8">RESP</text>
+        <rect x="904" y="236" width="105" height="22" rx="11" fill="#0F2238" stroke="#1E3A5F"/>
+        <text x="956.5" y="251" fill="#94A3B8">SLEEP</text>
+        <rect x="1019" y="236" width="105" height="22" rx="11" fill="#0F2238" stroke="#1E3A5F"/>
+        <text x="1071.5" y="251" fill="#94A3B8">LICK</text>
+      </g>
+    </g>
+  </g>
+</svg>

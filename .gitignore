@@ -1,0 +1,28 @@
+# Local operating-system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Local editor metadata
+.vscode/
+.idea/
+
+# Local secrets and signing material
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Release artifacts are published via GitHub Releases, not committed
+*.exe
+*.exe.sig
+latest.json
+*.nsis.zip
+
+# Local backups and scratch files
+*.bak-*
+*.tmp
+*.log

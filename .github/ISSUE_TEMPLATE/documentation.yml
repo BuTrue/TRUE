@@ -1,0 +1,63 @@
+name: Documentation issue
+description: Report an error, inconsistency, stale statement, or missing information in the public TRUE documentation.
+title: "[Docs]: "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for corrections and clarifications to the documentation in this repository. For application problems, use the **Bug report** form. For security vulnerabilities, use the repository's **Security** tab → **Report a vulnerability** instead of a public issue.
+
+        **Do not attach sensitive data.** Do not paste recordings, raw signal files, credentials, private file paths, or unsanitized logs and screenshots. Quote only the documentation text that needs a correction.
+
+  - type: dropdown
+    id: page
+    attributes:
+      label: Documentation page
+      description: Which page does this concern?
+      options:
+        - README
+        - Getting started (docs/getting-started.md)
+        - User guide (docs/user-guide.md)
+        - Updates (docs/updates.md)
+        - Troubleshooting (docs/troubleshooting.md)
+        - Data and privacy (docs/data-and-privacy.md)
+        - FAQ (docs/faq.md)
+        - Release notes (docs/release-notes.md)
+        - Security and trust (docs/security.md)
+        - Other (describe below)
+    validations:
+      required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: Section or link (optional)
+      description: The heading, anchor, or URL of the affected section.
+      placeholder: "For example: docs/updates.md, section 'What is preserved'"
+    validations:
+      required: false
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or missing?
+      description: Describe the incorrect, inconsistent, stale, or missing information. Quote the current wording if it helps.
+    validations:
+      required: true
+
+  - type: textarea
+    id: correction
+    attributes:
+      label: Suggested correction (optional)
+      description: If you have a suggested wording or the correct value, include it here.
+    validations:
+      required: false
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context (optional)
+      description: Anything else that helps, such as a related page or the TRUE version the documentation should describe.
+    validations:
+      required: false

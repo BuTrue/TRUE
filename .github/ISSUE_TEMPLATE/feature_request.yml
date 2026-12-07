@@ -1,0 +1,53 @@
+name: Feature request
+description: Suggest an improvement to the TRUE desktop application.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not attach sensitive data.** Do not upload physiological recordings, raw signal files, credentials, private file paths, or unsanitized logs and screenshots. Describe your workflow in text, or use a minimal synthetic example instead.
+
+        TRUE 0.1.0 is not yet published; see the [release notes](https://github.com/BuTrue/TRUE/blob/main/docs/release-notes.md) for the planned scope and known limitations before requesting a feature that may already be planned.
+
+        Please describe the **problem or workflow** you are trying to accomplish — not only a proposed solution. A concrete description of your goal helps more than a specific implementation idea.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or workflow
+      description: What are you trying to accomplish, and what makes it difficult or impossible in TRUE today? Describe the real task and the steps you currently take.
+    validations:
+      required: true
+
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: What would a successful solution let you do? How would you know it works?
+    validations:
+      required: true
+
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Current workaround (optional)
+      description: What do you do today instead, and what are its limitations?
+    validations:
+      required: false
+
+  - type: textarea
+    id: examples
+    attributes:
+      label: Examples (optional)
+      description: Concrete examples of the workflow — file types involved, typical recording lengths, how often you do this. Do not attach real recordings.
+    validations:
+      required: false
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system (for example, Windows 11 64-bit) and TRUE version from Help > About TRUE.
+    validations:
+      required: true

@@ -1,0 +1,103 @@
+name: Bug report
+description: Report a reproducible problem with the TRUE desktop application.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not attach sensitive data.** Do not upload physiological recordings, raw signal files, credentials, API keys, private file paths, or unsanitized logs and screenshots. Redact file paths, recording names, and any personal information before attaching anything. Describe the problem in text, or attach a minimal synthetic example instead.
+
+        Before filing, check the [troubleshooting guide](https://github.com/BuTrue/TRUE/blob/main/docs/troubleshooting.md) and [FAQ](https://github.com/BuTrue/TRUE/blob/main/docs/faq.md). TRUE 0.1.0 is not yet published; see the [release notes](https://github.com/BuTrue/TRUE/blob/main/docs/release-notes.md) for planned scope and pending validation.
+
+        For security vulnerabilities, do **not** use this form — use the repository's **Security** tab → **Report a vulnerability** so the report stays private.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the problem and what you expected to happen instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Numbered steps. Include the exact file type and size range you used (not the file itself).
+      placeholder: |
+        1. Open TRUE version ...
+        2. Open a recording of type ...
+        3. Run ...
+        4. See error ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What you expected TRUE to do.
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What TRUE actually did, including the exact error text or a description of the wrong result.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Windows version
+      options:
+        - Windows 11
+        - Windows 10
+        - Other (describe in Additional context)
+    validations:
+      required: true
+
+  - type: input
+    id: os-build
+    attributes:
+      label: Windows build
+      description: Run `winver` and enter the version and build number.
+      placeholder: "For example: 24H2, build 26100"
+    validations:
+      required: true
+
+  - type: input
+    id: app-version
+    attributes:
+      label: TRUE version / build
+      description: The version shown in Help > About TRUE. Include a build number if the application shows one.
+    validations:
+      required: true
+
+  - type: input
+    id: install-route
+    attributes:
+      label: Install route
+      description: For example, manual .exe installer, in-app update from version X, or first install.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized logs (optional)
+      description: Relevant log lines with file paths, recording names, and personal details removed. Do not attach raw log files or crash reports — paste only the relevant, redacted lines here.
+      placeholder: Paste redacted log lines here, or leave empty.
+    validations:
+      required: false
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context (optional)
+      description: Anything else that helps, such as whether the problem is intermittent, whether it started after an update, and what you already tried.
+    validations:
+      required: false
