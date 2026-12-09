@@ -1,6 +1,6 @@
 # Getting started with TRUE
 
-> **Status: TRUE 0.1.0 is upcoming.** The first public Windows build has not been published yet. The updater UI is implemented, but the installer, published-release update, and upgrade/uninstall data-preservation paths have not completed end-to-end acceptance testing. This page describes the intended first-release experience; it is not a claim that release acceptance is complete. Back up important recordings, projects, and annotation files before upgrading. See [Release notes](release-notes.md) for planned scope and pending validation.
+> **Status: TRUE 0.1.0 is published.** The installer, minisign signature, update manifest, and checksums are on the [Releases page](https://github.com/BuTrue/TRUE/releases). The updater UI is implemented, but published-release update and upgrade/uninstall data-preservation paths have not completed end-to-end acceptance testing. This page describes the first-release experience; it is not a claim that release acceptance is complete. Back up important recordings, projects, and annotation files before upgrading. See [Release notes](release-notes.md) for published scope and pending validation.
 
 TRUE is a local Windows desktop workspace for physiological recordings across four analysis domains: ECG / HRV, respiration, sleep, and drinking (lick). It brings waveform review, domain-specific analysis, annotation, and export into one application. Analysis runs on your machine; no account is required, and your recordings are not uploaded.
 
@@ -23,17 +23,17 @@ You do **not** need an account, a network sign-in, a cloud service, or a separat
 
 ### About LabChart `.adicht` files
 
-Reading `.adicht` files uses the ADInstruments Data File SDK runtime. The planned 0.1.0 package is intended to include the license-cleared, hash-matched ADInstruments runtime and its vendor notice, so a clean machine should not need a separate LabChart installation. **Clean-machine end-to-end verification is still pending.** Treat bundled `.adicht` support as intended, not verified, until the release notes say otherwise. Do not download the DLL from unofficial mirrors.
+Reading `.adicht` files uses the ADInstruments Data File SDK runtime. The 0.1.0 package includes the license-cleared, hash-matched ADInstruments runtime and its vendor notice, so a clean machine should not need a separate LabChart installation. **Clean-machine end-to-end verification is still pending.** Treat bundled `.adicht` support as provided but not yet verified until the release notes say otherwise. Do not download the DLL from unofficial mirrors.
 
 ### About optional models
 
-Core detection and threshold-based analyses work without ONNX. The planned package is intended to bundle the ONNX Runtime and approved sleep and sigh models. The HRV R-peak ONNX model is **not** included; the built-in Hamilton–Tompkins R-peak detector remains available. Other optional models may require additional `.onnx` files. Check the [release notes](release-notes.md) for the final asset list.
+Core detection and threshold-based analyses work without ONNX. The 0.1.0 package bundles the ONNX Runtime and approved sleep and sigh models. The HRV R-peak ONNX model is **not** included; the built-in Hamilton–Tompkins R-peak detector remains available. Other optional models may require additional `.onnx` files. Check the [release notes](release-notes.md) for the final asset list.
 
 ## 2. Download and verify
 
-1. Once TRUE 0.1.0 is published, open the [latest release](https://github.com/BuTrue/TRUE/releases/latest).
-2. Download the `.exe` installer attached to that release. The expected asset name is `TRUE_<version>_x64-setup.exe`.
-3. A completed release is intended to include a SHA-256 checksum file. If one is published, compare the downloaded installer with it before running the installer. In PowerShell, with the actual asset filename:
+1. Open the [latest release](https://github.com/BuTrue/TRUE/releases/latest).
+2. Download the `.exe` installer attached to that release. The 0.1.0 asset name is `TRUE_0.1.0_x64-setup.exe`.
+3. Compare the downloaded installer with the published SHA-256 checksum file before running the installer. In PowerShell, with the actual asset filename:
 
    ```powershell
    Get-FileHash .\TRUE_0.1.0_x64-setup.exe -Algorithm SHA256
@@ -41,13 +41,13 @@ Core detection and threshold-based analyses work without ONNX. The planned packa
 
    A match confirms that the download is byte-identical to the published file. It does not prove who published it; download only from the official Releases page.
 
-4. The planned 0.1.0 installer is not Authenticode-signed, so Windows SmartScreen may show **Windows protected your PC** or **Unknown publisher**. Review the source and publisher information, choose **More info** if you want to inspect the file, and continue only if you trust this repository. Do not disable SmartScreen globally. TRUE is designed as a per-user install; an unexpected administrator-elevation prompt is a reason to stop and re-check the download.
+4. The 0.1.0 installer is not Authenticode-signed, so Windows SmartScreen may show **Windows protected your PC** or **Unknown publisher**. Review the source and publisher information, choose **More info** if you want to inspect the file, and continue only if you trust this repository. Do not disable SmartScreen globally. TRUE is designed as a per-user install; an unexpected administrator-elevation prompt is a reason to stop and re-check the download.
 5. The in-app update signature is separate from Windows SmartScreen. The updater is intended to verify the signed `.exe` before installing an update; see [Security and trust](security.md).
 
 ## 3. Install
 
 1. Run the installer and follow the prompts.
-2. The custom NSIS installer is intended to install for the current Windows user under `%LOCALAPPDATA%\Programs\TRUE`; administrator rights are not expected. If WebView2 is missing, expect the installer to download it, so stay online for the first install.
+2. The custom NSIS installer is configured to install for the current Windows user under `%LOCALAPPDATA%\Programs\TRUE`; administrator rights are not expected. If WebView2 is missing, expect the installer to download it, so stay online for the first install.
 3. Launch TRUE from the Start menu.
 4. The custom uninstaller has no "delete app data" option. A normal uninstall is intended to remove the application while leaving settings, projects, recordings, and annotations in place. This preservation behavior is an acceptance requirement for 0.1.0 and has not completed end-to-end testing; keep backups.
 
@@ -83,7 +83,7 @@ A project stores analysis state, tab and view state, model choices, settings ove
 
 | Format | Typical use | Notes |
 |---|---|---|
-| LabChart `.adicht` | ECG, respiration, drinking | Intended through the bundled ADInstruments SDK runtime; clean-machine end-to-end verification pending. Multi-segment files can contain several records. |
+| LabChart `.adicht` | ECG, respiration, drinking | Read through the bundled ADInstruments SDK runtime; clean-machine end-to-end verification pending. Multi-segment files can contain several records. |
 | EDF / EDF+ / BDF | Sleep EEG/EMG; other multichannel signals | EDF is 16-bit; BDF is 24-bit. |
 | emka `.mkt` | Respiration | Usually paired with emka text exports. |
 | Text `.txt`, `.csv`, `.tsv`, `.dat` | Generic waveforms and respiration | UTF-8 is preferred; text files may fall back to GBK. A time column can supply the sample rate. |

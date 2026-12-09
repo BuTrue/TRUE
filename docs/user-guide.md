@@ -1,6 +1,6 @@
 # TRUE user guide
 
-> **Status: TRUE 0.1.0 is upcoming.** This guide describes the intended behavior of the first public Windows x64 release. The updater UI is implemented, but the installer, published-release update, and upgrade/uninstall data-preservation paths have not completed end-to-end acceptance testing. LabChart `.adicht` support through the bundled ADInstruments runtime, and the bundling of the ONNX Runtime and approved sleep/sigh models, are planned release contents whose clean-machine behavior is still pending verification. Back up important recordings, projects, and annotation files before upgrading. See [Release notes](release-notes.md) for the current status.
+> **Status: TRUE 0.1.0 is published.** This guide describes the behavior of the published first public Windows x64 release. The updater UI is implemented, but published-release update and upgrade/uninstall data-preservation paths have not completed end-to-end acceptance testing. LabChart `.adicht` support through the bundled ADInstruments runtime, and the bundling of the ONNX Runtime and approved sleep/sigh models, are included in the 0.1.0 package; their clean-machine behavior is still pending verification. Back up important recordings, projects, and annotation files before upgrading. See [Release notes](release-notes.md) for the current status.
 
 This guide assumes you have installed TRUE and opened a first recording. If not, start with [Getting started](getting-started.md).
 
@@ -487,7 +487,7 @@ The **Models** tab covers:
 
 The **Model library** tab lists models by domain. You can search, show only enabled models, import an `.onnx` file into a domain, set a per-domain default, enable/disable a model, and archive a model. Archiving moves the file to an archive path; it does not physically delete it.
 
-Bundled models are planned for sleep and sigh analysis. The HRV R-peak ONNX model is excluded; the built-in detector remains available. TRUE does not download models automatically. If a required model or runtime is missing, the analysis reports an error.
+Approved sleep and sigh models are bundled for sleep and sigh analysis. The HRV R-peak ONNX model is excluded; the built-in detector remains available. TRUE does not download models automatically. If a required model or runtime is missing, the analysis reports an error.
 
 ### Analysis settings
 
@@ -597,12 +597,12 @@ Logs are local but can contain file paths, recording names, model identifiers, a
 
 ## Known limitations and what is not verified
 
-- **TRUE 0.1.0 is not published yet.** The release notes describe planned scope; they do not claim that a release exists or has passed acceptance.
+- **TRUE 0.1.0 is published.** The release notes describe the published scope and the validation items still pending.
 - **Updater and preservation testing is incomplete.** The updater UI is implemented, but update check → download → signature verification → overwrite install → restart on a published release, rejection of an unsigned or tampered update, and preservation of settings/projects/annotations across overwrite install and uninstall have not completed end-to-end testing. Treat them as implemented but unvalidated, and keep backups.
-- **Clean-machine LabChart `.adicht` opening is pending.** The planned package is intended to include the license-cleared, hash-matched ADInstruments SDK runtime and its notice. Do not substitute a DLL from another source.
-- **Bundled ONNX assets are planned, not verified in a published installer.** Approved sleep and sigh models and the ONNX Runtime are planned. The ONNX Runtime DLL's byte-level provenance and license are verified (SHA-256-identical to the DLL in the official PyPI CPU wheel `onnxruntime-1.26.0`, MIT notices preserved); runtime/clean-machine acceptance is still pending. The HRV R-peak ONNX model is excluded; the built-in detector remains available. Other optional models may require additional files.
+- **Clean-machine LabChart `.adicht` opening is pending.** The published package includes the license-cleared, hash-matched ADInstruments SDK runtime and its notice. Do not substitute a DLL from another source.
+- **Bundled ONNX assets are included, not yet verified on the published installer.** Approved sleep and sigh models and the ONNX Runtime are bundled. The ONNX Runtime DLL's byte-level provenance and license are verified (SHA-256-identical to the DLL in the official PyPI CPU wheel `onnxruntime-1.26.0`, MIT notices preserved); runtime/clean-machine acceptance is still pending. The HRV R-peak ONNX model is excluded; the built-in detector remains available. Other optional models may require additional files.
 - **The English UI is partial.** The shell is translated; some analysis panels still show Chinese labels.
-- **The planned 0.1.0 installer is not Authenticode-signed.** SmartScreen may warn. The installer is per-user; an unexpected administrator prompt is a reason to re-check the download.
+- **The 0.1.0 installer is not Authenticode-signed.** SmartScreen may warn. The installer is per-user; an unexpected administrator prompt is a reason to re-check the download.
 - **No automatic rollback.** Keep backups and earlier installers if you may need to return to a previous version. Older versions may not read projects saved by a newer version.
 - **Large recordings may be shown as a bounded working window.** The status bar reports the loaded interval; ordinary analysis covers that interval. Long-term streaming is available only where the domain supports it (for ECG, ADICHT recordings of 24 hours or more).
 - **Not a medical device.** TRUE reports computational measurements for research and laboratory data; it does not provide automated diagnosis or replace clinical judgment.

@@ -1,64 +1,85 @@
 [English](README.md) | [简体中文](README.zh-CN.md)
 
 <p align="center">
-  <img src="assets/true-banner.svg" alt="TRUE: a local-first Windows workspace for ECG and HRV, respiration, sleep, and drinking (lick) analysis" width="1200">
+  <a href="https://github.com/BuTrue/TRUE/releases">
+    <img src="assets/true-banner.svg" alt="TRUE — a local-first Windows workspace for ECG and HRV, respiration, sleep, and drinking (lick) analysis" width="1200">
+  </a>
 </p>
 
-# TRUE
+<h1 align="center">TRUE</h1>
 
-**A local-first Windows workspace for ECG / HRV, respiration, sleep, and drinking (lick) analysis.**
+<p align="center">
+  <strong>ECG / HRV · Respiration · Sleep · Drinking (lick)</strong><br>
+  <strong>A local-first Windows desktop workspace for physiological signal review and analysis.</strong>
+</p>
+
+<p align="center">
+  <a href="#release-status"><img src="https://img.shields.io/badge/release-0.1.0-16A34A?style=flat-square" alt="Release 0.1.0"></a>
+  <a href="#windows-requirements"><img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-0078D6?style=flat-square&logo=windows&logoColor=white" alt="Windows 10/11 x64"></a>
+  <a href="#privacy-and-security"><img src="https://img.shields.io/badge/local--first-no%20telemetry-0E7490?style=flat-square" alt="Local-first, no telemetry"></a>
+  <a href="#proprietary-license"><img src="https://img.shields.io/badge/license-proprietary-6B7280?style=flat-square" alt="Proprietary license"></a>
+</p>
+
+<p align="center">
+  <a href="#install"><b>Download for Windows</b></a> &nbsp;·&nbsp;
+  <a href="#screenshots">Screenshots</a> &nbsp;·&nbsp;
+  <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
+  <a href="#four-analysis-domains">Analysis domains</a> &nbsp;·&nbsp;
+  <a href="#documentation">Documentation</a> &nbsp;·&nbsp;
+  <a href="https://github.com/BuTrue/TRUE/releases">Releases</a>
+</p>
+
+> **Release status — TRUE 0.1.0 is published.** The Windows x64 installer, minisign signature, update manifest, and checksums are on the [Releases page](https://github.com/BuTrue/TRUE/releases). The 0.1.0 installer is not Authenticode-signed, so Windows SmartScreen may warn. Several release-acceptance checks are still pending; see [Release status](#release-status) and [Release notes](docs/release-notes.md) before upgrading, and back up important recordings, projects, and annotations.
 
 TRUE brings multi-channel waveform review, domain-specific detection and analysis, annotation, and export into one desktop application. Analysis runs on your machine: no account, no cloud workspace, and no analytics or telemetry client.
 
 This repository is the public release channel for TRUE. It contains user documentation, brand assets, and the published 0.1.0 installer and update metadata on the [Releases page](https://github.com/BuTrue/TRUE/releases). The application source code, model training data, and internal build configuration are not published here.
 
+<a id="screenshots"></a>
+## Screenshots
+
 <p align="center">
-  <a href="https://github.com/BuTrue/TRUE"><img src="https://img.shields.io/badge/GitHub-BuTrue%2FTRUE-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub repository: BuTrue/TRUE"></a>
-  <a href="#windows-requirements"><img src="https://img.shields.io/badge/target-Windows%2010%2F11%20x64-0078D6?style=flat-square&logo=windows&logoColor=white" alt="Target: Windows 10/11 x64"></a>
-  <a href="#release-status"><img src="https://img.shields.io/badge/0.1.0-published-16a34a?style=flat-square" alt="TRUE 0.1.0 published"></a>
-  <a href="#proprietary-license"><img src="https://img.shields.io/badge/license-proprietary-6b7280&style=flat-square" alt="Proprietary license"></a>
+  <img src="assets/screenshots/workspace-dark.png" alt="TRUE workspace: menu bar, domain switcher, data and analysis sidebar, multi-channel ECG waveform, and results tabs" width="100%">
 </p>
+<p align="center"><sub>Waveform workspace, dark theme. Demo recording; the interface defaults to Simplified Chinese and offers a partial English shell translation.</sub></p>
 
-> **Release status: TRUE 0.1.0 is published.** The Windows x64 installer, minisign signature, update manifest, and checksums are available on the [Releases page](https://github.com/BuTrue/TRUE/releases). The four-domain workspace and update interface are implemented. Published-release update end-to-end testing, rejection of unsigned or tampered update packages, overwrite/uninstall data preservation, and clean-machine `.adicht` import remain pending. The 0.1.0 installer is not Authenticode-signed. Back up important recordings, projects, and annotation files before upgrading. See [Release notes](docs/release-notes.md) for the release scope and pending validation.
-
-**Quick links:** [Why TRUE](#why-true) · [Analysis domains](#analysis-domains) · [Install](#install) · [Quick start](#quick-start) · [Documentation](#documentation) · [Support](#support)
+<table>
+  <tr>
+    <td width="50%"><img src="assets/screenshots/workspace-light.png" alt="TRUE waveform workspace in light theme" width="100%"></td>
+    <td width="50%"><img src="assets/screenshots/settings-dark.png" alt="TRUE settings: theme, accent color, waveform line width, and channel colors" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Light theme</sub></td>
+    <td align="center"><sub>Settings — theme, accent, line width, channel colors</sub></td>
+  </tr>
+</table>
 
 <a id="why-true"></a>
 ## Why TRUE
 
-- **One workspace, four domains.** ECG / HRV, respiration, sleep, and drinking (lick) recordings share a common waveform, annotation, project, and export workflow.
-- **Local by design.** Detection, scoring, metrics, annotation, and export run on your machine. An internet connection is needed only for update checks/downloads and, on some machines, the first install.
-- **Built for review, not just numbers.** Zoom, pan, selections, overlays, manual peak and noise editing, behavior annotations, sleep staging, hypnograms, and lick rasters stay close to the signal.
-- **Laboratory formats and companion files.** Open LabChart, EDF/BDF, emka, text, and NumPy inputs, and keep behavior, sleep-score, and annotation files beside the source recording.
-- **Explicit exports.** Export tables, reports, per-beat data, waveforms, and figures from saved analysis state and explicit settings.
+| Design principle | What it means in practice |
+|---|---|
+| **One workspace, four domains** | ECG / HRV, respiration, sleep, and drinking (lick) recordings share a common waveform, annotation, project, and export workflow. |
+| **Local by design** | Detection, scoring, metrics, annotation, and export run on your machine. Internet access is used only for update checks and downloads and, on some machines, the first install. |
+| **Built for review, not just numbers** | Zoom, pan, selections, overlays, manual peak and noise editing, behavior annotations, sleep staging, hypnograms, and lick rasters stay close to the signal. |
+| **Laboratory formats and companion files** | Open LabChart, EDF/BDF, emka, text, and NumPy inputs, and keep behavior, sleep-score, and annotation files beside the source recording. |
+| **Explicit exports** | Export tables, reports, per-beat data, waveforms, and figures from saved analysis state and explicit settings. |
 
-<a id="analysis-domains"></a>
+<a id="four-analysis-domains"></a>
 ## Four analysis domains
 
-The table summarizes the documented 0.1.0 capability set. See the [User guide](docs/user-guide.md) for workflows, result tabs, and domain-specific limits.
+| **ECG / HRV**<br><sub>LabChart · EDF/BDF · NumPy · text</sub> | **Respiration**<br><sub>LabChart · emka · text</sub> | **Sleep**<br><sub>EDF/BDF EEG + EMG</sub> | **Drinking (lick)**<br><sub>LabChart</sub> |
+|:---|:---|:---|:---|
+| Multi-channel ECG review<br>R-peak detection with the built-in detector or an explicitly supplied compatible ONNX model<br>Manual peak and noise editing<br>Time-domain, frequency-domain, and nonlinear HRV metrics<br>Phase and long-term analysis<br>Report and per-beat exports | Breath detection<br>Per-breath and summary metrics<br>Behavior annotations from companion workbooks<br>Spectrum and signal-quality views<br>Sigh, pause, and sniff event review<br>Crop and export | Manual sleep scoring<br>Threshold-based staging<br>Optional ONNX staging<br>Hypnogram<br>Agreement statistics against DB3 scores | Lick detection<br>Burst and microstructure metrics<br>Single- and dual-bottle analysis<br>Laser on/off comparison<br>Lick raster and group comparison tools |
 
-| Domain | Typical recordings | Main capabilities |
-|---|---|---|
-| **ECG / HRV** | LabChart `.adicht` (planned bundled SDK runtime), EDF/BDF, NumPy `.npy`, text waveforms | Multi-channel review; R-peak detection with the built-in detector or an explicitly supplied compatible ONNX model; manual peak and noise editing; time-domain, frequency-domain, and nonlinear HRV metrics; phase and long-term analysis; report and per-beat exports |
-| **Respiration** | Text/CSV/TSV/DAT, emka `.mkt`, LabChart `.adicht` | Breath detection; per-breath and summary metrics; behavior annotations from companion workbooks; spectrum and signal-quality views; sigh, pause, and sniff event review; crop and export |
-| **Sleep** | EDF/BDF EEG/EMG; same-name `.db3` scores; `.deepsleep` annotations | Manual sleep scoring; threshold-based staging; optional ONNX staging; hypnogram; agreement statistics against DB3 scores |
-| **Drinking (lick)** | LabChart `.adicht` | Lick detection; burst and microstructure metrics; single- and dual-bottle analysis; Laser on/off comparison; lick raster and group comparison tools |
+The shared workflow also includes analysis settings, model selection, batch directory processing, crop and export, task progress and cancellation, local logs, and project files (`.sl`) that group open recordings, view state, model choices, settings overrides, and unsaved annotation edits. Autosave drafts (`.hmu`) provide recovery for unsaved project state. See the [User guide](docs/user-guide.md) for workflows, result tabs, and domain-specific limits.
 
-<a id="shared-workflow"></a>
-## Shared workflow
-
-- Multi-channel waveform review with zoom, pan, selections, overlays, and copy of selections as SVG or TSV.
-- Analysis settings, model selection, batch directory processing, crop/export, task progress and cancellation, and local logs.
-- Annotation tools for ECG peaks and noise, respiration behavior, sleep stages, and peak-review workflows.
-- Project files (`.sl`) that group open recordings, view state, model choices, settings overrides, and unsaved annotation edits. Autosave drafts (`.hmu`) provide recovery for unsaved project state.
-- Domain-dependent exports, including CSV, JSON, XLSX, PDF, per-beat Parquet, waveform PNG, and per-breath tables.
-
-<a id="supported-formats"></a>
-## Supported formats and companion files
+<a id="formats-and-companion-files"></a>
+## Formats and companion files
 
 | Input | Typical use | Status and notes |
 |---|---|---|
-| LabChart `.adicht` | ECG, respiration, drinking | Planned through the bundled ADInstruments SDK runtime; clean-machine verification is pending. Multi-segment files can contain several records. |
+| LabChart `.adicht` | ECG, respiration, drinking | Read through the bundled ADInstruments SDK runtime; clean-machine verification is pending. Multi-segment files can contain several records. |
 | EDF / EDF+ / BDF | Sleep and other multichannel recordings | Supported. EDF is 16-bit; BDF is 24-bit. |
 | emka `.mkt` | Respiration | Supported; usually paired with emka text exports. |
 | Text `.txt`, `.csv`, `.tsv`, `.dat` | Generic waveforms and respiration | Supported. UTF-8 is preferred; text files may fall back to GBK. A time column can supply the sample rate. |
@@ -67,7 +88,7 @@ The table summarizes the documented 0.1.0 capability set. See the [User guide](d
 
 Companion files include `<stem>_behavior.xlsx` (respiration behavior), `<stem>_sleep.xlsx` (sleep scoring), `<stem>.db3` or `<stem> scores.db3` (SleepSign scores), `.deepsleep` (sleep annotations), `*.hrv_anno.json` (HRV peak and noise sidecars), and `.hmu` autosave drafts. Keep respiration behavior workbooks, HRV sidecars, and autosave drafts next to the source recording and preserve the base name so TRUE can find them. Sleep scoring files can live wherever you open or save them; a same-name `.db3` or `.deepsleep` next to the recording may be offered for loading.
 
-**LabChart `.adicht` status.** Reading `.adicht` files depends on the ADInstruments data-file SDK. The 0.1.0 package includes the license-cleared ADInstruments SDK runtime and its notices, so a clean machine is intended to open `.adicht` files without a separate LabChart installation. **Clean-machine end-to-end verification is still pending.** Treat bundled `.adicht` support as provided but awaiting clean-machine acceptance, and do not substitute a DLL from an unofficial source.
+**LabChart `.adicht` status.** Reading `.adicht` files depends on the ADInstruments data-file SDK. The 0.1.0 package includes the license-cleared ADInstruments SDK runtime and its notices, so a clean machine should not need a separate LabChart installation to open `.adicht` files. **Clean-machine end-to-end verification is still pending.** Treat bundled `.adicht` support as provided but awaiting clean-machine acceptance, and do not substitute a DLL from an unofficial source.
 
 **Optional model-based analyses.** Core detection and threshold-based analyses work without ONNX. The 0.1.0 package includes the ONNX Runtime and the approved sleep and sigh models, so those analyses can run without a separate ONNX installation. The ONNX Runtime DLL's byte-level provenance and license are verified: the staged DLL is byte-identical to the DLL in the official PyPI CPU wheel `onnxruntime-1.26.0-cp311-cp311-win_amd64.whl`, with the MIT license and third-party notices preserved. Runtime CPU inference and clean-machine acceptance remain pending. The HRV R-peak ONNX model is not included; the built-in R-peak detector remains available. Other optional models may require additional files. See the [Release notes](docs/release-notes.md) for the published asset list.
 
@@ -87,9 +108,13 @@ Very large recordings may be loaded as a bounded working window for interactive 
 <a id="install"></a>
 ## Install
 
-TRUE 0.1.0 is published for Windows 10/11 x64.
+<p align="center">
+  <a href="https://github.com/BuTrue/TRUE/releases/download/v0.1.0/TRUE_0.1.0_x64-setup.exe">
+    <img src="https://img.shields.io/badge/Download-TRUE%200.1.0%20for%20Windows%20x64-0891B2?style=for-the-badge&logo=windows&logoColor=white" alt="Download TRUE 0.1.0 for Windows x64">
+  </a>
+</p>
 
-[Download TRUE 0.1.0 installer](https://github.com/BuTrue/TRUE/releases/download/v0.1.0/TRUE_0.1.0_x64-setup.exe)
+TRUE 0.1.0 is published for Windows 10/11 x64.
 
 1. Open the [Releases page](https://github.com/BuTrue/TRUE/releases) and select the 0.1.0 release.
 2. Download `TRUE_0.1.0_x64-setup.exe`.
@@ -108,7 +133,7 @@ Only the `.exe` is needed for a manual install. The `.exe.sig` and `latest.json`
 The 0.1.0 installer is not Authenticode-signed, so Windows SmartScreen may warn about an unknown publisher. Review the publisher information, confirm that the download came from this repository, and continue only if you trust the source. Do not disable SmartScreen globally to install TRUE. See [Security and trust](docs/security.md) for the signature model.
 
 <a id="quick-start"></a>
-## Five-minute quick start
+## Quick start
 
 After installation, the intended first-session path is:
 
@@ -119,6 +144,15 @@ After installation, the intended first-session path is:
 5. **Review and export.** Inspect the waveform, metrics, charts, and annotation panels. Save projects or annotations where needed, and export results to a location you choose.
 
 For multi-channel recordings, TRUE may ask which channels to load before analysis. The analysis channel and displayed channels are separate; changing the loaded channels can reload the recording and mark the previous result stale. See the [Getting started guide](docs/getting-started.md) and [User guide](docs/user-guide.md) for details.
+
+<a id="whats-new-in-010"></a>
+## What's new in 0.1.0
+
+- Unified ECG/HRV, respiration, sleep, and drinking/lick workflows with waveform review, annotation, projects, and exports.
+- Faster EEG pan and zoom with higher-resolution envelope reuse and reduced redundant IPC and sidebar metric work.
+- Configurable annotation epoch anchor (30% default; 50%/38% presets), selection-safe annotation, and a 5-second default sleep epoch.
+- Improved startup recovery, dialogs, menus, settings, focus handling, floater window geometry, and Chinese UI coverage.
+- Bounded export queues and hardened async lifecycles for annotation, analysis, cancellation, and record switching.
 
 <a id="release-status"></a>
 ## Release status
@@ -153,7 +187,7 @@ The published-release end-to-end path has not been verified. Signature rejection
 | TRUE update signature (minisign, `.exe.sig`) | That the update package was signed with TRUE's update key and was not altered after signing | Before TRUE installs an in-app update |
 | SHA-256 checksum | That a download is byte-identical to the published file | When you choose to verify a manual download |
 
-The planned 0.1.0 installer is not Authenticode-signed, so Windows may show **Unknown publisher** or **Windows protected your PC**. The update signature is separate: an unsigned Windows installer does not remove the in-app update-signature check. A checksum detects a corrupted download; it is not a publisher identity check. Manual installer downloads do not pass through the in-app updater's signature check, so download only from this repository's Releases page and compare the checksum when one is published.
+The 0.1.0 installer is not Authenticode-signed, so Windows may show **Unknown publisher** or **Windows protected your PC**. The update signature is separate: an unsigned Windows installer does not remove the in-app update-signature check. A checksum detects a corrupted download; it is not a publisher identity check. Manual installer downloads do not pass through the in-app updater's signature check, so download only from this repository's Releases page and compare the published checksum.
 
 An overwrite installation is intended to replace application files without deleting your settings, projects, or annotations. The custom NSIS uninstaller has no “Delete app data” option; uninstalling is intended to remove the application while leaving user data in place. These preservation behaviors are acceptance requirements and have not completed end-to-end testing. Save open work before starting an update; autosave is not a substitute for saving. Automatic rollback is not promised. See [Updates](docs/updates.md) and [Data and privacy](docs/data-and-privacy.md) for the intended flows and backup guidance.
 
@@ -190,31 +224,8 @@ For security vulnerabilities, use the repository's **Security** tab and private 
 | [FAQ](docs/faq.md) | Short answers to common questions and current limitations. |
 | [Release notes](docs/release-notes.md) | 0.1.0 release scope, published assets, pending validation, and known limitations. |
 | [Security and trust](docs/security.md) | Local processing, signatures, checksum verification, and vulnerability reporting. |
-| [简体中文文档](docs/zh-CN/README.md) | 中文文档索引、发布状态、模型说明与支持渠道。 |
+| [简体中文文档](docs/zh-CN/README.md) | Chinese documentation index, release status, model notes, and support channels. |
 | [Releases page](https://github.com/BuTrue/TRUE/releases) | Published installers, signatures, update metadata, checksums, and version-specific release notes. |
-
-<a id="brand-assets"></a>
-## Brand assets
-
-<p align="left">
-  <img src="assets/true-icon.png" alt="TRUE application icon" width="96">
-</p>
-
-- Banner: [true-banner.svg](assets/true-banner.svg)
-- Icon: [true-icon.png](assets/true-icon.png)
-- Social preview: [true-social-preview.png](assets/true-social-preview.png)
-
-<a id="sponsors"></a>
-## Sponsors
-
-TRUE development is supported by the following research support programs:
-
-| [Qoder Research Support Program](https://qoder.com/zh) | [StepThesis Research Support Program](https://platform.stepfun.com/stepthesis) |
-|---|---|
-| <a href="https://qoder.com/zh"><img src="assets/sponsors/qoder-research.png" alt="Qoder Research Support Program" height="36"></a> | <a href="https://platform.stepfun.com/stepthesis"><img src="assets/sponsors/stepthesis.svg" alt="StepThesis Research Support Program" height="36"></a> |
-| Supports ongoing TRUE development. | Supports ongoing TRUE development. |
-
-We thank both sponsors for supporting the project. Sponsorship does not change project ownership or decision-making and does not imply endorsement of the software or its outputs.
 
 <a id="known-limitations"></a>
 ## Known limitations
@@ -248,13 +259,36 @@ Use the [issue tracker](https://github.com/BuTrue/TRUE/issues) for release, inst
 - macOS, Linux, or Windows ARM64 builds.
 - Clinical interpretation, diagnosis, or treatment advice.
 
-<a id="license"></a>
+<a id="sponsors"></a>
+## Sponsors
+
+TRUE development is supported by the following research support programs:
+
+| [Qoder Research Support Program](https://qoder.com/zh) | [StepThesis Research Support Program](https://platform.stepfun.com/stepthesis) |
+|---|---|
+| <a href="https://qoder.com/zh"><img src="assets/sponsors/qoder-research.png" alt="Qoder Research Support Program" height="36"></a> | <a href="https://platform.stepfun.com/stepthesis"><img src="assets/sponsors/stepthesis.svg" alt="StepThesis Research Support Program" height="36"></a> |
+| Supports ongoing TRUE development. | Supports ongoing TRUE development. |
+
+We thank both sponsors for supporting the project. Sponsorship does not change project ownership or decision-making and does not imply endorsement of the software or its outputs.
+
+<a id="brand-assets"></a>
+## Brand assets
+
+<p align="left">
+  <img src="assets/true-icon.png" alt="TRUE application icon" width="96">
+</p>
+
+- Banner: [true-banner.svg](assets/true-banner.svg)
+- Icon: [true-icon.png](assets/true-icon.png)
+- Social preview: [true-social-preview.png](assets/true-social-preview.png)
+- Screenshots: [assets/screenshots](assets/screenshots)
+
 <a id="proprietary-license"></a>
 ## Proprietary license
 
-TRUE is proprietary software. All rights reserved. This repository distributes documentation and, when published, installers and update metadata only. No source license is granted by this repository. The absence of a `LICENSE` file does not grant permission to copy, modify, or redistribute the application source.
+TRUE is proprietary software. All rights reserved. This repository distributes documentation, installers, and update metadata only. No source license is granted by this repository. The absence of a `LICENSE` file does not grant permission to copy, modify, or redistribute the application source.
 
 <a id="third-party-components"></a>
 ## Third-party components
 
-TRUE's planned Windows release depends on third-party components such as the ADInstruments SDK runtime, ONNX Runtime, and Microsoft Edge WebView2 Runtime. The ADInstruments SDK and ONNX Runtime are planned to be bundled; the installer may download WebView2 when it is missing. These components retain their own licenses. The planned package is intended to include the required third-party notices; final installer contents and asset presence remain subject to release verification. See [Release notes](docs/release-notes.md) and [Security and trust](docs/security.md) for the current status.
+TRUE's Windows release depends on third-party components such as the ADInstruments SDK runtime, ONNX Runtime, and Microsoft Edge WebView2 Runtime. The ADInstruments SDK and ONNX Runtime are bundled; the installer may download WebView2 when it is missing. These components retain their own licenses. The published package includes the required third-party notices; installer contents and asset presence are verified. See [Release notes](docs/release-notes.md) and [Security and trust](docs/security.md) for the current status.

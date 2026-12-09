@@ -36,7 +36,7 @@ Model inference runs locally. The application provides configurable CPU thread c
 
 | Format | Support | Notes |
 |---|---|---|
-| LabChart `.adicht` | Planned via bundled ADI SDK; clean-machine verification pending | The planned 0.1.0 release scope includes a hash-matched ADI SDK DLL and its third-party notice. Final installer contents and clean-machine behavior are pending verification. If the installer's SDK DLL is missing or fails to load, reinstall the official installer; do not substitute a DLL from another source. |
+| LabChart `.adicht` | Bundled ADI SDK; clean-machine verification pending | The 0.1.0 package includes a hash-matched ADI SDK DLL and its third-party notice. Clean-machine behavior is pending verification. If the installer's SDK DLL is missing or fails to load, reinstall the official installer; do not substitute a DLL from another source. |
 | emka `.mkt` | Supported | Typically used for respiration. |
 | EDF / EDF+ / BDF | Supported | Multichannel recordings, typically sleep. EDF is 16-bit; BDF is 24-bit. |
 | NumPy `.npy` | Supported with limits | Numeric arrays only. The file carries no sample rate; see below. |
@@ -48,7 +48,7 @@ Model inference runs locally. The application provides configurable CPU thread c
 
 ### Are the ADI SDK, models, and ONNX Runtime included?
 
-The planned 0.1.0 release scope includes a hash-matched ADI SDK DLL with its third-party notice, approved TRUE sleep/sigh model files, and the ONNX Runtime DLL and notices. The ONNX Runtime DLL's byte-level provenance and license are verified (SHA-256-identical to the DLL in the official PyPI CPU wheel `onnxruntime-1.26.0`, MIT notices preserved). Final installer contents and clean-machine behavior have not completed end-to-end verification. The HRV R-peak ONNX model is excluded from this release.
+The 0.1.0 package includes a hash-matched ADI SDK DLL with its third-party notice, approved TRUE sleep/sigh model files, and the ONNX Runtime DLL and notices. The ONNX Runtime DLL's byte-level provenance and license are verified (SHA-256-identical to the DLL in the official PyPI CPU wheel `onnxruntime-1.26.0`, MIT notices preserved). Clean-machine behavior has not completed end-to-end verification. The HRV R-peak ONNX model is excluded from this release.
 
 If an analysis cannot find a required model or runtime, TRUE reports an error. It does not download models automatically.
 
@@ -191,7 +191,7 @@ An update check requests the public manifest at `https://github.com/BuTrue/TRUE/
 
 ### Why does Windows SmartScreen warn about the installer?
 
-The planned 0.1.0 installer is not Authenticode-signed, so Windows may show **Unknown publisher** or **Windows protected your PC**. This is separate from TRUE's update signature. Confirm the download came from the official Releases page, compare the SHA-256 checksum if the release publishes one, and continue only if you trust the source. Do not disable SmartScreen globally. See [Security and trust](security.md).
+The 0.1.0 installer is not Authenticode-signed, so Windows may show **Unknown publisher** or **Windows protected your PC**. This is separate from TRUE's update signature. Confirm the download came from the official Releases page, compare the published SHA-256 checksum, and continue only if you trust the source. Do not disable SmartScreen globally. See [Security and trust](security.md).
 
 ### Will updating or uninstalling delete my data?
 
@@ -253,7 +253,7 @@ Open an issue at `https://github.com/BuTrue/TRUE/issues/new/choose`: choose **Bu
 
 ### Is TRUE open source?
 
-No. The application source code remains private, is not published in this repository, and is not offered through source-code requests or a phased publication plan. This repository distributes documentation, installers, and update metadata only; installers and update metadata will be added after 0.1.0 is actually published. See the License section of the [README](../README.md#license) for the current terms.
+No. The application source code remains private, is not published in this repository, and is not offered through source-code requests or a phased publication plan. This repository distributes documentation, installers, and update metadata only; the 0.1.0 installer and update metadata are published on the Releases page. See the License section of the [README](../README.md#proprietary-license) for the current terms.
 
 ### Can I contribute or collaborate?
 
@@ -269,7 +269,7 @@ Open **Help > About TRUE**. The version is also listed in the release notes and 
 
 ### What are the known limitations?
 
-- LabChart `.adicht` support depends on the ADI SDK DLL. The planned 0.1.0 release scope includes a hash-matched DLL with its notice, but clean-machine end-to-end verification is pending.
+- LabChart `.adicht` support depends on the ADI SDK DLL. The 0.1.0 package includes a hash-matched DLL with its notice, but clean-machine end-to-end verification is pending.
 - The HRV R-peak model is excluded from this release. Other optional analyses depend on the models and ONNX Runtime included or imported for that build.
 - The installer is not Authenticode-signed, so SmartScreen may warn.
 - Automatic rollback is not promised.

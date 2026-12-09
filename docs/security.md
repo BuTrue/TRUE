@@ -1,6 +1,6 @@
 # Security and trust in TRUE
 
-**Status: TRUE 0.1.0 is upcoming.** The updater UI is implemented, but the installer, published-release update, and upgrade/uninstall data-preservation flows have not completed end-to-end acceptance testing. Statements below about unvalidated flows describe the release design, not verified behavior.
+**Status: TRUE 0.1.0 is published.** The updater UI is implemented, but published-release update and upgrade/uninstall data-preservation flows have not completed end-to-end acceptance testing. Statements below about unvalidated flows describe the release design, not verified behavior.
 
 This page explains what TRUE does with your data, where its installers and updates come from, and how updates are verified. See [Updating TRUE](updates.md) for the update flow itself.
 
@@ -34,7 +34,7 @@ Windows and TRUE verify two different things. A warning from one does not mean t
 
 Key points:
 
-- **The planned 0.1.0 installer is not Authenticode-signed.** Buying a commercial code-signing certificate is outside the 0.1.0 scope, so Windows SmartScreen may warn about an unknown publisher. This is expected for 0.1.0 and does not mean the file is corrupt.
+- **The 0.1.0 installer is not Authenticode-signed.** Buying a commercial code-signing certificate is outside the 0.1.0 scope, so Windows SmartScreen may warn about an unknown publisher. This is expected for 0.1.0 and does not mean the file is corrupt.
 - **The updater signature check is implemented and separate.** The update package (the NSIS installer itself, `.exe`) carries a minisign signature (`.exe.sig`) that the updater is designed to verify against the public key shipped inside TRUE before installation. An unsigned Windows installer does not remove the updater-signature check.
 - The minisign signature signs the updater installer package; it does not give Windows a publisher identity and does not remove SmartScreen warnings on the installer. SmartScreen and the updater signature solve different problems.
 - Manual installer downloads are not checked by the in-app updater. That is why downloads should come only from the official Releases page, and why checksum verification (below) matters.
@@ -102,5 +102,5 @@ No response-time commitment is made at this time.
 - [Data and privacy](data-and-privacy.md): data locations, encryption, backups, and what an update check sends to GitHub.
 - [Troubleshooting](troubleshooting.md): SmartScreen, WebView2, signature errors, logs, and `.adicht` support.
 - [FAQ](faq.md): short answers about updates, privacy, and support.
-- [Release notes](release-notes.md): planned scope and pending validation.
+- [Release notes](release-notes.md): published scope and pending validation.
 - [README](../README.md): download, install, and release-asset overview.

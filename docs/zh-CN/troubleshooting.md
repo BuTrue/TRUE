@@ -36,7 +36,7 @@
 3. 检查代理、VPN、防火墙和 DNS 设置。企业网络和部分区域会阻止 GitHub 或其版本下载主机。请允许 `github.com` 和 GitHub 版本资产下载，或改用可访问它们的网络。
 4. 确认 Windows 日期和时间正确。较大的时钟误差可能导致 TLS 证书失败。
 5. 如果使用了代理或 TLS 检查设备，请尝试直接连接，或请网络管理员允许 GitHub 版本端点。
-6. 如果检查仍然失败，请在另一台机器上从官方 Releases 页面下载 `.exe` 安装程序并复制过来。如果版本发布了 SHA-256 校验和，请进行校验。
+6. 如果检查仍然失败，请在另一台机器上从官方 Releases 页面下载 `.exe` 安装程序并复制过来。请对照已发布的 SHA-256 校验和进行校验。
 7. 在离线机器上，如果缺少 WebView2 Runtime，请先安装它，再运行 TRUE 安装程序。
 
 ### 为什么没有出现更新
@@ -70,7 +70,7 @@ Windows 11 通常包含 WebView2。Windows 10 可能没有，尤其是在较旧�
 
 ### 为什么会出现警告
 
-0.1.0 版本计划不带 Authenticode 证书。Windows SmartScreen 会检查安装程序的 Windows 代码签名证书和信誉。没有证书时，Windows 可能显示：
+0.1.0 版本不带 Authenticode 证书。Windows SmartScreen 会检查安装程序的 Windows 代码签名证书和信誉。没有证书时，Windows 可能显示：
 
 - **Windows 已保护你的电脑**（SmartScreen）。
 - 用户账户控制提示中的 **未知发布者**。
@@ -81,7 +81,7 @@ Windows 11 通常包含 WebView2。Windows 10 可能没有，尤其是在较旧�
 ### 该怎么做
 
 1. 确认文件来自官方 [TRUE Releases 页面](https://github.com/BuTrue/TRUE/releases)。不要使用第三方下载站点或镜像。
-2. 如果版本发布了校验和文件，请把安装程序的 SHA-256 值与已发布值比对。
+2. 请把安装程序的 SHA-256 值与已发布的校验和文件比对。
 3. 对于 SmartScreen 警告，选择 **更多信息** 并查看应用和发布者。只有在你信任来源时才继续。
 4. 如果 Windows 要求管理员权限，请停止并核对文件。TRUE 按当前用户安装设计，不需要管理员权限；意外的提权提示是重新核对下载文件的理由。
 5. 不要为了安装 TRUE 而全局关闭 SmartScreen。如果组织策略阻止安装程序，请联系管理员。
@@ -265,4 +265,4 @@ TRUE 通过 ADInstruments 的 `ADIDatIOWin64.dll` 读取 LabChart `.adicht` 记�
 - [安全与信任](security.md)：签名模型、校验和验证和私有漏洞报告。
 - [数据与隐私](data-and-privacy.md)：数据位置、备份和日志内容。
 - [常见问题](faq.md)：关于格式、数据、更新和支持的简短回答。
-- [发布说明](release-notes.md)：计划范围和待验证项。
+- [发布说明](release-notes.md)：发布范围和待验证项。

@@ -23,7 +23,7 @@ For the update flow itself, see [Updating TRUE](updates.md). For signatures, che
 | No in-app analytics or telemetry reporting path | Source review found no reporting path; ONNX Runtime telemetry is disabled. This is not a third-party audit or compliance certification. |
 | Update check and update download | Updater UI implemented; published-release E2E and signature-rejection tests pending |
 | Overwrite-install and uninstall preservation | Intended release behavior; end-to-end tests are pending |
-| ADI SDK DLL, approved TRUE models, and ONNX Runtime in the installer | Planned release contents with third-party notices; final installer contents pending verification. ONNX Runtime byte-level provenance and license verified (hash-identical to the official PyPI CPU wheel DLL, MIT notices preserved); clean-machine behavior still pending verification. The HRV R-peak model is excluded. |
+| ADI SDK DLL, approved TRUE models, and ONNX Runtime in the installer | Bundled with third-party notices. ONNX Runtime byte-level provenance and license verified (hash-identical to the official PyPI CPU wheel DLL, MIT notices preserved); clean-machine behavior still pending verification. The HRV R-peak model is excluded. |
 
 ## Where TRUE stores data
 
@@ -142,9 +142,9 @@ The 0.1.0 application source contains no analytics, advertising, or telemetry re
 
 ### Install
 
-TRUE 0.1.0 is planned as a per-user NSIS installation for Windows x64. The expected installation folder is `%LOCALAPPDATA%\Programs\TRUE`; administrator rights are not expected. The planned 0.1.0 installer is not Authenticode-signed, so Windows SmartScreen may warn about an unknown publisher. The installer may download the WebView2 Runtime from Microsoft if it is missing.
+TRUE 0.1.0 is distributed as a per-user NSIS installation for Windows x64. The installation folder is `%LOCALAPPDATA%\Programs\TRUE`; administrator rights are not expected. The 0.1.0 installer is not Authenticode-signed, so Windows SmartScreen may warn about an unknown publisher. The installer may download the WebView2 Runtime from Microsoft if it is missing.
 
-The planned 0.1.0 release scope includes a hash-matched ADI SDK DLL with its third-party notice, approved TRUE model files, and the ONNX Runtime DLL and notices. The ONNX Runtime DLL's byte-level provenance and license are verified (SHA-256-identical to the DLL in the official PyPI CPU wheel `onnxruntime-1.26.0`, MIT license and notices preserved). Final installer contents and clean-machine behavior are still subject to release verification. The HRV R-peak model is excluded from this release.
+The 0.1.0 package includes a hash-matched ADI SDK DLL with its third-party notice, approved TRUE model files, and the ONNX Runtime DLL and notices. The ONNX Runtime DLL's byte-level provenance and license are verified (SHA-256-identical to the DLL in the official PyPI CPU wheel `onnxruntime-1.26.0`, MIT license and notices preserved). Clean-machine behavior is still subject to release verification. The HRV R-peak model is excluded from this release.
 
 ### Overwrite installation
 

@@ -38,7 +38,7 @@ TRUE 的模型推理在本地执行。应用提供可配置的 CPU 线程数、L
 
 | 格式 | 支持情况 | 说明 |
 |---|---|---|
-| LabChart `.adicht` | 计划通过随包 ADI SDK 支持；干净机器验证待完成 | 计划中的 0.1.0 发布范围包括哈希匹配的 ADI SDK DLL 及其第三方声明。最终安装程序内容和干净机器行为待验证。如果安装程序的 SDK DLL 缺失或加载失败，请重新安装官方安装程序；不要用其他来源的 DLL 替代。 |
+| LabChart `.adicht` | 通过随包 ADI SDK 支持；干净机器验证待完成 | 0.1.0 安装包包含哈希匹配的 ADI SDK DLL 及其第三方声明。干净机器行为待验证。如果安装程序的 SDK DLL 缺失或加载失败，请重新安装官方安装程序；不要用其他来源的 DLL 替代。 |
 | emka `.mkt` | 支持 | 通常用于呼吸。 |
 | EDF / EDF+ / BDF | 支持 | 多通道记录，通常为睡眠。EDF 为 16 位；BDF 为 24 位。 |
 | NumPy `.npy` | 有限支持 | 仅支持数值数组。文件不携带采样率；见下文。 |
@@ -50,13 +50,13 @@ TRUE 的模型推理在本地执行。应用提供可配置的 CPU 线程数、L
 
 ### ADI SDK、模型和 ONNX Runtime 是否包含在内？
 
-计划中的 0.1.0 发布范围包括带第三方声明的哈希匹配 ADI SDK DLL、TRUE 自研睡眠分期模型与叹息（sigh）集成模型文件，以及 ONNX Runtime DLL 和声明。上述自研模型已实现，并会按发布文档所述随包提供；SleepGPT 及其他可选模型仍在规划中，尚未集成。ONNX Runtime DLL 的字节级来源与许可已核验（与官方 PyPI CPU wheel `onnxruntime-1.26.0` 中的 DLL SHA-256 一致，MIT 声明保留）。最终安装程序内容和干净机器行为尚未完成端到端验证。HRV R-peak ONNX 模型不包含在此版本中。
+0.1.0 安装包包含带第三方声明的哈希匹配 ADI SDK DLL、TRUE 自研睡眠分期模型与叹息（sigh）集成模型文件，以及 ONNX Runtime DLL 和声明。上述自研模型已实现，并已按发布文档所述随包提供；SleepGPT 及其他可选模型仍在规划中，尚未集成。ONNX Runtime DLL 的字节级来源与许可已核验（与官方 PyPI CPU wheel `onnxruntime-1.26.0` 中的 DLL SHA-256 一致，MIT 声明保留）。干净机器行为尚未完成端到端验证。HRV R-peak ONNX 模型不包含在此版本中。
 
 如果分析找不到所需模型或运行时，TRUE 会报告错误。它不会自动下载模型。模型效果取决于数据和任务，本文档不对第三方模型作优劣断言。
 
 ### 为什么我的 `.adicht` 文件无法打开？
 
-`.adicht` 是 LabChart 的封闭文件格式。TRUE 通过 ADInstruments `ADIDatIOWin64.dll` 读取它。0.1.0 发布计划包括一个特定的哈希匹配 DLL 及其声明，但这条路径尚未完成干净机器端到端测试。不应需要单独安装 LabChart。
+`.adicht` 是 LabChart 的封闭文件格式。TRUE 通过 ADInstruments `ADIDatIOWin64.dll` 读取它。0.1.0 安装包包含一个特定的哈希匹配 DLL 及其声明，但这条路径尚未完成干净机器端到端测试。不应需要单独安装 LabChart。
 
 如果你的构建仍无法打开 `.adicht`：
 
@@ -193,7 +193,7 @@ TRUE 原地打开源记录，不会重写它们。它会写入伴生文件和新
 
 ### 为什么 Windows SmartScreen 对安装程序发出警告？
 
-计划中的 0.1.0 安装程序没有 Authenticode 签名，因此 Windows 可能显示 **未知发布者** 或 **Windows 已保护你的电脑**。这与 TRUE 的更新签名是分开的。请确认下载来自官方 Releases 页面，如果版本发布了 SHA-256 校验和则进行比对，只有在你信任来源时才继续。不要全局关闭 SmartScreen。见[安全与信任](security.md)。
+0.1.0 安装程序没有 Authenticode 签名，因此 Windows 可能显示 **未知发布者** 或 **Windows 已保护你的电脑**。这与 TRUE 的更新签名是分开的。请确认下载来自官方 Releases 页面，并与已发布的 SHA-256 校验和进行比对，只有在你信任来源时才继续。不要全局关闭 SmartScreen。见[安全与信任](security.md)。
 
 ### 更新或卸载会删除我的数据吗？
 
@@ -255,7 +255,7 @@ Windows、Microsoft Edge WebView2、GitHub 和其他第三方组件可能按照�
 
 ### TRUE 是开源软件吗？
 
-不是。应用源码保持私有，不在本仓库发布，也不提供源码申请或分阶段开放计划。本仓库仅分发文档、安装器和更新元数据；安装器和更新元数据将在 0.1.0 实际发布后加入。有关当前许可条款，请参阅[中文 README](../../README.zh-CN.md#license)的专有许可部分。
+不是。应用源码保持私有，不在本仓库发布，也不提供源码申请或分阶段开放计划。本仓库仅分发文档、安装器和更新元数据；0.1.0 安装器和更新元数据已在 Releases 页面发布。有关当前许可条款，请参阅[中文 README](../../README.zh-CN.md#专有许可)的专有许可部分。
 
 ### 我可以参与开发或合作吗？
 
@@ -271,7 +271,7 @@ Windows、Microsoft Edge WebView2、GitHub 和其他第三方组件可能按照�
 
 ### 已知限制有哪些？
 
-- LabChart `.adicht` 支持依赖 ADI SDK DLL。计划中的 0.1.0 发布范围包括带声明的哈希匹配 DLL，但干净机器端到端验证仍待完成。
+- LabChart `.adicht` 支持依赖 ADI SDK DLL。0.1.0 安装包包含带声明的哈希匹配 DLL，但干净机器端到端验证仍待完成。
 - HRV R-peak 模型不包含在此版本中。其他可选分析依赖该构建所包含或导入的模型和 ONNX Runtime。
 - 安装程序没有 Authenticode 签名，因此 SmartScreen 可能警告。
 - 不承诺自动回滚。

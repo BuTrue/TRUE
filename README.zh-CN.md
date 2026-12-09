@@ -1,64 +1,85 @@
 [English](README.md) | [简体中文](README.zh-CN.md)
 
 <p align="center">
-  <img src="assets/true-banner.svg" alt="TRUE：用于心电图与心率变异性、呼吸、睡眠以及饮水（舔水）分析的 Windows 本地优先工作区" width="1200">
+  <a href="https://github.com/BuTrue/TRUE/releases">
+    <img src="assets/true-banner.svg" alt="TRUE：用于心电图与心率变异性、呼吸、睡眠以及饮水（舔水）分析的 Windows 本地优先工作区" width="1200">
+  </a>
 </p>
 
-# TRUE
+<h1 align="center">TRUE</h1>
 
-**用于 ECG / HRV、呼吸、睡眠以及饮水（舔水）分析的 Windows 本地优先工作区。**
+<p align="center">
+  <strong>心电 / HRV · 呼吸 · 睡眠 · 饮水（舔水）</strong><br>
+  <strong>用于生理信号复核与分析的 Windows 本地优先桌面工作区。</strong>
+</p>
+
+<p align="center">
+  <a href="#发布状态"><img src="https://img.shields.io/badge/release-0.1.0-16A34A?style=flat-square" alt="发布版本 0.1.0"></a>
+  <a href="#windows-要求"><img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-0078D6?style=flat-square&logo=windows&logoColor=white" alt="Windows 10/11 x64"></a>
+  <a href="#隐私与安全"><img src="https://img.shields.io/badge/local--first-no%20telemetry-0E7490?style=flat-square" alt="本地优先，无遥测"></a>
+  <a href="#专有许可"><img src="https://img.shields.io/badge/license-proprietary-6B7280?style=flat-square" alt="专有许可"></a>
+</p>
+
+<p align="center">
+  <a href="#安装"><b>下载 Windows 版</b></a> &nbsp;·&nbsp;
+  <a href="#界面预览">界面预览</a> &nbsp;·&nbsp;
+  <a href="#快速开始">快速开始</a> &nbsp;·&nbsp;
+  <a href="#四个分析领域">分析领域</a> &nbsp;·&nbsp;
+  <a href="#文档">文档</a> &nbsp;·&nbsp;
+  <a href="https://github.com/BuTrue/TRUE/releases">发布页面</a>
+</p>
+
+> **发布状态 — TRUE 0.1.0 已发布。** Windows x64 安装程序、minisign 签名、更新清单和校验和已上线[发布页面](https://github.com/BuTrue/TRUE/releases)。0.1.0 安装程序不带 Authenticode 签名，因此 Windows SmartScreen 可能显示警告。部分发布验收项目仍待完成；升级前请阅读[发布状态](#发布状态)与[发布说明](docs/zh-CN/release-notes.md)，并备份重要的记录、项目和标注文件。
 
 TRUE 将多通道波形查看、领域检测与分析、标注和导出整合到一个桌面应用中。分析在你的计算机上运行：无需账户、无需云端工作区，也没有用户行为分析或遥测客户端。
 
 本仓库是 TRUE 的公开发布通道，包含用户文档、品牌资产，以及[发布页面](https://github.com/BuTrue/TRUE/releases)上已发布的 0.1.0 安装程序和更新元数据。应用源码、模型训练数据和内部构建配置不在本仓库发布。
 
+<a id="界面预览"></a>
+## 界面预览
+
 <p align="center">
-  <a href="https://github.com/BuTrue/TRUE"><img src="https://img.shields.io/badge/GitHub-BuTrue%2FTRUE-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub 仓库：BuTrue/TRUE"></a>
-  <a href="#windows-requirements"><img src="https://img.shields.io/badge/target-Windows%2010%2F11%20x64-0078D6?style=flat-square&logo=windows&logoColor=white" alt="目标平台：Windows 10/11 x64"></a>
-  <a href="#release-status"><img src="https://img.shields.io/badge/0.1.0-published-16a34a?style=flat-square" alt="TRUE 0.1.0 已发布"></a>
-  <a href="#proprietary-license"><img src="https://img.shields.io/badge/license-proprietary-6b7280&style=flat-square" alt="专有许可"></a>
+  <img src="assets/screenshots/workspace-dark.png" alt="TRUE 工作区：菜单栏、分析域切换、数据与分析侧栏、多通道 ECG 波形和结果页签" width="100%">
 </p>
+<p align="center"><sub>波形工作区，深色主题。演示记录；界面默认简体中文，并提供部分英文外壳翻译。</sub></p>
 
-> **发布状态：TRUE 0.1.0 已发布。** Windows x64 安装程序、minisign 签名、更新清单和校验和已上线[发布页面](https://github.com/BuTrue/TRUE/releases)。四域工作区和更新界面已经实现。已发布版本上的更新端到端测试、对未签名或被篡改更新包的拒绝、覆盖安装/卸载后的数据保留，以及干净机器上的 `.adicht` 导入仍待完成。0.1.0 安装程序不带 Authenticode 签名。升级前请备份重要的记录、项目和标注文件。发布范围与待验证项目详见[发布说明](docs/zh-CN/release-notes.md)。
+<table>
+  <tr>
+    <td width="50%"><img src="assets/screenshots/workspace-light.png" alt="TRUE 波形工作区，浅色主题" width="100%"></td>
+    <td width="50%"><img src="assets/screenshots/settings-dark.png" alt="TRUE 设置：主题、强调色、波形线宽与通道配色" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>浅色主题</sub></td>
+    <td align="center"><sub>设置 — 主题、强调色、线宽、通道配色</sub></td>
+  </tr>
+</table>
 
-**快速链接：[为什么选择 TRUE](#why-true) · [分析领域](#analysis-domains) · [安装](#install) · [快速开始](#quick-start) · [文档](#documentation) · [支持](#support)**
-
-<a id="why-true"></a>
+<a id="为什么选择-true"></a>
 ## 为什么选择 TRUE
 
-- **一个工作区，四个领域。** ECG / HRV、呼吸、睡眠和饮水（舔水）记录共享统一的波形、标注、项目和导出流程。
-- **本地优先。** 检测、评分、指标、标注和导出都在你的计算机上运行。仅在检查/下载更新时，以及部分机器首次安装时，才需要互联网连接。
-- **为信号复核而设计，而不只是给出数字。** 缩放、平移、选区、叠加、手动峰与噪声编辑、行为标注、睡眠分期、睡眠分期图和舔水栅格图都紧邻信号显示。
-- **支持实验格式与伴随文件。** 可打开 LabChart、EDF/BDF、emka、文本和 NumPy 输入，并将行为、睡眠评分和标注文件保留在原始记录旁。
-- **明确的导出。** 根据已保存的分析状态和明确设置，导出表格、报告、逐拍数据、波形和图形。
+| 设计原则 | 实际含义 |
+|---|---|
+| **一个工作区，四个领域** | 心电 / HRV、呼吸、睡眠和饮水（舔水）记录共享统一的波形、标注、项目和导出流程。 |
+| **本地优先** | 检测、评分、指标、标注和导出都在你的计算机上运行。仅在检查/下载更新时，以及部分机器首次安装时，才需要互联网连接。 |
+| **为信号复核而设计，而不只是给出数字** | 缩放、平移、选区、叠加、手动峰与噪声编辑、行为标注、睡眠分期、睡眠分期图和舔水栅格图都紧邻信号显示。 |
+| **支持实验格式与伴随文件** | 可打开 LabChart、EDF/BDF、emka、文本和 NumPy 输入，并将行为、睡眠评分和标注文件保留在原始记录旁。 |
+| **明确的导出** | 根据已保存的分析状态和明确设置，导出表格、报告、逐拍数据、波形和图形。 |
 
-<a id="analysis-domains"></a>
+<a id="四个分析领域"></a>
 ## 四个分析领域
 
-下表汇总了文档记载的 0.1.0 能力范围。工作流程、结果标签页和领域限制详见[用户指南](docs/zh-CN/user-guide.md)。
+| **心电 / HRV**<br><sub>LabChart · EDF/BDF · NumPy · 文本</sub> | **呼吸**<br><sub>LabChart · emka · 文本</sub> | **睡眠**<br><sub>EDF/BDF EEG + EMG</sub> | **饮水（舔水）**<br><sub>LabChart</sub> |
+|:---|:---|:---|:---|
+| 多通道心电查看<br>使用内置检测器或明确提供的兼容 ONNX 模型进行 R 峰检测<br>手动峰与噪声编辑<br>时域、频域和非线性 HRV 指标<br>阶段与长期分析<br>报告和逐拍导出 | 呼吸检测<br>逐次呼吸和汇总指标<br>来自伴随工作簿的行为标注<br>频谱和信号质量视图<br>叹气、暂停和嗅探事件复核<br>裁剪与导出 | 手动睡眠评分<br>基于阈值的分期<br>可选 ONNX 分期<br>睡眠分期图<br>与 DB3 评分的一致性统计 | 舔水检测<br>爆发和微结构指标<br>单瓶和双瓶分析<br>Laser 开/关对比<br>舔水栅格图和组间比较工具 |
 
-| 领域 | 典型记录 | 主要能力 |
-|---|---|---|
-| **ECG / HRV** | LabChart `.adicht`（计划随包提供 SDK 运行时）、EDF/BDF、NumPy `.npy`、文本波形 | 多通道查看；使用内置检测器或明确提供的兼容 ONNX 模型进行 R 峰检测；手动峰与噪声编辑；时域、频域和非线性 HRV 指标；阶段与长期分析；报告和逐拍导出 |
-| **呼吸** | 文本/CSV/TSV/DAT、emka `.mkt`、LabChart `.adicht` | 呼吸检测；逐次呼吸和汇总指标；来自伴随工作簿的行为标注；频谱和信号质量视图；叹气、暂停和嗅探事件复核；裁剪与导出 |
-| **睡眠** | EDF/BDF EEG/EMG；同名 `.db3` 评分；`.deepsleep` 标注 | 手动睡眠评分；基于阈值的分期；可选 ONNX 分期；睡眠分期图；与 DB3 评分的一致性统计 |
-| **饮水（舔水）** | LabChart `.adicht` | 舔水检测；爆发和微结构指标；单瓶和双瓶分析；Laser 开/关对比；舔水栅格图和组间比较工具 |
+共享工作流还包括分析设置、模型选择、批量目录处理、裁剪与导出、任务进度与取消、本地日志，以及用于分组保存已打开记录、视图状态、模型选择、设置覆盖项和未保存标注编辑的项目文件（`.sl`）。自动保存草稿（`.hmu`）用于恢复未保存的项目状态。工作流程、结果标签页和领域限制详见[用户指南](docs/zh-CN/user-guide.md)。
 
-<a id="shared-workflow"></a>
-## 共享工作流
-
-- 支持缩放、平移、选区、叠加，以及将选区复制为 SVG 或 TSV 的多通道波形查看。
-- 分析设置、模型选择、批量目录处理、裁剪/导出、任务进度与取消，以及本地日志。
-- 面向 ECG 峰与噪声、呼吸行为、睡眠阶段和峰复核流程的标注工具。
-- 项目文件（`.sl`）可分组保存已打开的记录、视图状态、模型选择、设置覆盖项和未保存的标注编辑。自动保存草稿（`.hmu`）用于恢复未保存的项目状态。
-- 按领域提供导出，包括 CSV、JSON、XLSX、PDF、逐拍 Parquet、波形 PNG 和逐次呼吸表格。
-
-<a id="supported-formats"></a>
-## 支持的格式与伴随文件
+<a id="支持格式与伴随文件"></a>
+## 支持格式与伴随文件
 
 | 输入 | 典型用途 | 状态与说明 |
 |---|---|---|
-| LabChart `.adicht` | ECG、呼吸、饮水 | 计划通过随包提供的 ADInstruments SDK 运行时读取；干净机器验证待完成。多片段文件可能包含多条记录。 |
+| LabChart `.adicht` | 心电、呼吸、饮水 | 通过随包提供的 ADInstruments SDK 运行时读取；干净机器验证待完成。多片段文件可能包含多条记录。 |
 | EDF / EDF+ / BDF | 睡眠和其他多通道记录 | 支持。EDF 为 16 位；BDF 为 24 位。 |
 | emka `.mkt` | 呼吸 | 支持；通常与 emka 文本导出配套使用。 |
 | 文本 `.txt`、`.csv`、`.tsv`、`.dat` | 通用波形和呼吸 | 支持。优先使用 UTF-8；文本文件可能回退到 GBK。时间列可提供采样率。 |
@@ -71,7 +92,7 @@ TRUE 将多通道波形查看、领域检测与分析、标注和导出整合到
 
 **可选的模型分析。** 核心检测和基于阈值的分析无需 ONNX。0.1.0 安装包已包含 ONNX Runtime 以及已批准的睡眠和叹气模型，使这些分析无需单独安装 ONNX。ONNX Runtime DLL 的字节级来源与许可已核验：暂存 DLL 与官方 PyPI CPU wheel `onnxruntime-1.26.0-cp311-cp311-win_amd64.whl` 中的 DLL 字节一致，MIT 许可与第三方声明保留。运行时 CPU 推理和干净机器验收仍待完成。HRV R 峰 ONNX 模型不包含在发布范围内；内置 R 峰检测器仍可用。其他可选模型可能需要额外文件。已发布资产清单详见[发布说明](docs/zh-CN/release-notes.md)。
 
-<a id="windows-requirements"></a>
+<a id="windows-要求"></a>
 ## Windows 要求
 
 TRUE 0.1.0 的目标平台为：
@@ -84,12 +105,16 @@ TRUE 0.1.0 的目标平台为：
 
 对于非常大的记录，交互查看时可能加载有界工作窗口。状态栏会报告实际加载的区间；在支持的情况下，长期记录分析选项可以从磁盘流式读取。无需单独安装 Python，也无需账户。
 
-<a id="install"></a>
+<a id="安装"></a>
 ## 安装
 
-TRUE 0.1.0 已面向 Windows 10/11 x64 发布。
+<p align="center">
+  <a href="https://github.com/BuTrue/TRUE/releases/download/v0.1.0/TRUE_0.1.0_x64-setup.exe">
+    <img src="https://img.shields.io/badge/Download-TRUE%200.1.0%20for%20Windows%20x64-0891B2?style=for-the-badge&logo=windows&logoColor=white" alt="下载 TRUE 0.1.0 Windows x64 安装程序">
+  </a>
+</p>
 
-[下载 TRUE 0.1.0 安装程序](https://github.com/BuTrue/TRUE/releases/download/v0.1.0/TRUE_0.1.0_x64-setup.exe)
+TRUE 0.1.0 已面向 Windows 10/11 x64 发布。
 
 1. 打开[发布页面](https://github.com/BuTrue/TRUE/releases)，选择 0.1.0 版本。
 2. 下载 `TRUE_0.1.0_x64-setup.exe`。
@@ -107,8 +132,8 @@ TRUE 0.1.0 已面向 Windows 10/11 x64 发布。
 
 0.1.0 安装程序不带 Authenticode 签名，因此 Windows SmartScreen 可能显示未知发布者警告。请查看发布者信息，确认下载来自本仓库，并且仅在信任来源时继续。不要为安装 TRUE 而全局关闭 SmartScreen。签名模型详见[安全性与信任](docs/zh-CN/security.md)。
 
-<a id="quick-start"></a>
-## 五分钟快速开始
+<a id="快速开始"></a>
+## 快速开始
 
 安装完成后，首次使用的预期流程是：
 
@@ -120,7 +145,16 @@ TRUE 0.1.0 已面向 Windows 10/11 x64 发布。
 
 对于多通道记录，TRUE 可能在分析前询问要加载哪些通道。分析通道与显示通道相互独立；更改已加载通道可能重新加载记录，并将先前结果标记为过期。详情详见[入门指南](docs/zh-CN/getting-started.md)和[用户指南](docs/zh-CN/user-guide.md)。
 
-<a id="release-status"></a>
+<a id="010-新特性"></a>
+## 0.1.0 新特性
+
+- 统一的心电 / HRV、呼吸、睡眠和饮水（舔水）工作流，涵盖波形复核、标注、项目和导出。
+- 提升 EEG 平移与缩放性能：复用更高分辨率的包络，减少冗余 IPC 与侧栏指标计算。
+- 可配置的标注 epoch 锚点（默认 30%；50%/38% 预设）、选区安全的标注行为，以及 5 秒默认睡眠 epoch。
+- 改进启动恢复、对话框、菜单、设置、焦点处理、悬浮窗几何与中文界面覆盖。
+- 有界导出队列；加固标注、分析、取消和记录切换的异步生命周期。
+
+<a id="发布状态"></a>
 ## 发布状态
 
 TRUE 0.1.0 已发布。下表区分 0.1.0 应用中已实现的内容和已通过发布验收的内容。
@@ -140,7 +174,7 @@ TRUE 0.1.0 已发布。下表区分 0.1.0 应用中已实现的内容和已通�
 
 这些待完成项目是发布验收门槛，而不是可选润色。在[发布说明](docs/zh-CN/release-notes.md)和[更新说明](docs/zh-CN/updates.md)将其记录为已验证之前，请把它们视为预期行为并保留备份。
 
-<a id="updates-and-trust"></a>
+<a id="更新与信任"></a>
 ## 更新与信任
 
 已实现的更新界面设计为在启动时以及从 **About TRUE** 和 **Update Settings** 按需检查本仓库。当有新版本可用时，TRUE 会显示版本和发布说明；只有你选择继续后，才会下载已签名安装程序、显示进度、在安装前验证 `.exe.sig` 签名、覆盖当前版本，并重新启动 TRUE 一次。
@@ -153,11 +187,11 @@ TRUE 0.1.0 已发布。下表区分 0.1.0 应用中已实现的内容和已通�
 | TRUE 更新签名（minisign，`.exe.sig`） | 更新包由 TRUE 的更新密钥签名，且签名后未被修改 | TRUE 安装应用内更新之前 |
 | SHA-256 校验和 | 下载文件与已发布文件逐字节一致 | 你选择验证手动下载时 |
 
-- **0.1.0 安装程序不带 Authenticode 签名。** 因此 Windows 可能显示 **Unknown publisher** 或 **Windows protected your PC**。更新签名是独立机制：Windows 安装程序未签名并不会移除应用内更新签名检查。校验和能检测下载损坏，但不是发布者身份检查。手动下载的安装程序不会经过应用内更新器的签名检查，因此请仅从本仓库的发布页面下载，并在提供校验和时进行比对。
+- **0.1.0 安装程序不带 Authenticode 签名。** 因此 Windows 可能显示 **Unknown publisher** 或 **Windows protected your PC**。更新签名是独立机制：Windows 安装程序未签名并不会移除应用内更新签名检查。校验和能检测下载损坏，但不是发布者身份检查。手动下载的安装程序不会经过应用内更新器的签名检查，因此请仅从本仓库的发布页面下载，并与已发布的校验和进行比对。
 
 覆盖安装预期仅替换应用文件，不删除设置、项目或标注。自定义 NSIS 卸载程序没有“删除应用数据”选项；卸载预期移除应用，同时保留用户数据。这些保留行为属于验收要求，尚未完成端到端测试。开始更新前请保存工作；自动保存不能替代手动保存。不承诺自动回滚。预期流程和备份指导详见[更新说明](docs/zh-CN/updates.md)与[数据与隐私](docs/zh-CN/data-and-privacy.md)。
 
-<a id="privacy-and-security"></a>
+<a id="隐私与安全"></a>
 ## 隐私与安全
 
 TRUE 在本地处理记录。它不需要账户，不上传记录或分析结果，也不包含用户行为分析或遥测上报客户端。唯一预期的应用主动网络访问是更新检查，以及在你接受更新后从本仓库 GitHub Releases 下载更新。更新检查通过 HTTPS 请求公开的 `latest.json` 清单，不包含记录、标注、项目内容、设置、日志或本地文件名；GitHub 会收到 IP 地址、时间、请求 URL 和用户代理等普通请求元数据。如果缺少 WebView2 Runtime，安装程序可能从 Microsoft 下载它。
@@ -177,7 +211,7 @@ TRUE 在本地处理记录。它不需要账户，不上传记录或分析结果
 
 如发现安全漏洞，请使用仓库的 **Security** 标签页和私密漏洞报告，而不是公开 issue。不要公开漏洞详情、概念验证文件或受影响数据。详见[安全政策](SECURITY.md)。这些陈述描述已记载的行为和设计边界，不代表合规认证。
 
-<a id="documentation"></a>
+<a id="文档"></a>
 ## 文档
 
 | 文档 | 内容 |
@@ -193,30 +227,7 @@ TRUE 在本地处理记录。它不需要账户，不上传记录或分析结果
 | [中文文档索引](docs/zh-CN/README.md) | 全部中文文档、对应英文版本和公开支持渠道。 |
 | [发布页面](https://github.com/BuTrue/TRUE/releases) | 已发布安装程序、签名、更新元数据、校验和与版本特定说明。 |
 
-<a id="brand-assets"></a>
-## 品牌资产
-
-<p align="left">
-  <img src="assets/true-icon.png" alt="TRUE 应用图标" width="96">
-</p>
-
-- 横幅：[true-banner.svg](assets/true-banner.svg)
-- 图标：[true-icon.png](assets/true-icon.png)
-- 社交预览图：[true-social-preview.png](assets/true-social-preview.png)
-
-<a id="sponsors"></a>
-## 赞助支持
-
-TRUE 的开发得到以下科研支持计划的赞助：
-
-| [Qoder 科研支持计划](https://qoder.com/zh) | [StepThesis 阶跃科研助力计划](https://platform.stepfun.com/stepthesis) |
-|---|---|
-| <a href="https://qoder.com/zh"><img src="assets/sponsors/qoder-research.png" alt="Qoder 科研支持计划" height="36"></a> | <a href="https://platform.stepfun.com/stepthesis"><img src="assets/sponsors/stepthesis.svg" alt="StepThesis 阶跃科研助力计划" height="36"></a> |
-| 感谢其对 TRUE 持续开发的赞助支持。 | 感谢其对 TRUE 持续开发的赞助支持。 |
-
-感谢两家赞助方对项目的支持。赞助不改变项目的所有权与决策，也不表示赞助方对 TRUE 的技术方案或输出作出背书。
-
-<a id="known-limitations"></a>
+<a id="已知限制"></a>
 ## 已知限制
 
 - **0.1.0 已发布。** 发布说明描述的是已发布版本的范围与仍待完成的验收项目。
@@ -230,7 +241,7 @@ TRUE 的开发得到以下科研支持计划的赞助：
 - **加密项目依赖 Windows 用户密钥环。** 丢失密钥环可能导致加密项目和自动保存无法读取。
 - **TRUE 不是医疗器械。** 它为研究和实验数据提供计算测量，不提供自动诊断，也不替代临床判断。不作合规认证声明。
 
-<a id="support"></a>
+<a id="支持"></a>
 ## 支持
 
 请使用[问题跟踪器](https://github.com/BuTrue/TRUE/issues)报告发布、安装、应用问题或文档更正。请提供 TRUE 版本、Windows 版本、复现步骤和准确错误文本。不要发布机密记录、个人数据、凭据、许可文件、私有配置或其他敏感文件。请描述问题，或附加最小的合成示例。如发现安全漏洞，请使用 **Security** 标签页和私密漏洞报告，而不是公开 issue。
@@ -248,13 +259,36 @@ TRUE 的开发得到以下科研支持计划的赞助：
 - macOS、Linux 或 Windows ARM64 构建。
 - 临床解读、诊断或治疗建议。
 
-<a id="license"></a>
-<a id="proprietary-license"></a>
+<a id="赞助支持"></a>
+## 赞助支持
+
+TRUE 的开发得到以下科研支持计划的赞助：
+
+| [Qoder 科研支持计划](https://qoder.com/zh) | [StepThesis 阶跃科研助力计划](https://platform.stepfun.com/stepthesis) |
+|---|---|
+| <a href="https://qoder.com/zh"><img src="assets/sponsors/qoder-research.png" alt="Qoder 科研支持计划" height="36"></a> | <a href="https://platform.stepfun.com/stepthesis"><img src="assets/sponsors/stepthesis.svg" alt="StepThesis 阶跃科研助力计划" height="36"></a> |
+| 感谢其对 TRUE 持续开发的赞助支持。 | 感谢其对 TRUE 持续开发的赞助支持。 |
+
+感谢两家赞助方对项目的支持。赞助不改变项目的所有权与决策，也不表示赞助方对 TRUE 的技术方案或输出作出背书。
+
+<a id="品牌资产"></a>
+## 品牌资产
+
+<p align="left">
+  <img src="assets/true-icon.png" alt="TRUE 应用图标" width="96">
+</p>
+
+- 横幅：[true-banner.svg](assets/true-banner.svg)
+- 图标：[true-icon.png](assets/true-icon.png)
+- 社交预览图：[true-social-preview.png](assets/true-social-preview.png)
+- 界面截图：[assets/screenshots](assets/screenshots)
+
+<a id="专有许可"></a>
 ## 专有许可
 
-TRUE 是专有软件，保留所有权利。本仓库仅分发文档，并在发布后分发安装程序和更新元数据。本仓库不授予任何源码许可。没有 `LICENSE` 文件并不意味着授予复制、修改或再分发应用源码的权限。
+TRUE 是专有软件，保留所有权利。本仓库仅分发文档、安装程序和更新元数据。本仓库不授予任何源码许可。没有 `LICENSE` 文件并不意味着授予复制、修改或再分发应用源码的权限。
 
-<a id="third-party-components"></a>
+<a id="第三方组件"></a>
 ## 第三方组件
 
-TRUE 的 Windows 版本依赖 ADInstruments SDK 运行时、ONNX Runtime 和 Microsoft Edge WebView2 Runtime 等第三方组件。ADInstruments SDK 和 ONNX Runtime 随包提供；如果缺少 WebView2，安装程序可能下载它。这些组件遵循各自许可。已发布安装包包含所需的第三方通知；最终安装程序内容和资产存在性已核验。当前状态详见[发布说明](docs/zh-CN/release-notes.md)和[安全性与信任](docs/zh-CN/security.md)。
+TRUE 的 Windows 版本依赖 ADInstruments SDK 运行时、ONNX Runtime 和 Microsoft Edge WebView2 Runtime 等第三方组件。ADInstruments SDK 和 ONNX Runtime 随包提供；如果缺少 WebView2，安装程序可能下载它。这些组件遵循各自许可。已发布安装包包含所需的第三方通知；安装程序内容和资产存在性已核验。当前状态详见[发布说明](docs/zh-CN/release-notes.md)和[安全性与信任](docs/zh-CN/security.md)。

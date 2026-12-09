@@ -2,7 +2,7 @@
 
 本目录是 TRUE 公开文档的简体中文版本。TRUE 是一款本地优先的 Windows 桌面工作区，用于 ECG / HRV、呼吸、睡眠和饮水（舔水）分析。英文原文位于上层 `docs/` 目录；每篇中文文档也在标题旁给出对应的英文版本链接。
 
-> **发布状态：TRUE 0.1.0 即将发布。** 首个公开 Windows x64 版本尚未发布。应用和更新界面已实现，但发布验收尚未完成：在已发布、已签名版本上的更新端到端测试、未签名或被篡改更新包的拒绝、覆盖安装/卸载时的数据保留，以及干净机器上的 LabChart `.adicht` 导入，均仍待完成。升级前请备份重要记录、项目和标注文件。详见[发布说明](release-notes.md)。
+> **发布状态：TRUE 0.1.0 已发布。** 安装程序、minisign 签名、更新清单和校验和已上线[发布页面](https://github.com/BuTrue/TRUE/releases)。应用和更新界面已实现，但发布验收尚未完成：在已发布、已签名版本上的更新端到端测试、未签名或被篡改更新包的拒绝、覆盖安装/卸载时的数据保留，以及干净机器上的 LabChart `.adicht` 导入，均仍待完成。升级前请备份重要记录、项目和标注文件。详见[发布说明](release-notes.md)。
 
 ## 文档索引
 
@@ -14,16 +14,16 @@
 | [故障排除](troubleshooting.md) | 常见错误、WebView2、ADInstruments SDK、ONNX Runtime、日志和导出问题。 | [Troubleshooting](../troubleshooting.md) |
 | [数据与隐私](data-and-privacy.md) | 数据位置、伴生文件、项目、加密、备份和卸载行为。 | [Data and privacy](../data-and-privacy.md) |
 | [常见问题](faq.md) | 常见问题和当前限制的简短回答。 | [FAQ](../faq.md) |
-| [发布说明](release-notes.md) | 0.1.0 计划范围、待验证项和已知限制。 | [Release notes](../release-notes.md) |
+| [发布说明](release-notes.md) | 0.1.0 发布范围、待验证项和已知限制。 | [Release notes](../release-notes.md) |
 | [安全与信任](security.md) | 本地处理、签名、校验和验证和漏洞报告。 | [Security and trust](../security.md) |
 
 ## 源代码状态
 
-应用源码保持私有，不在本仓库发布，也不提供源码申请或分阶段开放计划。本仓库仅分发文档、安装器和更新元数据；安装器和更新元数据将在 0.1.0 实际发布后加入。
+应用源码保持私有，不在本仓库发布，也不提供源码申请或分阶段开放计划。本仓库仅分发文档、安装器和更新元数据；0.1.0 安装器和更新元数据已在 Releases 页面发布。
 
 ## 模型
 
-TRUE 自研的睡眠分期模型与叹息（sigh）集成模型已实现，并会按发布文档所述随包提供。SleepGPT 及其他可选模型仍在规划中，尚未集成。HRV R-peak ONNX 模型不包含在当前发布范围内；内置的 Hamilton–Tompkins R 峰检测器仍可使用。模型效果取决于数据和任务，本文档不对第三方模型作优劣断言。
+TRUE 自研的睡眠分期模型与叹息（sigh）集成模型已实现，并已按发布文档所述随包提供。SleepGPT 及其他可选模型仍在规划中，尚未集成。HRV R-peak ONNX 模型不包含在当前发布范围内；内置的 Hamilton–Tompkins R 峰检测器仍可使用。模型效果取决于数据和任务，本文档不对第三方模型作优劣断言。
 
 ## 性能
 

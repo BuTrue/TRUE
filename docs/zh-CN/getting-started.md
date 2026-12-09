@@ -2,7 +2,7 @@
 
 > English: [Getting started](../getting-started.md)
 
-> **状态：TRUE 0.1.0 即将发布。** 首个公开 Windows 版本尚未发布。更新器界面已实现，但安装程序、已发布版本的更新，以及升级/卸载时的数据保留路径尚未完成端到端验收测试。本页描述首个版本的预期体验，并不表示发布验收已经完成。升级前请备份重要记录、项目和标注文件。计划范围与待验证项见[发布说明](release-notes.md)。
+> **状态：TRUE 0.1.0 已发布。** 安装程序、minisign 签名、更新清单和校验和已上线[发布页面](https://github.com/BuTrue/TRUE/releases)。更新器界面已实现，但已发布版本的更新，以及升级/卸载时的数据保留路径尚未完成端到端验收测试。本页描述首个版本的已发布体验，并不表示发布验收已经完成。升级前请备份重要记录、项目和标注文件。发布范围与待验证项见[发布说明](release-notes.md)。
 
 TRUE 是一款本地运行的 Windows 桌面工作区，面向四个分析域的生理记录：ECG / HRV、呼吸、睡眠和饮水（舔水）。它把波形审阅、各域分析、标注和导出集中到一个应用中。分析在本机运行；无需账户，记录不会上传。
 
@@ -25,17 +25,17 @@ TRUE 是一款本地运行的 Windows 桌面工作区，面向四个分析域的
 
 ### 关于 LabChart `.adicht` 文件
 
-读取 `.adicht` 文件依赖 ADInstruments Data File SDK 运行时。计划中的 0.1.0 安装包预期包含许可证已清理、哈希匹配的 ADInstruments 运行时及其厂商声明，因此干净机器不应需要另行安装 LabChart。**干净机器端到端验证仍未完成。** 在发布说明另行确认之前，请将随包提供的 `.adicht` 支持视为设计目标，而非已验证能力。不要从非官方镜像下载 DLL。
+读取 `.adicht` 文件依赖 ADInstruments Data File SDK 运行时。0.1.0 安装包包含许可证已清理、哈希匹配的 ADInstruments 运行时及其厂商声明，因此干净机器不应需要另行安装 LabChart。**干净机器端到端验证仍未完成。** 在发布说明另行确认之前，请将随包提供的 `.adicht` 支持视为已提供但尚未验证的能力。不要从非官方镜像下载 DLL。
 
 ### 关于可选模型
 
-核心检测和基于阈值的分析无需 ONNX 即可运行。计划中的安装包预期随附 ONNX Runtime，以及 TRUE 自研的睡眠分期模型与叹息（sigh）集成模型（以实现和发布文档所述为准）。ONNX Runtime DLL 的字节级来源已核验（与官方 PyPI CPU wheel `onnxruntime-1.26.0` 中的 DLL 哈希一致，MIT 许可与声明保留）；运行时 CPU 推理与干净机器行为仍待验证。SleepGPT 及其他可选模型仍在规划中，尚未集成。HRV R-peak ONNX 模型**不包含**在内；内置的 Hamilton–Tompkins R 峰检测器仍可使用。其他可选模型可能需要额外的 `.onnx` 文件。最终资产清单见[发布说明](release-notes.md)。
+核心检测和基于阈值的分析无需 ONNX 即可运行。0.1.0 安装包随附 ONNX Runtime，以及 TRUE 自研的睡眠分期模型与叹息（sigh）集成模型（以实现和发布文档所述为准）。ONNX Runtime DLL 的字节级来源已核验（与官方 PyPI CPU wheel `onnxruntime-1.26.0` 中的 DLL 哈希一致，MIT 许可与声明保留）；运行时 CPU 推理与干净机器行为仍待验证。SleepGPT 及其他可选模型仍在规划中，尚未集成。HRV R-peak ONNX 模型**不包含**在内；内置的 Hamilton–Tompkins R 峰检测器仍可使用。其他可选模型可能需要额外的 `.onnx` 文件。最终资产清单见[发布说明](release-notes.md)。
 
 ## 2. 下载与校验
 
-1. TRUE 0.1.0 发布后，打开 [Releases 页面](https://github.com/BuTrue/TRUE/releases)，选择 0.1.0 版本。
-2. 下载该版本附带的 `.exe` 安装程序。预期资产名为 `TRUE_<version>_x64-setup.exe`。
-3. 完整发布预期会附上 SHA-256 校验和文件。如果已发布，请在运行安装程序前与下载文件比对。在 PowerShell 中，使用实际资产文件名：
+1. 打开 [Releases 页面](https://github.com/BuTrue/TRUE/releases)，选择 0.1.0 版本。
+2. 下载该版本附带的 `.exe` 安装程序。0.1.0 的资产名为 `TRUE_0.1.0_x64-setup.exe`。
+3. 请在运行安装程序前，将下载文件与已发布的 SHA-256 校验和文件比对。在 PowerShell 中，使用实际资产文件名：
 
    ```powershell
    Get-FileHash .\TRUE_0.1.0_x64-setup.exe -Algorithm SHA256
@@ -43,13 +43,13 @@ TRUE 是一款本地运行的 Windows 桌面工作区，面向四个分析域的
 
    匹配说明下载文件与已发布文件逐字节一致。它不能证明发布者身份；请只从官方 Releases 页面下载。
 
-4. 计划中的 0.1.0 安装程序没有 Authenticode 签名，因此 Windows SmartScreen 可能显示 **Windows 已保护你的电脑（Windows protected your PC）** 或 **未知发布者（Unknown publisher）**。请查看来源和发布者信息，必要时选择 **更多信息（More info）** 检查文件，只有在你信任本仓库时才继续。不要全局关闭 SmartScreen。TRUE 按当前用户安装设计；如果出现意外的管理员提权提示，应停止并重新核对下载文件。
+4. 0.1.0 安装程序没有 Authenticode 签名，因此 Windows SmartScreen 可能显示 **Windows 已保护你的电脑（Windows protected your PC）** 或 **未知发布者（Unknown publisher）**。请查看来源和发布者信息，必要时选择 **更多信息（More info）** 检查文件，只有在你信任本仓库时才继续。不要全局关闭 SmartScreen。TRUE 按当前用户安装设计；如果出现意外的管理员提权提示，应停止并重新核对下载文件。
 5. 应用内更新签名与 Windows SmartScreen 是两套独立机制。更新器预期在安装更新前校验已签名的 `.exe`；见[安全与信任](security.md)。
 
 ## 3. 安装
 
 1. 运行安装程序并按提示操作。
-2. 自定义 NSIS 安装程序预期为当前 Windows 用户安装到 `%LOCALAPPDATA%\Programs\TRUE`；不应需要管理员权限。如果 WebView2 缺失，安装程序预期会下载它，因此首次安装请保持联网。
+2. 自定义 NSIS 安装程序配置为当前 Windows 用户安装到 `%LOCALAPPDATA%\Programs\TRUE`；不应需要管理员权限。如果 WebView2 缺失，安装程序预期会下载它，因此首次安装请保持联网。
 3. 从开始菜单启动 TRUE。
 4. 自定义卸载程序没有“删除应用数据”选项。正常卸载预期只移除应用程序，保留设置、项目、记录和标注。这一保留行为是 0.1.0 的验收要求，尚未完成端到端测试；请保留备份。
 
@@ -85,7 +85,7 @@ TRUE 启动后会显示空工作区和一个 **打开记录（Open Recording）*
 
 | 格式 | 典型用途 | 说明 |
 |---|---|---|
-| LabChart `.adicht` | ECG、呼吸、饮水 | 预期通过随包提供的 ADInstruments SDK 运行时读取；干净机器端到端验证待完成。多片段文件可以包含多条记录。 |
+| LabChart `.adicht` | ECG、呼吸、饮水 | 通过随包提供的 ADInstruments SDK 运行时读取；干净机器端到端验证待完成。多片段文件可以包含多条记录。 |
 | EDF / EDF+ / BDF | 睡眠 EEG/EMG；其他多通道信号 | EDF 为 16 位；BDF 为 24 位。 |
 | emka `.mkt` | 呼吸 | 通常与 emka 文本导出配合使用。 |
 | 文本 `.txt`、`.csv`、`.tsv`、`.dat` | 通用波形和呼吸 | 首选 UTF-8；文本文件可能回退到 GBK。时间列可以提供采样率。 |

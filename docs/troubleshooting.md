@@ -34,7 +34,7 @@ The updater UI is implemented, but published-release end-to-end tests, bad-signa
 3. Check proxy, VPN, firewall, and DNS settings. Corporate networks and some regions block GitHub or its release download hosts. Allow `github.com` and GitHub release asset downloads, or use a network that can reach them.
 4. Confirm the Windows date and time are correct. A large clock error can cause TLS certificate failures.
 5. If a proxy or TLS-inspection appliance is in use, try a direct connection or ask your network administrator to allow the GitHub release endpoints.
-6. If the check still fails, download the `.exe` installer from the official Releases page on another machine and copy it over. Verify the SHA-256 checksum if the release publishes one.
+6. If the check still fails, download the `.exe` installer from the official Releases page on another machine and copy it over. Verify the SHA-256 checksum against the published `SHA256SUMS.txt`.
 7. On an offline machine, install the WebView2 Runtime first if it is missing, then run the TRUE installer.
 
 ### Why no update appeared
@@ -68,7 +68,7 @@ Windows 11 normally includes WebView2. Windows 10 may not, especially on older o
 
 ### Why the warning appears
 
-The 0.1.0 release is planned without an Authenticode certificate. Windows SmartScreen checks the installer's Windows code-signing certificate and reputation. Without a certificate, Windows may show:
+The 0.1.0 release is not Authenticode-signed. Windows SmartScreen checks the installer's Windows code-signing certificate and reputation. Without a certificate, Windows may show:
 
 - **Windows protected your PC** (SmartScreen).
 - **Unknown publisher** in a User Account Control prompt.
@@ -263,4 +263,4 @@ For release and installation problems, open an issue at `https://github.com/BuTr
 - [Security and trust](security.md): signature model, checksum verification, and private vulnerability reporting.
 - [Data and privacy](data-and-privacy.md): data locations, backups, and log content.
 - [FAQ](faq.md): short answers about formats, data, updates, and support.
-- [Release notes](release-notes.md): planned scope and pending validation.
+- [Release notes](release-notes.md): published scope and pending validation.

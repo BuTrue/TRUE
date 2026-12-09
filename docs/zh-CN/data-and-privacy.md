@@ -25,7 +25,7 @@
 | 无应用内分析或遥测上报路径 | 源代码审查未发现上报路径；ONNX Runtime 遥测已禁用。这不是第三方审计或合规认证。 |
 | 更新检查和更新下载 | 更新器界面已实现；已发布版本端到端测试和签名拒绝测试待完成 |
 | 覆盖安装和卸载保留 | 预期发布行为；端到端测试待完成 |
-| 安装程序中的 ADI SDK DLL、TRUE 自研模型和 ONNX Runtime | 计划中的发布内容，带第三方声明；最终安装程序内容待验证。ONNX Runtime 字节级来源与许可已核验（与官方 PyPI CPU wheel 的 DLL 哈希一致，MIT 声明保留）；干净机器行为仍待验证。HRV R-peak 模型不包含在内。 |
+| 安装程序中的 ADI SDK DLL、TRUE 自研模型和 ONNX Runtime | 已随包提供，带第三方声明。ONNX Runtime 字节级来源与许可已核验（与官方 PyPI CPU wheel 的 DLL 哈希一致，MIT 声明保留）；干净机器行为仍待验证。HRV R-peak 模型不包含在内。 |
 
 ## TRUE 在哪里存储数据
 
@@ -144,9 +144,9 @@ GitHub 与任何 HTTPS 服务一样，会收到普通请求元数据：例如请
 
 ### 安装
 
-TRUE 0.1.0 计划为 Windows x64 的当前用户 NSIS 安装。预期安装文件夹为 `%LOCALAPPDATA%\Programs\TRUE`；不应需要管理员权限。计划中的 0.1.0 安装程序没有 Authenticode 签名，因此 Windows SmartScreen 可能警告未知发布者。如果缺少 WebView2 Runtime，安装程序可能从微软下载它。
+TRUE 0.1.0 以 Windows x64 的当前用户 NSIS 安装提供。安装文件夹为 `%LOCALAPPDATA%\Programs\TRUE`；不应需要管理员权限。0.1.0 安装程序没有 Authenticode 签名，因此 Windows SmartScreen 可能警告未知发布者。如果缺少 WebView2 Runtime，安装程序可能从微软下载它。
 
-计划中的 0.1.0 发布范围包括带第三方声明的哈希匹配 ADI SDK DLL、TRUE 自研模型文件，以及 ONNX Runtime DLL 和声明。ONNX Runtime DLL 的字节级来源与许可已核验（与官方 PyPI CPU wheel `onnxruntime-1.26.0` 中的 DLL SHA-256 一致，MIT 许可与声明保留）。最终安装程序内容和干净机器行为仍需发布验证。HRV R-peak 模型不包含在此版本中。
+0.1.0 安装包包含带第三方声明的哈希匹配 ADI SDK DLL、TRUE 自研模型文件，以及 ONNX Runtime DLL 和声明。ONNX Runtime DLL 的字节级来源与许可已核验（与官方 PyPI CPU wheel `onnxruntime-1.26.0` 中的 DLL SHA-256 一致，MIT 许可与声明保留）。干净机器行为仍需发布验证。HRV R-peak 模型不包含在此版本中。
 
 ### 覆盖安装
 
@@ -210,7 +210,7 @@ TRUE 0.1.0 计划为 Windows x64 的当前用户 NSIS 安装。预期安装文�
 
 - **已从源代码验证：** 本页的存储路径和文件名、新 `.sl` 和 `.hmu` 保存的密封容器行为，以及不存在应用内分析或遥测上报路径。
 - **已实现但尚未端到端验证：** 更新检查、更新下载、签名拒绝、覆盖安装、重启和卸载保留。
-- **计划中的安装程序内容，尚未在已发布安装程序中验证：** 带声明的哈希匹配 ADI SDK DLL、TRUE 自研模型，以及 ONNX Runtime DLL 和声明。HRV R-peak 模型不包含在内。
+- **已随包提供、尚未在干净机器上端到端验证：** 带声明的哈希匹配 ADI SDK DLL、TRUE 自研模型，以及 ONNX Runtime DLL 和声明。HRV R-peak 模型不包含在内。
 - **未作声明：** 并非每个本地文件都已加密；卸载会移除所有痕迹；更新可以自动回滚；或 TRUE 符合某项合规标准。
 - **第三方组件：** Windows、Microsoft Edge WebView2、GitHub 和其他组件有各自的行为和条款。
 
