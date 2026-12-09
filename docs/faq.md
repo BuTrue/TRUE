@@ -26,6 +26,10 @@ Windows 10 and Windows 11, 64-bit (x64). The 0.1.0 release does not target macOS
 
 No. TRUE is a signal-analysis workspace for research and laboratory data. It reports computational measurements and does not provide diagnosis or treatment advice.
 
+### How does TRUE perform?
+
+Model inference runs locally. The application provides configurable CPU thread counts, LOD caching, bounded memory, task cancellation, streaming reads, metadata caching, and parallel LOD construction to keep long recordings and multichannel data usable. Performance depends on recording size, channel count, and hardware; this documentation does not claim unverified speedup factors.
+
 ## Files and formats
 
 ### Which recording formats can I open?
@@ -44,7 +48,7 @@ No. TRUE is a signal-analysis workspace for research and laboratory data. It rep
 
 ### Are the ADI SDK, models, and ONNX Runtime included?
 
-The planned 0.1.0 release scope includes a hash-matched ADI SDK DLL with its third-party notice, approved TRUE sleep/sigh model files, and the ONNX Runtime DLL and notices. Final installer contents, ONNX Runtime provenance, and clean-machine behavior have not completed end-to-end verification. The HRV R-peak ONNX model is excluded from this release.
+The planned 0.1.0 release scope includes a hash-matched ADI SDK DLL with its third-party notice, approved TRUE sleep/sigh model files, and the ONNX Runtime DLL and notices. The ONNX Runtime DLL's byte-level provenance and license are verified (SHA-256-identical to the DLL in the official PyPI CPU wheel `onnxruntime-1.26.0`, MIT notices preserved). Final installer contents and clean-machine behavior have not completed end-to-end verification. The HRV R-peak ONNX model is excluded from this release.
 
 If an analysis cannot find a required model or runtime, TRUE reports an error. It does not download models automatically.
 
@@ -249,7 +253,11 @@ Open an issue at `https://github.com/BuTrue/TRUE/issues/new/choose`: choose **Bu
 
 ### Is TRUE open source?
 
-This repository distributes documentation, installers, and update metadata only; application source code is not published here. See the License section of the [README](../README.md#license) for the current terms.
+No. The application source code remains private, is not published in this repository, and is not offered through source-code requests or a phased publication plan. This repository distributes documentation, installers, and update metadata only; installers and update metadata will be added after 0.1.0 is actually published. See the License section of the [README](../README.md#license) for the current terms.
+
+### Can I contribute or collaborate?
+
+Yes. The maintainer welcomes problem reports and discussion of model training, adaptation, or integration of existing models. Use [@BuTrue on GitHub](https://github.com/BuTrue), the [Feature request form](https://github.com/BuTrue/TRUE/issues/new/choose), or the public email [BoolTrue@foxmail.com](mailto:BoolTrue@foxmail.com). Use these published channels rather than unprovided contact details.
 
 ### Does TRUE support macOS, Linux, or Windows ARM64?
 

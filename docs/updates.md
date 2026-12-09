@@ -33,11 +33,11 @@ TRUE uses the public release channel at `https://github.com/BuTrue/TRUE/releases
 
 ### Startup check
 
-The startup check is implemented; a published-release end-to-end test is still pending. Shortly after TRUE starts, it checks for a newer release in the background.
+The startup check is implemented and enabled by default; it can be disabled in **Settings > Updates**. A published-release end-to-end test is still pending. When enabled, TRUE checks shortly after startup in the background for a newer release.
 
 - The check does not block the window or interrupt analysis.
 - If no update is available, TRUE stays quiet; the result remains available in **About TRUE** and **Settings > Updates**.
-- If an update is available, TRUE shows a non-blocking notice with the new version and release notes. It does not download or install anything until you choose to continue.
+- If an update is available, TRUE shows a non-blocking notice announcing the new version and directing you to **About TRUE** or **Settings > Updates** for details. It does not download or install anything until you choose to continue.
 - If the check fails (offline, proxy, GitHub unreachable), TRUE also stays quiet; the error is shown in those update panels and the application remains usable. You can retry from either panel.
 
 ### Manual checks from About or Settings > Updates

@@ -71,7 +71,7 @@ The table separates facts verified in the current source and configuration from 
 | The unsigned installer may trigger a SmartScreen unknown-publisher warning | Expected; must be observed on the published binary |
 | Checksum and `.sig` assets are present in each release | Planned release assets; `.sig` accompanies the signed `.exe`; verify on the published release page |
 | ADInstruments SDK DLL (`ADIDatIOWin64.dll`) bundled with the vendor license; redistribution license-cleared for that exact DLL build | License verified against the ADInstruments-signed SDK installer and `License.rtf`; clean-machine `.adicht` end-to-end test pending |
-| Approved own sleep/sigh ONNX models and ONNX Runtime bundled with notices | Release design; ONNX Runtime provenance and asset presence to be verified on the published release |
+| Approved own sleep/sigh ONNX models and ONNX Runtime bundled with notices | Release design; ONNX Runtime byte-level provenance/license verified (official PyPI CPU wheel, hash-identical DLL, MIT notices preserved); asset presence and runtime behavior to be verified on the published release |
 
 ## Data and privacy boundaries
 
