@@ -2,11 +2,11 @@
 
 > English: [Troubleshooting TRUE](../troubleshooting.md)
 
-本页覆盖 Windows 10/11 x64 上 TRUE 0.1.0 的更新、安装、启动和数据保留问题。它还说明 Windows SmartScreen 与 TRUE 更新签名的区别，以及随包 LabChart `.adicht` 支持的打包方式。
+本页覆盖 Windows 10/11 x64 上 TRUE 0.2.0 的更新、安装、启动和数据保留问题。它还说明 Windows SmartScreen 与 TRUE 更新签名的区别，以及随包 LabChart `.adicht` 支持的打包方式。
 
 ## 发布状态
 
-更新器界面已实现，但已发布版本的端到端测试、错误签名拒绝测试，以及覆盖安装/卸载保留性测试仍待完成。尚未在已发布、已签名版本上确认的更新行为会描述为预期行为，而非已验证行为。安装要求、WebView2 模式和签名区别来自发布配置和 Tauri 行为。状态表见[更新 TRUE](updates.md#发布状态)。
+已发布版本 0.1.0 的更新路径、错误签名拒绝以及覆盖安装/卸载保留已于 2026-12-09 通过端到端测试。真正的 0.1.0 → 0.2.0 升级、0.2.0 覆盖安装/卸载运行和干净机器安装仍待完成。安装要求、WebView2 模式和签名区别来自发布配置和 Tauri 行为。状态表见[更新 TRUE](updates.md#发布状态)。
 
 ## 快速参考
 
@@ -61,7 +61,7 @@ TRUE 的界面运行在 Microsoft Edge WebView2 中。当运行时缺失时，TR
 1. 连接互联网，再次运行 TRUE 安装程序。引导程序会从微软下载运行时。
 2. 如果下载被阻止，请从微软的 WebView2 页面安装 **Microsoft Edge WebView2 Runtime**（Evergreen 独立安装程序），然后再次运行 TRUE 安装程序。
 3. 安装 WebView2 后重启 Windows，再启动 TRUE。
-4. 在离线机器上，请先安装 WebView2 Runtime 再安装 TRUE。0.1.0 TRUE 安装程序不嵌入离线 WebView2 运行时。
+4. 在离线机器上，请先安装 WebView2 Runtime 再安装 TRUE。0.2.0 TRUE 安装程序不嵌入离线 WebView2 运行时。
 5. 如果 WebView2 已安装但 TRUE 仍显示空白窗口，请重新安装最新 TRUE 安装程序并检查日志。不要手动删除 WebView2 Runtime 文件夹。
 
 Windows 11 通常包含 WebView2。Windows 10 可能没有，尤其是在较旧或受管理的镜像上。更新器预期运行同一个 NSIS 安装程序，它同样使用在线引导程序，但正在运行的 TRUE 已经具备 WebView2，因此更新通常不会再次下载它。
@@ -70,7 +70,7 @@ Windows 11 通常包含 WebView2。Windows 10 可能没有，尤其是在较旧�
 
 ### 为什么会出现警告
 
-0.1.0 版本不带 Authenticode 证书。Windows SmartScreen 会检查安装程序的 Windows 代码签名证书和信誉。没有证书时，Windows 可能显示：
+0.2.0 版本不带 Authenticode 证书。Windows SmartScreen 会检查安装程序的 Windows 代码签名证书和信誉。没有证书时，Windows 可能显示：
 
 - **Windows 已保护你的电脑**（SmartScreen）。
 - 用户账户控制提示中的 **未知发布者**。
@@ -153,7 +153,7 @@ Windows 11 通常包含 WebView2。Windows 10 可能没有，尤其是在较旧�
 
 ### 修复或覆盖安装
 
-在当前安装上运行最新 `.exe` 安装程序会替换应用程序文件。这是第一步修复操作。你的设置、项目和标注预期保留。保留行为是验收要求；端到端测试仍待完成。
+在当前安装上运行最新 `.exe` 安装程序会替换应用程序文件。这是第一步修复操作。你的设置、项目和标注预期保留。这一保留行为已于 2026-12-09 在 0.1.0 上逐字节通过；0.2.0 运行仍是验收项目。
 
 ### 重装
 
@@ -163,7 +163,7 @@ Windows 11 通常包含 WebView2。Windows 10 可能没有，尤其是在较旧�
 4. 从官方 Releases 页面安装最新 `.exe`。
 5. 打开项目并确认标注和设置。
 
-项目和已导出的标注位于安装文件夹之外，因此移除应用预期不会移除它们。设置位于 Windows 用户配置文件中。这一保留行为是设计目标；端到端测试仍待完成。
+项目和已导出的标注位于安装文件夹之外，因此移除应用预期不会移除它们。设置位于 Windows 用户配置文件中。这一保留行为已于 2026-12-09 在 0.1.0 上通过；0.2.0 运行仍待完成。
 
 ### 回滚到早期版本
 
@@ -236,7 +236,7 @@ TRUE 不承诺自动回滚；不要依赖旧版本副本会被保留。如果新
 
 ### SDK 已随包提供
 
-TRUE 通过 ADInstruments 的 `ADIDatIOWin64.dll` 读取 LabChart `.adicht` 记录。0.1.0 安装程序预期包含该 DLL 的许可证已清理、哈希匹配副本及其厂商声明。不应需要单独安装 LabChart。干净机器端到端验证仍待完成；在发布说明确认之前，请将此视为预期行为。
+TRUE 通过 ADInstruments 的 `ADIDatIOWin64.dll` 读取 LabChart `.adicht` 记录。0.2.0 安装程序预期包含该 DLL 的许可证已清理、哈希匹配副本及其厂商声明。不应需要单独安装 LabChart。干净机器端到端验证仍待完成；在发布说明确认之前，请将此视为预期行为。
 
 ### 这意味着什么
 
@@ -247,7 +247,7 @@ TRUE 通过 ADInstruments 的 `ADIDatIOWin64.dll` 读取 LabChart `.adicht` 记�
 
 ### 如果 `.adicht` 无法打开
 
-1. 确认你运行的是 64 位 Windows 上的 TRUE 0.1.0 或更高版本。在 **帮助 > 关于 TRUE** 中检查版本。
+1. 确认你运行的是 64 位 Windows 上的 TRUE 0.2.0 或更高版本。在 **帮助 > 关于 TRUE** 中检查版本。
 2. 确认文件是真正的 LabChart `.adicht` 文件，而不是改了扩展名的其他格式文件。
 3. 在当前安装上重新安装最新 `.exe`。这会恢复缺失或损坏的随包 SDK 文件，且不会移除你的设置或项目。
 4. 检查安全软件是否隔离或阻止了 `ADIDatIOWin64.dll`。如果是，请放行官方安装程序并重新安装。

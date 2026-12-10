@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="#release-status"><img src="https://img.shields.io/badge/release-0.1.0-16A34A?style=flat-square" alt="Release 0.1.0"></a>
+  <a href="#release-status"><img src="https://img.shields.io/badge/release-0.2.0-16A34A?style=flat-square" alt="Release 0.2.0"></a>
   <a href="#windows-requirements"><img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-0078D6?style=flat-square&logo=windows&logoColor=white" alt="Windows 10/11 x64"></a>
   <a href="#privacy-and-security"><img src="https://img.shields.io/badge/local--first-no%20telemetry-0E7490?style=flat-square" alt="Local-first, no telemetry"></a>
   <a href="#proprietary-license"><img src="https://img.shields.io/badge/license-proprietary-6B7280?style=flat-square" alt="Proprietary license"></a>
@@ -29,11 +29,11 @@
   <a href="https://github.com/BuTrue/TRUE/releases">Releases</a>
 </p>
 
-> **Release status — TRUE 0.1.0 is published.** The Windows x64 installer, minisign signature, update manifest, and checksums are on the [Releases page](https://github.com/BuTrue/TRUE/releases). The 0.1.0 installer is not Authenticode-signed, so Windows SmartScreen may warn. Several release-acceptance checks are still pending; see [Release status](#release-status) and [Release notes](docs/release-notes.md) before upgrading, and back up important recordings, projects, and annotations.
+> **Release status — TRUE 0.2.0 is published.** The Windows x64 installer, minisign signature, update manifest, and checksums are on the [Releases page](https://github.com/BuTrue/TRUE/releases). The 0.2.0 installer is not Authenticode-signed, so Windows SmartScreen may warn. Several release-acceptance checks are still pending; see [Release status](#release-status) and [Release notes](docs/release-notes.md) before upgrading, and back up important recordings, projects, and annotations.
 
 TRUE brings multi-channel waveform review, domain-specific detection and analysis, annotation, and export into one desktop application. Analysis runs on your machine: no account, no cloud workspace, and no analytics or telemetry client.
 
-This repository is the public release channel for TRUE. It contains user documentation, brand assets, and the published 0.1.0 installer and update metadata on the [Releases page](https://github.com/BuTrue/TRUE/releases). The application source code, model training data, and internal build configuration are not published here.
+This repository is the public release channel for TRUE. It contains user documentation, brand assets, and the published 0.2.0 installer and update metadata on the [Releases page](https://github.com/BuTrue/TRUE/releases). The application source code, model training data, and internal build configuration are not published here.
 
 <a id="screenshots"></a>
 ## Screenshots
@@ -88,14 +88,14 @@ The shared workflow also includes analysis settings, model selection, batch dire
 
 Companion files include `<stem>_behavior.xlsx` (respiration behavior), `<stem>_sleep.xlsx` (sleep scoring), `<stem>.db3` or `<stem> scores.db3` (SleepSign scores), `.deepsleep` (sleep annotations), `*.hrv_anno.json` (HRV peak and noise sidecars), and `.hmu` autosave drafts. Keep respiration behavior workbooks, HRV sidecars, and autosave drafts next to the source recording and preserve the base name so TRUE can find them. Sleep scoring files can live wherever you open or save them; a same-name `.db3` or `.deepsleep` next to the recording may be offered for loading.
 
-**LabChart `.adicht` status.** Reading `.adicht` files depends on the ADInstruments data-file SDK. The 0.1.0 package includes the license-cleared ADInstruments SDK runtime and its notices, so a clean machine should not need a separate LabChart installation to open `.adicht` files. **Clean-machine end-to-end verification is still pending.** Treat bundled `.adicht` support as provided but awaiting clean-machine acceptance, and do not substitute a DLL from an unofficial source.
+**LabChart `.adicht` status.** Reading `.adicht` files depends on the ADInstruments data-file SDK. The 0.2.0 package includes the license-cleared ADInstruments SDK runtime and its notices, so a clean machine should not need a separate LabChart installation to open `.adicht` files. **Clean-machine end-to-end verification is still pending.** Treat bundled `.adicht` support as provided but awaiting clean-machine acceptance, and do not substitute a DLL from an unofficial source.
 
-**Optional model-based analyses.** Core detection and threshold-based analyses work without ONNX. The 0.1.0 package includes the ONNX Runtime and the approved sleep and sigh models, so those analyses can run without a separate ONNX installation. The ONNX Runtime DLL's byte-level provenance and license are verified: the staged DLL is byte-identical to the DLL in the official PyPI CPU wheel `onnxruntime-1.26.0-cp311-cp311-win_amd64.whl`, with the MIT license and third-party notices preserved. Runtime CPU inference and clean-machine acceptance remain pending. The HRV R-peak ONNX model is not included; the built-in R-peak detector remains available. Other optional models may require additional files. See the [Release notes](docs/release-notes.md) for the published asset list.
+**Optional model-based analyses.** Core detection and threshold-based analyses work without ONNX. The 0.2.0 package includes the ONNX Runtime and the approved sleep and sigh models, so those analyses can run without a separate ONNX installation. The ONNX Runtime DLL's byte-level provenance and license are verified: the staged DLL is byte-identical to the DLL in the official PyPI CPU wheel `onnxruntime-1.26.0-cp311-cp311-win_amd64.whl`, with the MIT license and third-party notices preserved. Runtime CPU inference and clean-machine acceptance remain pending. The HRV R-peak ONNX model is not included; the built-in R-peak detector remains available. Other optional models may require additional files. See the [Release notes](docs/release-notes.md) for the published asset list.
 
 <a id="windows-requirements"></a>
 ## Windows requirements
 
-TRUE 0.1.0 targets:
+TRUE 0.2.0 targets:
 
 - Windows 10 or Windows 11, 64-bit (x64). Windows ARM64 builds are not provided; macOS and Linux builds are not part of this release.
 - Microsoft Edge WebView2 Runtime. Windows 11 normally includes it; Windows 10 may not. The installer is intended to download it when missing, so the first install needs internet on a machine without WebView2. On an offline machine, install the Microsoft Evergreen WebView2 Runtime first.
@@ -109,19 +109,19 @@ Very large recordings may be loaded as a bounded working window for interactive 
 ## Install
 
 <p align="center">
-  <a href="https://github.com/BuTrue/TRUE/releases/download/v0.1.0/TRUE_0.1.0_x64-setup.exe">
-    <img src="https://img.shields.io/badge/Download-TRUE%200.1.0%20for%20Windows%20x64-0891B2?style=for-the-badge&logo=windows&logoColor=white" alt="Download TRUE 0.1.0 for Windows x64">
+  <a href="https://github.com/BuTrue/TRUE/releases/download/v0.2.0/TRUE_0.2.0_x64-setup.exe">
+    <img src="https://img.shields.io/badge/Download-TRUE%200.2.0%20for%20Windows%20x64-0891B2?style=for-the-badge&logo=windows&logoColor=white" alt="Download TRUE 0.2.0 for Windows x64">
   </a>
 </p>
 
-TRUE 0.1.0 is published for Windows 10/11 x64.
+TRUE 0.2.0 is published for Windows 10/11 x64.
 
-1. Open the [Releases page](https://github.com/BuTrue/TRUE/releases) and select the 0.1.0 release.
-2. Download `TRUE_0.1.0_x64-setup.exe`.
+1. Open the [Releases page](https://github.com/BuTrue/TRUE/releases) and select the 0.2.0 release.
+2. Download `TRUE_0.2.0_x64-setup.exe`.
 3. Verify the download before running it:
 
    ```powershell
-   Get-FileHash .\TRUE_0.1.0_x64-setup.exe -Algorithm SHA256
+   Get-FileHash .\TRUE_0.2.0_x64-setup.exe -Algorithm SHA256
    ```
 
    Compare the result with `SHA256SUMS.txt` in the release assets. A match confirms that the file is byte-identical to the published asset. It verifies integrity, not publisher identity.
@@ -130,7 +130,7 @@ TRUE 0.1.0 is published for Windows 10/11 x64.
 
 Only the `.exe` is needed for a manual install. The `.exe.sig` and `latest.json` assets are used by the in-app updater and are not run manually. There is no separate `.nsis.zip` updater package.
 
-The 0.1.0 installer is not Authenticode-signed, so Windows SmartScreen may warn about an unknown publisher. Review the publisher information, confirm that the download came from this repository, and continue only if you trust the source. Do not disable SmartScreen globally to install TRUE. See [Security and trust](docs/security.md) for the signature model.
+The 0.2.0 installer is not Authenticode-signed, so Windows SmartScreen may warn about an unknown publisher. Review the publisher information, confirm that the download came from this repository, and continue only if you trust the source. Do not disable SmartScreen globally to install TRUE. See [Security and trust](docs/security.md) for the signature model.
 
 <a id="quick-start"></a>
 ## Quick start
@@ -145,9 +145,17 @@ After installation, the intended first-session path is:
 
 For multi-channel recordings, TRUE may ask which channels to load before analysis. The analysis channel and displayed channels are separate; changing the loaded channels can reload the recording and mark the previous result stale. See the [Getting started guide](docs/getting-started.md) and [User guide](docs/user-guide.md) for details.
 
-<a id="whats-new-in-010"></a>
-## What's new in 0.1.0
+<a id="whats-new-in-020"></a>
+## What's new in 0.2.0
 
+- Sleep-stage quick labels **W / N / R / C**: with a waveform or hypnogram selection they label or clear only that selection; without one, W/N/R confirm before labeling every remaining unscored epoch, and C confirms before clearing the file's sleep annotations. Each action is one undo step.
+- Closing a file or tab now cancels its running threshold or ONNX sleep staging immediately; late results cannot reach the closed workspace.
+- A top-bar update button next to the theme toggle shows the current version and release notes, checks for updates, and downloads and installs over the current version.
+- Dense EEG/EMG envelopes stay filled after zooming instead of turning into a hollow outline; the configured waveform line width is honored, and wide-lane panning is smoother.
+- The sleep-stage strip below the waveform shows annotation color blocks only; summary statistics were removed from that strip, while hourly details remain in the metrics tab.
+- Sleep projects restore only their saved EEG/EMG roles, so long multichannel recordings are no longer truncated by loading every channel.
+- Sleep scores can be exported as a new SleepSign DB3 file without overwriting the recording's companion score file.
+- New `.sl` project and `.hmu` autosave saves use plaintext JSON (the format since 2026-12-08); legacy sealed files remain readable and are backed up before the first plaintext overwrite. Use Windows disk encryption if you need encryption at rest.
 - Unified ECG/HRV, respiration, sleep, and drinking/lick workflows with waveform review, annotation, projects, and exports.
 - Faster EEG pan and zoom with higher-resolution envelope reuse and reduced redundant IPC and sidebar metric work.
 - Configurable annotation epoch anchor (30% default; 50%/38% presets), selection-safe annotation, and a 5-second default sleep epoch.
@@ -157,20 +165,20 @@ For multi-channel recordings, TRUE may ask which channels to load before analysi
 <a id="release-status"></a>
 ## Release status
 
-TRUE 0.1.0 is published. This table separates what is implemented in the 0.1.0 application from what has completed release acceptance.
+TRUE 0.2.0 is published. This table separates what is implemented in the 0.2.0 application from what has completed release acceptance.
 
 | Area | Status |
 |---|---|
-| Four-domain analysis workspace, annotation, projects, and exports | Implemented; behavior is documented in this repository for 0.1.0 |
-| Per-user NSIS installer and WebView2 bootstrapper | Built and published; clean-machine installation verification pending |
+| Four-domain analysis workspace, annotation, projects, and exports | Implemented; behavior is documented in this repository for 0.2.0 |
+| Per-user NSIS installer and WebView2 bootstrapper | Built and published; per-user installation verified on the test machine; clean-machine verification pending |
 | Installer, minisign signature, update manifest, and checksums | Published and byte-level verified |
-| Update interface: startup check, manual check from About TRUE and Update Settings, download progress, signature check, install, relaunch | Implemented |
-| Update end-to-end on a published, signed release | Pending |
-| Rejection of an unsigned or tampered update package | Pending verification |
-| Settings, projects, and annotations across overwrite install and normal uninstall | Intended; end-to-end preservation testing pending |
+| Update interface: startup check, manual check from About TRUE and Update Settings, download progress, signature check, install, relaunch | Implemented and exercised in the 0.1.0 end-to-end run |
+| Update end-to-end on a published, signed release | Verified on 0.1.0 (2026-12-09): download, signature check, overwrite install, and restart; a genuine 0.1.0 → 0.2.0 upgrade remains to be run |
+| Rejection of an unsigned or tampered update package | Verified on 0.1.0 (2026-12-09): signed-version mismatch and a one-byte tamper were rejected without launching an installer |
+| Settings, projects, and annotations across overwrite install and normal uninstall | Verified on 0.1.0 (2026-12-09): strict byte-level preservation on both test install locations; the 0.2.0 installer keeps the same data layout |
 | Bundled ADInstruments SDK and clean-machine `.adicht` import | Bundled; clean-machine end-to-end testing pending |
-| Bundled ONNX Runtime and approved sleep/sigh models | Bundled; runtime byte-level provenance and asset presence verified, CPU inference and clean-machine acceptance pending |
-| Authenticode publisher signing | Not planned for 0.1.0; SmartScreen warning possible |
+| Bundled ONNX Runtime and approved sleep/sigh models | Bundled; byte-level provenance verified and CPU parity checked with the shipped runtime; clean-machine acceptance pending |
+| Authenticode publisher signing | Not planned for 0.2.0; SmartScreen warning possible |
 
 The pending items are release-acceptance gates, not optional polish. Until the [Release notes](docs/release-notes.md) and [Updates](docs/updates.md) page record them as verified, treat them as intended behavior and keep backups.
 
@@ -179,7 +187,7 @@ The pending items are release-acceptance gates, not optional polish. Until the [
 
 The implemented update interface is designed to check this repository at startup and on demand from **About TRUE** and **Update Settings**. When a newer release is available, TRUE shows the version and release notes, downloads the signed installer only after you choose to continue, displays progress, verifies the `.exe.sig` signature before installation, installs over the current version, and relaunches TRUE once.
 
-The published-release end-to-end path has not been verified. Signature rejection, download interruption, install failure, and relaunch behavior still require acceptance testing on a published, signed release. The application is designed to refuse an update whose signature does not verify; do not bypass a signature error.
+The published-release 0.1.0 path was exercised end to end on 2026-12-09: download, signature check, overwrite install, and restart; a signed-version mismatch and a one-byte tamper were rejected without launching an installer. A genuine 0.1.0 → 0.2.0 in-app upgrade has not yet been run on an installed app. Signature rejection, download interruption, install failure, and relaunch behavior still require acceptance testing for each new release. The application is designed to refuse an update whose signature does not verify; do not bypass a signature error.
 
 | Check | What it verifies | When it runs |
 |---|---|---|
@@ -187,9 +195,9 @@ The published-release end-to-end path has not been verified. Signature rejection
 | TRUE update signature (minisign, `.exe.sig`) | That the update package was signed with TRUE's update key and was not altered after signing | Before TRUE installs an in-app update |
 | SHA-256 checksum | That a download is byte-identical to the published file | When you choose to verify a manual download |
 
-The 0.1.0 installer is not Authenticode-signed, so Windows may show **Unknown publisher** or **Windows protected your PC**. The update signature is separate: an unsigned Windows installer does not remove the in-app update-signature check. A checksum detects a corrupted download; it is not a publisher identity check. Manual installer downloads do not pass through the in-app updater's signature check, so download only from this repository's Releases page and compare the published checksum.
+The 0.2.0 installer is not Authenticode-signed, so Windows may show **Unknown publisher** or **Windows protected your PC**. The update signature is separate: an unsigned Windows installer does not remove the in-app update-signature check. A checksum detects a corrupted download; it is not a publisher identity check. Manual installer downloads do not pass through the in-app updater's signature check, so download only from this repository's Releases page and compare the published checksum.
 
-An overwrite installation is intended to replace application files without deleting your settings, projects, or annotations. The custom NSIS uninstaller has no “Delete app data” option; uninstalling is intended to remove the application while leaving user data in place. These preservation behaviors are acceptance requirements and have not completed end-to-end testing. Save open work before starting an update; autosave is not a substitute for saving. Automatic rollback is not promised. See [Updates](docs/updates.md) and [Data and privacy](docs/data-and-privacy.md) for the intended flows and backup guidance.
+An overwrite installation is intended to replace application files without deleting your settings, projects, or annotations. The custom NSIS uninstaller has no “Delete app data” option; uninstalling is intended to remove the application while leaving user data in place. These preservation behaviors were verified byte-for-byte on 0.1.0 on 2026-12-09; the 0.2.0 installer keeps the same installation and data layout, but a 0.2.0 overwrite/uninstall run remains a release-acceptance item. Save open work before starting an update; autosave is not a substitute for saving. Automatic rollback is not promised. See [Updates](docs/updates.md) and [Data and privacy](docs/data-and-privacy.md) for the intended flows and backup guidance.
 
 <a id="privacy-and-security"></a>
 ## Privacy and security
@@ -198,8 +206,8 @@ TRUE processes recordings locally. It does not require an account, does not uplo
 
 | Data | Where it lives | Notes |
 |---|---|---|
-| Settings, model metadata, update preferences, project keyring | Per-user Windows application-data folder (`%APPDATA%\com.truehrv.desktop`) | Local only. The keyring holds key material for sealed projects; treat it as sensitive. |
-| Projects (`.sl`) and autosave drafts (`.hmu`) | Where you save projects; autosave drafts beside the source or in the application-data folder | Reference source recordings rather than storing waveform samples. New saves are sealed at rest with AES-256-GCM; the keyring is protected with Windows DPAPI for the current Windows user. |
+| Settings, model metadata, update preferences, project keyring | Per-user Windows application-data folder (`%APPDATA%\com.truehrv.desktop`) | Local only. The keyring holds legacy key material for sealed projects; new plaintext saves do not use it. Treat it as sensitive. |
+| Projects (`.sl`) and autosave drafts (`.hmu`) | Where you save projects; autosave drafts beside the source or in the application-data folder | Reference source recordings rather than storing waveform samples. New saves are plaintext JSON (the current format since 2026-12-08); legacy sealed files remain readable when the Windows-user keyring is available. Plaintext saves are not encrypted by TRUE; use Windows disk encryption if you need encryption at rest. |
 | Annotation and score files | Next to the source recording and inside projects | `*_behavior.xlsx`, `*_sleep.xlsx`, `*.hrv_anno.json`, `.db3`, and `.deepsleep` files. These companion files are not encrypted by TRUE. |
 | Caches | Beside the source recording by default, or a configured cache folder | Derived analysis output. A `.hrvcache` folder can be deleted and rebuilt. |
 | Logs | Per-user local application-data folder (`%LOCALAPPDATA%\TRUE\logs`) | Local only. They may contain file paths and recording names; review them before sharing. |
@@ -207,7 +215,7 @@ TRUE processes recordings locally. It does not require an account, does not uplo
 
 Recordings are opened in place; TRUE does not copy them into the installation folder. If you move or rename a source recording, keep its companion files with it and use the same base name so they can be discovered again. Do not store the only copy of important work inside the installation folder.
 
-New project saves and autosave drafts are sealed for the Windows user profile that created them; older plaintext projects can still be opened and are written back in the sealed format on the next save. A sealed project copied to another Windows account or machine may not open because the keyring may not decrypt there. Before moving a project, read [Data and privacy](docs/data-and-privacy.md) and keep an independent backup of the source recordings and annotations. Upgrade and uninstall preservation is intended but not yet verified; back up important data before upgrading.
+New project saves and autosave drafts are plaintext JSON (the current format since 2026-12-08); legacy sealed projects can still be opened when the Windows-user keyring is available. A legacy sealed project copied to another Windows account or machine may not open because the keyring may not decrypt there. Plaintext saves are not encrypted by TRUE; use Windows disk encryption if you need encryption at rest. Before moving a project, read [Data and privacy](docs/data-and-privacy.md) and keep an independent backup of the source recordings and annotations. Upgrade and uninstall preservation for 0.2.0 remains an acceptance item; back up important data before upgrading.
 
 For security vulnerabilities, use the repository's **Security** tab and private vulnerability reporting instead of a public issue. Do not post vulnerability details, proof-of-concept files, or affected data publicly. See the [security policy](SECURITY.md). These statements describe documented behavior and design boundaries; they are not a compliance certification.
 
@@ -220,9 +228,9 @@ For security vulnerabilities, use the repository's **Security** tab and private 
 | [User guide](docs/user-guide.md) | Analysis domains, waveform controls, settings, annotations, projects, and exports. |
 | [Updates](docs/updates.md) | Update checks, signatures, overwrite installation, and backup guidance. |
 | [Troubleshooting](docs/troubleshooting.md) | Common errors, WebView2, ADInstruments SDK, ONNX Runtime, logs, and export issues. |
-| [Data and privacy](docs/data-and-privacy.md) | Data locations, companion files, projects, encryption, backups, and uninstall behavior. |
+| [Data and privacy](docs/data-and-privacy.md) | Data locations, companion files, projects, file format, backups, and uninstall behavior. |
 | [FAQ](docs/faq.md) | Short answers to common questions and current limitations. |
-| [Release notes](docs/release-notes.md) | 0.1.0 release scope, published assets, pending validation, and known limitations. |
+| [Release notes](docs/release-notes.md) | 0.2.0 release scope, published assets, pending validation, and known limitations. |
 | [Security and trust](docs/security.md) | Local processing, signatures, checksum verification, and vulnerability reporting. |
 | [简体中文文档](docs/zh-CN/README.md) | Chinese documentation index, release status, model notes, and support channels. |
 | [Releases page](https://github.com/BuTrue/TRUE/releases) | Published installers, signatures, update metadata, checksums, and version-specific release notes. |
@@ -230,15 +238,15 @@ For security vulnerabilities, use the repository's **Security** tab and private 
 <a id="known-limitations"></a>
 ## Known limitations
 
-- **0.1.0 is published.** The release notes describe the published release scope and the validation items still pending.
-- **Updater and preservation testing is incomplete.** Published-release update end-to-end testing, unsigned/tampered package rejection, and overwrite/uninstall preservation have not completed acceptance testing.
+- **0.2.0 is published.** The release notes describe the published release scope and the validation items still pending.
+- **0.1.0 updater and preservation checks passed; the genuine 0.2.0 upgrade is still pending.** The 0.1.0 published-release update path, signature rejection, and overwrite/uninstall preservation were verified on 2026-12-09. A real 0.1.0 → 0.2.0 in-app upgrade and a 0.2.0 overwrite/uninstall run remain acceptance items.
 - **Clean-machine `.adicht` opening is pending.** The published package includes the license-cleared, hash-matched ADInstruments SDK runtime and its notice.
-- **Bundled ONNX assets are included but not yet verified on the published installer.** The approved sleep and sigh models and the ONNX Runtime are bundled. The HRV R-peak ONNX model is excluded; the built-in detector remains available.
+- **Bundled ONNX assets are included.** The approved sleep and sigh models and the ONNX Runtime are bundled; byte-level provenance and CPU parity with the shipped runtime were verified, while clean-machine acceptance remains pending. The HRV R-peak ONNX model is excluded; the built-in detector remains available.
 - **The English UI is partial.** The shell is translated; some analysis panels still show Chinese labels.
-- **The 0.1.0 installer is not Authenticode-signed.** SmartScreen may warn.
+- **The 0.2.0 installer is not Authenticode-signed.** SmartScreen may warn.
 - **No automatic rollback is promised.** Keep backups and earlier installers if you may need to return to an earlier version.
 - **Large recordings may be shown as a bounded working window.** The status bar reports the loaded interval; long-term streaming is available only where the domain supports it.
-- **Sealed projects depend on the Windows-user keyring.** Losing it can make sealed projects and autosaves unreadable.
+- **New project saves are plaintext JSON; legacy sealed files depend on the Windows-user keyring.** Losing the keyring can make legacy sealed projects and autosaves unreadable. New plaintext saves are not encrypted by TRUE; use Windows disk encryption if you need encryption at rest.
 - **TRUE is not a medical device.** It reports computational measurements for research and laboratory data; it does not provide automated diagnosis or replace clinical judgment. No compliance certification is claimed.
 
 <a id="support"></a>

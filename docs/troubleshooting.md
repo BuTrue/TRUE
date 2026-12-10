@@ -1,10 +1,10 @@
 # Troubleshooting TRUE
 
-This page covers update, installation, startup, and data-preservation problems for TRUE 0.1.0 on Windows 10/11 x64. It also explains the difference between Windows SmartScreen and TRUE's update signature, and how bundled LabChart `.adicht` support is packaged.
+This page covers update, installation, startup, and data-preservation problems for TRUE 0.2.0 on Windows 10/11 x64. It also explains the difference between Windows SmartScreen and TRUE's update signature, and how bundled LabChart `.adicht` support is packaged.
 
 ## Release status
 
-The updater UI is implemented, but published-release end-to-end tests, bad-signature rejection, and overwrite/uninstall preservation tests are still pending. Update behavior that has not yet been confirmed on a published, signed release is described as intended, not verified. Installation requirements, the WebView2 mode, and the signature distinction come from the release configuration and Tauri behavior. See [Updating TRUE](updates.md#release-status) for the status table.
+The published-release 0.1.0 update path, bad-signature rejection, and overwrite/uninstall preservation passed end-to-end testing on 2026-12-09. A genuine 0.1.0 → 0.2.0 upgrade, a 0.2.0 overwrite/uninstall run, and clean-machine installation remain pending. Installation requirements, the WebView2 mode, and the signature distinction come from the release configuration and Tauri behavior. See [Updating TRUE](updates.md#release-status) for the status table.
 
 ## Quick reference
 
@@ -59,7 +59,7 @@ TRUE's interface runs in Microsoft Edge WebView2. The TRUE installer uses the on
 1. Connect to the internet and run the TRUE installer again. The bootstrapper downloads the runtime from Microsoft.
 2. If the download is blocked, install the **Microsoft Edge WebView2 Runtime** (Evergreen Standalone Installer) from Microsoft's WebView2 page, then run the TRUE installer again.
 3. Restart Windows after installing WebView2, then start TRUE.
-4. On an offline machine, install the WebView2 Runtime before TRUE. The 0.1.0 TRUE installer does not embed the offline WebView2 runtime.
+4. On an offline machine, install the WebView2 Runtime before TRUE. The 0.2.0 TRUE installer does not embed the offline WebView2 runtime.
 5. If WebView2 is already installed but TRUE still shows a blank window, reinstall the latest TRUE installer and check the logs. Do not delete the WebView2 Runtime folder manually.
 
 Windows 11 normally includes WebView2. Windows 10 may not, especially on older or managed images. The updater is expected to run the same NSIS installer, which also uses the online bootstrapper, but a running TRUE already has WebView2, so an update normally does not download it again.
@@ -68,7 +68,7 @@ Windows 11 normally includes WebView2. Windows 10 may not, especially on older o
 
 ### Why the warning appears
 
-The 0.1.0 release is not Authenticode-signed. Windows SmartScreen checks the installer's Windows code-signing certificate and reputation. Without a certificate, Windows may show:
+The 0.2.0 release is not Authenticode-signed. Windows SmartScreen checks the installer's Windows code-signing certificate and reputation. Without a certificate, Windows may show:
 
 - **Windows protected your PC** (SmartScreen).
 - **Unknown publisher** in a User Account Control prompt.
@@ -151,7 +151,7 @@ If Windows reports that another version is installed, or the installer cannot re
 
 ### Repair or overwrite install
 
-Running the latest `.exe` installer over the current installation replaces application files. This is the first repair step. Your settings, projects, and annotations are expected to remain. The preservation behavior is an acceptance requirement; end-to-end testing is still pending.
+Running the latest `.exe` installer over the current installation replaces application files. This is the first repair step. Your settings, projects, and annotations are expected to remain. This preservation behavior passed byte-for-byte on 0.1.0 on 2026-12-09; a 0.2.0 run remains an acceptance item.
 
 ### Reinstall
 
@@ -161,7 +161,7 @@ Running the latest `.exe` installer over the current installation replaces appli
 4. Install the latest `.exe` from the official Releases page.
 5. Open a project and confirm your annotations and settings.
 
-Projects and exported annotations live outside the install folder, so removing the application is not expected to remove them. Settings live in your Windows user profile. This preservation behavior is by design; end-to-end testing is still pending.
+Projects and exported annotations live outside the install folder, so removing the application is not expected to remove them. Settings live in your Windows user profile. This preservation behavior passed on 0.1.0 on 2026-12-09; a 0.2.0 run remains pending.
 
 ### Rollback to an earlier version
 
@@ -234,7 +234,7 @@ When reporting a problem, include:
 
 ### The SDK is bundled
 
-TRUE reads LabChart `.adicht` recordings through ADInstruments' `ADIDatIOWin64.dll`. The 0.1.0 installer is intended to include the license-cleared, hash-matched copy of this DLL and its vendor notice. A separate LabChart installation is not intended to be required. Clean-machine end-to-end validation is still pending; treat this as intended behavior until the release notes confirm it.
+TRUE reads LabChart `.adicht` recordings through ADInstruments' `ADIDatIOWin64.dll`. The 0.2.0 installer is intended to include the license-cleared, hash-matched copy of this DLL and its vendor notice. A separate LabChart installation is not intended to be required. Clean-machine end-to-end validation is still pending; treat this as intended behavior until the release notes confirm it.
 
 ### What this means
 
@@ -245,7 +245,7 @@ TRUE reads LabChart `.adicht` recordings through ADInstruments' `ADIDatIOWin64.d
 
 ### If `.adicht` will not open
 
-1. Confirm you are running TRUE 0.1.0 or later on 64-bit Windows. Check the version in **Help > About TRUE**.
+1. Confirm you are running TRUE 0.2.0 or later on 64-bit Windows. Check the version in **Help > About TRUE**.
 2. Confirm the file is a real LabChart `.adicht` file, not a renamed file of another format.
 3. Reinstall the latest `.exe` over the current installation. This restores missing or damaged bundled SDK files without removing your settings or projects.
 4. Check whether security software quarantined or blocked `ADIDatIOWin64.dll`. If it did, allow the official installer and reinstall.

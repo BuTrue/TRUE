@@ -1,19 +1,19 @@
 # Updating TRUE
 
-TRUE is a Windows desktop application for physiological signal analysis. This page describes how TRUE 0.1.0 checks for updates, what it verifies before installing one, and what happens to your data.
+TRUE is a Windows desktop application for physiological signal analysis. This page describes how TRUE 0.2.0 checks for updates, what it verifies before installing one, and what happens to your data.
 
 ## Release status
 
-**Status: 9 December 2026.** This page describes the update behavior of the published TRUE 0.1.0 release. The updater UI is implemented, but end-to-end validation on a published, signed release has not passed. Behaviors that have not yet run on a published, signed release are marked pending in the status table; they are documented so testers and early users know the intended behavior and are not a claim that the flow has passed release acceptance.
+**Status: 10 December 2026.** This page describes the update behavior of TRUE 0.2.0. The updater UI is implemented. The published-release 0.1.0 update path passed end-to-end testing on 2026-12-09: download, signature check, overwrite install, restart, signature rejection, and preservation. A genuine 0.1.0 → 0.2.0 in-app upgrade, a 0.2.0 overwrite/uninstall run, and clean-machine installation remain pending. Items not yet exercised on 0.2.0 are marked pending in the status table.
 
 | Area | Status |
 |---|---|
-| Windows x64 NSIS installer, current-user install, WebView2 online bootstrapper | Published; clean-machine installation verification pending |
-| Startup check and manual checks from About or Settings > Updates | Implemented; published-release end-to-end test pending |
-| Update signature verification | Implemented; bad-signature rejection test pending |
-| Download, install over the current version, relaunch | Implemented; published-release end-to-end test pending |
+| Windows x64 NSIS installer, current-user install, WebView2 online bootstrapper | Published; per-user installation verified on the test machine; clean-machine verification pending |
+| Startup check and manual checks from About or Settings > Updates | Implemented; exercised in the 0.1.0 published-release E2E run |
+| Update signature verification | Implemented; bad-signature rejection verified on 0.1.0 (2026-12-09) |
+| Download, install over the current version, relaunch | Verified on 0.1.0 (2026-12-09); genuine 0.1.0 → 0.2.0 upgrade pending |
 | Bundled ADI SDK for LabChart `.adicht` | License-cleared, hash-matched copy bundled with its vendor notice; clean-machine end-to-end testing still pending |
-| Settings, projects, and annotation preservation | Release acceptance requirement; end-to-end testing still pending |
+| Settings, projects, and annotation preservation | Verified byte-for-byte on 0.1.0 (2026-12-09); 0.2.0 overwrite/uninstall run pending |
 
 Button and status labels in this page describe the implemented update UI; minor wording may change between releases.
 
@@ -33,7 +33,7 @@ TRUE uses the public release channel at `https://github.com/BuTrue/TRUE/releases
 
 ### Startup check
 
-The startup check is implemented and enabled by default; it can be disabled in **Settings > Updates**. A published-release end-to-end test is still pending. When enabled, TRUE checks shortly after startup in the background for a newer release.
+The startup check is implemented and enabled by default; it can be disabled in **Settings > Updates**. It was exercised in the published-release 0.1.0 E2E run. When enabled, TRUE checks shortly after startup in the background for a newer release.
 
 - The check does not block the window or interrupt analysis.
 - If no update is available, TRUE stays quiet; the result remains available in **About TRUE** and **Settings > Updates**.
@@ -42,7 +42,7 @@ The startup check is implemented and enabled by default; it can be disabled in *
 
 ### Manual checks from About or Settings > Updates
 
-Manual checks are implemented in both **Help > About TRUE** and **Settings > Updates**. A published-release end-to-end test is still pending.
+Manual checks are implemented in both **Help > About TRUE** and **Settings > Updates**. They were exercised in the published-release 0.1.0 E2E run.
 
 1. Open **Help > About TRUE**, or open **Settings > Updates**.
 2. Check the version shown at the top.
@@ -53,7 +53,7 @@ Both locations use the same release channel as the startup check. If you install
 
 ## Installing an update
 
-The download, install, and relaunch UI is implemented; end-to-end validation on a published, signed release is still pending. The intended flow is:
+The download, install, and relaunch flow was exercised end to end on the published 0.1.0 release on 2026-12-09; a genuine 0.1.0 → 0.2.0 upgrade remains pending. The intended flow is:
 
 When an update is available:
 
@@ -70,7 +70,7 @@ Save your work before starting an update. The application restarts during instal
 
 ## Release assets
 
-The 0.1.0 release publishes these assets. The installer and signature names are `TRUE_0.1.0_x64-setup.exe` and `TRUE_0.1.0_x64-setup.exe.sig`.
+The 0.2.0 release publishes these assets. The installer and signature names are `TRUE_0.2.0_x64-setup.exe` and `TRUE_0.2.0_x64-setup.exe.sig`.
 
 | Asset | Purpose |
 |---|---|
@@ -92,7 +92,7 @@ Windows and TRUE check two different things. A warning from one does not mean th
 
 Key points:
 
-- The 0.1.0 release is not Authenticode-signed; purchasing a commercial code-signing certificate is outside the 0.1.0 release scope. Windows may therefore show **Unknown publisher** or **Windows protected your PC**.
+- The 0.2.0 release is not Authenticode-signed; purchasing a commercial code-signing certificate is outside the 0.2.0 release scope. Windows may therefore show **Unknown publisher** or **Windows protected your PC**.
 - The updater signature check is implemented and separate. An unsigned Windows installer does not remove the updater-signature check.
 - The updater signature does not give Windows a publisher identity, and it does not remove SmartScreen warnings. SmartScreen and the updater signature solve different problems.
 - Manual installer downloads are not checked by the in-app updater. Download only from the official Releases page, and compare the published SHA-256 checksum. A checksum detects a corrupted download; it is not a publisher identity check.
@@ -104,13 +104,13 @@ TRUE uses Microsoft Edge WebView2 to display its interface.
 
 - Windows 11 normally includes WebView2.
 - Windows 10 may not. If WebView2 is missing, the TRUE installer runs Microsoft's WebView2 bootstrapper, which downloads and installs the runtime. This is the configured online `downloadBootstrapper` behavior.
-- Because the bootstrapper downloads from Microsoft, the first install needs an internet connection on a machine without WebView2. The 0.1.0 installer does not embed the offline WebView2 runtime.
+- Because the bootstrapper downloads from Microsoft, the first install needs an internet connection on a machine without WebView2. The 0.2.0 installer does not embed the offline WebView2 runtime.
 - On a machine that is offline, install the Microsoft Edge WebView2 Runtime first (Microsoft publishes an Evergreen standalone installer), then run the TRUE installer.
 - If WebView2 is already installed, TRUE can use the installed runtime without downloading it again. The updater is designed to run the same NSIS installer, which also uses the online bootstrapper, but a running TRUE already has WebView2.
 
 ## What is preserved
 
-The release is designed so that an overwrite install and a normal uninstall do not remove your work. This is an acceptance requirement; end-to-end preservation testing is still pending.
+The release is designed so that an overwrite install and a normal uninstall do not remove your work. Preservation passed byte-for-byte on 0.1.0 on 2026-12-09; a 0.2.0 overwrite/uninstall run remains an acceptance item.
 
 | Data | Where it lives | Expected effect of an update |
 |---|---|---|
@@ -124,7 +124,7 @@ The release is designed so that an overwrite install and a normal uninstall do n
 Notes:
 
 - Project files (`.sl`) store analysis state, view memory, settings overrides, and annotation payloads, not the waveform samples. Keep the source recordings accessible; a project reopens them by reference.
-- The custom NSIS uninstaller is designed to remove application files from `%LOCALAPPDATA%\Programs\TRUE` and has no "delete app data" option; settings are expected to remain in your user profile, and projects, annotations, and source recordings remain where you saved them. This preservation behavior is by design; end-to-end testing is still pending.
+- The custom NSIS uninstaller is designed to remove application files from `%LOCALAPPDATA%\Programs\TRUE` and has no "delete app data" option; settings are expected to remain in your user profile, and projects, annotations, and source recordings remain where you saved them. This preservation behavior passed on 0.1.0 on 2026-12-09; a 0.2.0 run remains pending.
 - Back up projects and exported annotations before a downgrade, manual cleanup, or repair that removes application files.
 - Do not store the only copy of important work inside the installation folder.
 
@@ -139,7 +139,7 @@ If you prefer not to use the in-app updater:
 5. Run the installer and follow the prompts. The installer is per-user; administrator rights are not expected.
 6. Start TRUE and confirm the version in **Help > About TRUE**.
 
-A manual install follows the same expected preservation rules as an in-app update. Windows SmartScreen may warn because the 0.1.0 installer is not Authenticode-signed.
+A manual install follows the same expected preservation rules as an in-app update. Windows SmartScreen may warn because the 0.2.0 installer is not Authenticode-signed.
 
 ## Rollback and failed updates
 

@@ -1,6 +1,6 @@
 # TRUE user guide
 
-> **Status: TRUE 0.1.0 is published.** This guide describes the behavior of the published first public Windows x64 release. The updater UI is implemented, but published-release update and upgrade/uninstall data-preservation paths have not completed end-to-end acceptance testing. LabChart `.adicht` support through the bundled ADInstruments runtime, and the bundling of the ONNX Runtime and approved sleep/sigh models, are included in the 0.1.0 package; their clean-machine behavior is still pending verification. Back up important recordings, projects, and annotation files before upgrading. See [Release notes](release-notes.md) for the current status.
+> **Status: TRUE 0.2.0 is published.** This guide describes the behavior of the published Windows x64 release. The published-release 0.1.0 update and data-preservation path passed end-to-end testing on 2026-12-09; a genuine 0.1.0 → 0.2.0 upgrade and a 0.2.0 overwrite/uninstall run remain pending. LabChart `.adicht` support through the bundled ADInstruments runtime, and the bundling of the ONNX Runtime and approved sleep/sigh models, are included in the 0.2.0 package; their clean-machine behavior is still pending verification. Back up important recordings, projects, and annotation files before upgrading. See [Release notes](release-notes.md) for the current status.
 
 This guide assumes you have installed TRUE and opened a first recording. If not, start with [Getting started](getting-started.md).
 
@@ -336,9 +336,9 @@ Companion workbook naming:
 - EDF / EDF+ / BDF EEG/EMG recordings
 - Same-name SleepSign `.db3` scores or `<stem> scores.db3`
 - Hypnos `.deepsleep` annotation files
-- Sleep scoring workbooks: XLSX, XLS, ODS (read); score exports use XLSX or CSV
+- Sleep scoring workbooks: XLSX, XLS, ODS (read); score exports use XLSX, CSV, or a new DB3 file
 
-DB3 export is intentionally disabled so TRUE does not overwrite SleepSign's original score file.
+DB3 export writes a new file and refuses to overwrite an existing target; TRUE does not modify the source recording or its companion score file.
 
 ### Workflow
 
@@ -370,9 +370,9 @@ Manual scores take precedence over model scores in the export source when manual
 ### Sleep exports
 
 - **Export XLSX** / **Export CSV**: per-epoch scores.
+- **Export DB3**: per-epoch scores as a new SleepSign DB3 file. TRUE refuses to overwrite an existing target; the source recording and its companion score file are not modified.
 - **Export full Excel report**: a multi-sheet report (summary, per-epoch, per-minute, time bins, day/night, state transitions) with configurable sheets.
 - **GraphPad preset**: hypnogram (XY) and stage durations (Column), ready for Prism.
-- DB3 export is disabled by design.
 
 ## Drinking (lick)
 
@@ -427,7 +427,7 @@ TRUE uses several different annotation carriers. They are not interchangeable.
 |---|---|---|
 | HRV sidecar (`*.hrv_anno.json`) | Next to the recording: `<stem>_r<record>_c<channel>.hrv_anno.json` or `<stem>.hrv_anno.json` | Corrected R peaks, noise regions, analysis selection, source reference, and source fingerprint. One-based record/channel numbers. |
 | Behavior workbook | Next to the recording: `<stem>.xlsx` or `<stem>_behavior.xlsx` | Respiration behavior intervals. XLSX/XLS/ODS are read; edits are written as XLSX. |
-| Sleep scores | Where you open or save them: `<stem>_sleep.xlsx`, `.db3`, `.deepsleep` | Per-epoch sleep stages. DB3 export is disabled. |
+| Sleep scores | Where you open or save them: `<stem>_sleep.xlsx`, `.db3`, `.deepsleep` | Per-epoch sleep stages. DB3 export saves a new file and refuses to overwrite an existing target. |
 | Review-queue archive | `%APPDATA%\com.truehrv.desktop\annotation\<domain>\<stem>__r<record>__c<channel>.json` | Window-by-window HRV or drinking review state. Up to 10 versioned backups under `backups\auto`. |
 | Annotation export package | Default under `%APPDATA%\com.truehrv.desktop\annotation\export\<timestamp>-true-anno\` | `true-anno/v1` training/review packages of finalised windows. |
 | Project payload | Inside the `.sl` project | Annotation payloads saved as part of project state. |
@@ -440,8 +440,8 @@ A `.sl` project stores open recordings by reference, view state, model choices, 
 
 - **Save Project…** (`Ctrl+Shift+S`) opens a save dialog and writes the `.sl` file.
 - **Open Project…** (`Ctrl+Shift+O`) restores the project's tabs. Missing source recordings are reported; available tabs can still open.
-- New project saves and autosave drafts are sealed containers (AES-256-GCM). The data key is protected by Windows DPAPI through `%APPDATA%\com.truehrv.desktop\project-key.bin`.
-- A sealed project may not open under a different Windows account or machine, even if the project file is intact, because the keyring may not decrypt there. Export critical annotations and results to CSV/XLSX/JSON before moving work.
+- New project saves and autosave drafts are plaintext JSON (the current format since 2026-12-08); legacy sealed projects remain readable when the Windows-user keyring is available. Plaintext saves are not encrypted by TRUE; use Windows disk encryption if you need encryption at rest.
+- A legacy sealed project may not open under a different Windows account or machine, even if the project file is intact, because the keyring may not decrypt there. New plaintext saves do not depend on the keyring. Export critical annotations and results to CSV/XLSX/JSON before moving work.
 - Do not copy only the `.sl` file and expect the recordings to travel with it; keep the source recordings and their companion files.
 
 ### Autosave
@@ -503,7 +503,7 @@ Approved sleep and sigh models are bundled for sleep and sigh analysis. The HRV 
 ### Storage and updates
 
 - **Storage**: analysis cache (`.hrvcache`) location and inference score cache location, limits, and clear actions. The analysis cache is derived and rebuildable; it is not a backup.
-- **Updates**: current version, update source/manifest URL, manual **Check for updates** (also in **Help > About TRUE**), and the startup-check toggle. The updater UI is implemented; published-release end-to-end tests, bad-signature rejection, and preservation testing are still pending. See [Updates](updates.md).
+- **Updates**: current version, update source/manifest URL, manual **Check for updates** (also in **Help > About TRUE**), and the startup-check toggle. The published-release 0.1.0 update path, bad-signature rejection, and preservation checks passed on 2026-12-09; a genuine 0.1.0 → 0.2.0 upgrade remains pending. See [Updates](updates.md).
 
 ## Export formats
 
@@ -517,7 +517,7 @@ Export availability depends on the domain and on a completed analysis. Report an
 | Respiration per-breath | XLSX | 26 per-breath columns in the emka convention. |
 | Respiration annotation analysis | XLSX | Five sheets: events, per-minute bins, summary, not applicable, parameters. |
 | Respiration GraphPad | Prism-ready tables | Breathing-rate trend (XY). |
-| Sleep scores | XLSX, CSV | Per-epoch scores. DB3 export is disabled. |
+| Sleep scores | XLSX, CSV, DB3 | Per-epoch scores. DB3 export saves a new file and refuses to overwrite an existing target. |
 | Sleep full report | XLSX | Multi-sheet report: summary, per-epoch, per-minute, time bins, day/night, state transitions. Configurable sheets. |
 | Sleep GraphPad | Prism-ready tables | Hypnogram (XY) and stage durations (Column). |
 | Drinking results | XLSX | Current-domain metrics; rich-metric tables also offer CSV/XLSX. |
@@ -562,15 +562,15 @@ TRUE processes recordings locally. It does not require an account, does not uplo
 4. **Exports.** Copy CSV, XLSX, JSON, PDF, Parquet, PNG, and other outputs you created.
 5. **Caches are optional.** `.hrvcache` folders can be rebuilt; do not treat them as a backup.
 
-### Encryption and moving data
+### File format and moving data
 
-- Only **new `.sl` projects and `.hmu` autosaves** use TRUE's sealed-container encryption. Settings, logs, sidecars, review-queue archives, workbooks, caches, and exports are ordinary local files and are not encrypted by TRUE. Use Windows disk encryption or your laboratory's controls if you need encryption at rest for those files.
-- The project keyring is protected with Windows DPAPI for the current Windows user. A sealed project may not open under another account or machine. If you must move work, copy the source recordings and companion files, copy the `.sl` file, and export critical annotations/results to CSV, XLSX, or JSON as an independent copy.
-- Do not delete the keyring while sealed projects still need it. Losing it can make those projects and autosaves permanently unreadable.
+- New `.sl` projects and `.hmu` autosaves are **plaintext JSON** (the current format since 2026-12-08). Legacy sealed projects can still be opened when the Windows-user keyring is available. Settings, logs, sidecars, review-queue archives, workbooks, caches, and exports are ordinary local files and are not encrypted by TRUE. Use Windows disk encryption or your laboratory's controls if you need encryption at rest for those files.
+- The project keyring is protected with Windows DPAPI for the current Windows user. A legacy sealed project may not open under another account or machine; new plaintext saves do not depend on the keyring. If you must move work, copy the source recordings and companion files, copy the `.sl` file, and export critical annotations/results to CSV, XLSX, or JSON as an independent copy.
+- Do not delete the keyring while legacy sealed projects still need it. Losing it can make those projects and autosaves permanently unreadable.
 
 ### Upgrade and uninstall
 
-Overwrite installation and normal uninstall are intended to preserve settings, projects, recordings, annotations, and exports. This is a 0.1.0 acceptance requirement and has **not** completed end-to-end testing. Back up important work before upgrading, uninstalling, or repairing. The custom uninstaller has no "delete app data" option; logs, caches, the WebView2 profile, and the application configuration folder may remain and can be removed manually after backing up.
+Overwrite installation and normal uninstall are intended to preserve settings, projects, recordings, annotations, and exports. Preservation passed byte-for-byte on 0.1.0 on 2026-12-09; a 0.2.0 overwrite/uninstall run remains an acceptance item. Back up important work before upgrading, uninstalling, or repairing. The custom uninstaller has no "delete app data" option; logs, caches, the WebView2 profile, and the application configuration folder may remain and can be removed manually after backing up.
 
 Logs are local but can contain file paths, recording names, model identifiers, and error details. Review and redact them before sharing. TRUE does not implement guaranteed secure deletion.
 
@@ -589,7 +589,7 @@ Logs are local but can contain file paths, recording names, model identifiers, a
 | PDF export fails with a CJK font error | Set `TRUEHRV_PDF_FONT` to a CJK TrueType font (for example a SimHei-compatible `.ttf`) and retry. |
 | Analysis result is stale | The channel, segment, band preset, or parameters changed. Rerun the analysis. |
 | Export button is greyed out | Run the current domain's analysis first; per-beat Parquet also needs at least two R peaks. |
-| Project will not open after moving it | The source recording may be missing, or the keyring may not decrypt under the current Windows account. Restore a backup and test on a copy. See [Data and privacy](data-and-privacy.md#projects-autosave-and-encryption). |
+| Project will not open after moving it | The source recording may be missing, or a legacy sealed project's keyring may not decrypt under the current Windows account. Restore a backup and test on a copy. See [Data and privacy](data-and-privacy.md#projects-autosave-and-file-format). |
 
 **In-app help:** **Help > Shortcuts and Terms…**, **Help > Memory and Performance…**, and **Help > About TRUE…** (version). The About dialog shows the TRUE version to include in a report.
 
@@ -597,12 +597,12 @@ Logs are local but can contain file paths, recording names, model identifiers, a
 
 ## Known limitations and what is not verified
 
-- **TRUE 0.1.0 is published.** The release notes describe the published scope and the validation items still pending.
-- **Updater and preservation testing is incomplete.** The updater UI is implemented, but update check → download → signature verification → overwrite install → restart on a published release, rejection of an unsigned or tampered update, and preservation of settings/projects/annotations across overwrite install and uninstall have not completed end-to-end testing. Treat them as implemented but unvalidated, and keep backups.
+- **TRUE 0.2.0 is published.** The release notes describe the published scope and the validation items still pending.
+- **0.1.0 updater and preservation checks passed; the genuine 0.2.0 upgrade is still pending.** The published-release 0.1.0 update path, rejection of an unsigned or tampered update, and preservation across overwrite install/uninstall passed on 2026-12-09. A genuine 0.1.0 → 0.2.0 in-app upgrade and a 0.2.0 overwrite/uninstall run remain acceptance items; keep backups.
 - **Clean-machine LabChart `.adicht` opening is pending.** The published package includes the license-cleared, hash-matched ADInstruments SDK runtime and its notice. Do not substitute a DLL from another source.
-- **Bundled ONNX assets are included, not yet verified on the published installer.** Approved sleep and sigh models and the ONNX Runtime are bundled. The ONNX Runtime DLL's byte-level provenance and license are verified (SHA-256-identical to the DLL in the official PyPI CPU wheel `onnxruntime-1.26.0`, MIT notices preserved); runtime/clean-machine acceptance is still pending. The HRV R-peak ONNX model is excluded; the built-in detector remains available. Other optional models may require additional files.
+- **Bundled ONNX assets are included.** Approved sleep and sigh models and the ONNX Runtime are bundled. The ONNX Runtime DLL's byte-level provenance and license are verified (SHA-256-identical to the DLL in the official PyPI CPU wheel `onnxruntime-1.26.0`, MIT notices preserved); clean-machine runtime acceptance is still pending. The HRV R-peak ONNX model is excluded; the built-in detector remains available. Other optional models may require additional files.
 - **The English UI is partial.** The shell is translated; some analysis panels still show Chinese labels.
-- **The 0.1.0 installer is not Authenticode-signed.** SmartScreen may warn. The installer is per-user; an unexpected administrator prompt is a reason to re-check the download.
+- **The 0.2.0 installer is not Authenticode-signed.** SmartScreen may warn. The installer is per-user; an unexpected administrator prompt is a reason to re-check the download.
 - **No automatic rollback.** Keep backups and earlier installers if you may need to return to a previous version. Older versions may not read projects saved by a newer version.
 - **Large recordings may be shown as a bounded working window.** The status bar reports the loaded interval; ordinary analysis covers that interval. Long-term streaming is available only where the domain supports it (for ECG, ADICHT recordings of 24 hours or more).
 - **Not a medical device.** TRUE reports computational measurements for research and laboratory data; it does not provide automated diagnosis or replace clinical judgment.

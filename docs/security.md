@@ -1,6 +1,6 @@
 # Security and trust in TRUE
 
-**Status: TRUE 0.1.0 is published.** The updater UI is implemented, but published-release update and upgrade/uninstall data-preservation flows have not completed end-to-end acceptance testing. Statements below about unvalidated flows describe the release design, not verified behavior.
+**Status: TRUE 0.2.0 is published.** The published-release 0.1.0 update and upgrade/uninstall data-preservation flows passed end-to-end testing on 2026-12-09. A genuine 0.1.0 → 0.2.0 upgrade, a 0.2.0 overwrite/uninstall run, and clean-machine installation remain pending; statements about those unvalidated flows describe the release design, not verified behavior.
 
 This page explains what TRUE does with your data, where its installers and updates come from, and how updates are verified. See [Updating TRUE](updates.md) for the update flow itself.
 
@@ -11,7 +11,7 @@ TRUE is a local analysis workspace. All signal processing, detection, scoring, a
 The only intended network activity is release-related:
 
 - **Update checks and update downloads** contact this repository's GitHub Releases page over HTTPS.
-- **WebView2 bootstrap** — if the Microsoft Edge WebView2 Runtime is missing (possible on Windows 10), the installer runs Microsoft's online bootstrapper, which downloads the runtime from Microsoft. The 0.1.0 installer does not embed an offline copy of WebView2.
+- **WebView2 bootstrap** — if the Microsoft Edge WebView2 Runtime is missing (possible on Windows 10), the installer runs Microsoft's online bootstrapper, which downloads the runtime from Microsoft. The 0.2.0 installer does not embed an offline copy of WebView2.
 
 Apart from those, TRUE does not initiate connections. This is a design statement about intended behavior; it is not a certification, and no compliance standard is claimed.
 
@@ -34,7 +34,7 @@ Windows and TRUE verify two different things. A warning from one does not mean t
 
 Key points:
 
-- **The 0.1.0 installer is not Authenticode-signed.** Buying a commercial code-signing certificate is outside the 0.1.0 scope, so Windows SmartScreen may warn about an unknown publisher. This is expected for 0.1.0 and does not mean the file is corrupt.
+- **The 0.2.0 installer is not Authenticode-signed.** Buying a commercial code-signing certificate is outside the 0.2.0 scope, so Windows SmartScreen may warn about an unknown publisher. This is expected for 0.2.0 and does not mean the file is corrupt.
 - **The updater signature check is implemented and separate.** The update package (the NSIS installer itself, `.exe`) carries a minisign signature (`.exe.sig`) that the updater is designed to verify against the public key shipped inside TRUE before installation. An unsigned Windows installer does not remove the updater-signature check.
 - The minisign signature signs the updater installer package; it does not give Windows a publisher identity and does not remove SmartScreen warnings on the installer. SmartScreen and the updater signature solve different problems.
 - Manual installer downloads are not checked by the in-app updater. That is why downloads should come only from the official Releases page, and why checksum verification (below) matters.
@@ -62,16 +62,16 @@ The table separates facts verified in the current source and configuration from 
 
 | Claim | Status |
 |---|---|
-| Analysis runs locally; no telemetry or upload path is present | **Verified** in the 0.1.0 source tree and configuration |
+| Analysis runs locally; no telemetry or upload path is present | **Verified** in the 0.2.0 source tree and configuration |
 | App content is restricted by a content security policy | **Verified** in the Tauri configuration |
-| Update checks and downloads use GitHub Releases over HTTPS | Implemented; published-release end-to-end validation pending |
-| The minisign signature is checked before install, and an invalid signature is rejected | Implemented; bad-signature rejection test pending |
+| Update checks and downloads use GitHub Releases over HTTPS | Implemented; passed end-to-end on 0.1.0 (2026-12-09); genuine 0.1.0 → 0.2.0 upgrade pending |
+| The minisign signature is checked before install, and an invalid signature is rejected | Implemented; bad-signature rejection verified on 0.1.0 (2026-12-09) |
 | Per-user NSIS install is designed to work without administrator rights (custom NSIS script, expected under `Programs\TRUE`) | Release design; clean-machine validation pending |
-| Normal uninstall removes the app and is designed to leave user data in place (the custom uninstaller has no "Delete app data" option; settings/projects/annotations preserved) | Release-acceptance requirement; end-to-end test pending — not yet verified |
+| Normal uninstall removes the app and is designed to leave user data in place (the custom uninstaller has no "Delete app data" option; settings/projects/annotations preserved) | Verified byte-for-byte on 0.1.0 (2026-12-09); 0.2.0 run pending |
 | The unsigned installer may trigger a SmartScreen unknown-publisher warning | Expected; must be observed on the published binary |
-| Checksum and `.sig` assets are present in each release | Planned release assets; `.sig` accompanies the signed `.exe`; verify on the published release page |
+| Checksum and `.sig` assets are present in each release | Verified on the published 0.1.0 assets; re-verify on the published release page for each release |
 | ADInstruments SDK DLL (`ADIDatIOWin64.dll`) bundled with the vendor license; redistribution license-cleared for that exact DLL build | License verified against the ADInstruments-signed SDK installer and `License.rtf`; clean-machine `.adicht` end-to-end test pending |
-| Approved own sleep/sigh ONNX models and ONNX Runtime bundled with notices | Release design; ONNX Runtime byte-level provenance/license verified (official PyPI CPU wheel, hash-identical DLL, MIT notices preserved); asset presence and runtime behavior to be verified on the published release |
+| Approved own sleep/sigh ONNX models and ONNX Runtime bundled with notices | Bundled; ONNX Runtime byte-level provenance/license verified (official PyPI CPU wheel, hash-identical DLL, MIT notices preserved); asset presence verified; clean-machine runtime behavior pending |
 
 ## Data and privacy boundaries
 
@@ -99,7 +99,7 @@ No response-time commitment is made at this time.
 ## Related documentation
 
 - [Updating TRUE](updates.md): update checks, signatures, installation, and preservation behavior.
-- [Data and privacy](data-and-privacy.md): data locations, encryption, backups, and what an update check sends to GitHub.
+- [Data and privacy](data-and-privacy.md): data locations, project file format, backups, and what an update check sends to GitHub.
 - [Troubleshooting](troubleshooting.md): SmartScreen, WebView2, signature errors, logs, and `.adicht` support.
 - [FAQ](faq.md): short answers about updates, privacy, and support.
 - [Release notes](release-notes.md): published scope and pending validation.

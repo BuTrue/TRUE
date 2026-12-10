@@ -1,6 +1,6 @@
 # Frequently asked questions
 
-**Status: 7 December 2026.** Storage paths and encryption behavior below were checked against the TRUE 0.1.0 application source. The updater UI is implemented, but installer, published-release update, overwrite-install, and uninstall preservation testing has not completed end-to-end acceptance. Treat update and preservation behavior as intended and keep backups.
+**Status: 10 December 2026.** Storage paths and the current project-file format below were checked against the TRUE 0.2.0 application source. The published-release 0.1.0 install, update, and preservation path passed end-to-end testing on 2026-12-09; a genuine 0.1.0 → 0.2.0 upgrade and a 0.2.0 overwrite/uninstall run remain pending. Keep backups.
 
 For details, see [Data and privacy](data-and-privacy.md), [Updating TRUE](updates.md), [Troubleshooting](troubleshooting.md), [Security and trust](security.md), and the [README](../README.md).
 
@@ -20,7 +20,7 @@ No. TRUE has no sign-in, no cloud workspace, and no account-based sync.
 
 ### Which Windows versions are supported?
 
-Windows 10 and Windows 11, 64-bit (x64). The 0.1.0 release does not target macOS, Linux, or Windows ARM64.
+Windows 10 and Windows 11, 64-bit (x64). The 0.2.0 release does not target macOS, Linux, or Windows ARM64.
 
 ### Is TRUE a medical device?
 
@@ -36,7 +36,7 @@ Model inference runs locally. The application provides configurable CPU thread c
 
 | Format | Support | Notes |
 |---|---|---|
-| LabChart `.adicht` | Bundled ADI SDK; clean-machine verification pending | The 0.1.0 package includes a hash-matched ADI SDK DLL and its third-party notice. Clean-machine behavior is pending verification. If the installer's SDK DLL is missing or fails to load, reinstall the official installer; do not substitute a DLL from another source. |
+| LabChart `.adicht` | Bundled ADI SDK; clean-machine verification pending | The 0.2.0 package includes a hash-matched ADI SDK DLL and its third-party notice. Clean-machine behavior is pending verification. If the installer's SDK DLL is missing or fails to load, reinstall the official installer; do not substitute a DLL from another source. |
 | emka `.mkt` | Supported | Typically used for respiration. |
 | EDF / EDF+ / BDF | Supported | Multichannel recordings, typically sleep. EDF is 16-bit; BDF is 24-bit. |
 | NumPy `.npy` | Supported with limits | Numeric arrays only. The file carries no sample rate; see below. |
@@ -48,13 +48,13 @@ Model inference runs locally. The application provides configurable CPU thread c
 
 ### Are the ADI SDK, models, and ONNX Runtime included?
 
-The 0.1.0 package includes a hash-matched ADI SDK DLL with its third-party notice, approved TRUE sleep/sigh model files, and the ONNX Runtime DLL and notices. The ONNX Runtime DLL's byte-level provenance and license are verified (SHA-256-identical to the DLL in the official PyPI CPU wheel `onnxruntime-1.26.0`, MIT notices preserved). Clean-machine behavior has not completed end-to-end verification. The HRV R-peak ONNX model is excluded from this release.
+The 0.2.0 package includes a hash-matched ADI SDK DLL with its third-party notice, approved TRUE sleep/sigh model files, and the ONNX Runtime DLL and notices. The ONNX Runtime DLL's byte-level provenance and license are verified (SHA-256-identical to the DLL in the official PyPI CPU wheel `onnxruntime-1.26.0`, MIT notices preserved). Clean-machine behavior has not completed end-to-end verification. The HRV R-peak ONNX model is excluded from this release.
 
 If an analysis cannot find a required model or runtime, TRUE reports an error. It does not download models automatically.
 
 ### Why won't my `.adicht` file open?
 
-`.adicht` is a proprietary LabChart format. TRUE reads it through the ADInstruments `ADIDatIOWin64.dll`. The 0.1.0 release plan includes a specific hash-matched DLL with its notice, but this path has not completed clean-machine end-to-end testing. A separate LabChart installation is not intended to be required.
+`.adicht` is a proprietary LabChart format. TRUE reads it through the ADInstruments `ADIDatIOWin64.dll`. The 0.2.0 release includes a specific hash-matched DLL with its notice, but this path has not completed clean-machine end-to-end testing. A separate LabChart installation is not intended to be required.
 
 If your build still cannot open `.adicht`:
 
@@ -68,7 +68,7 @@ Do not replace the installer's DLL with a copy from another LabChart installatio
 
 ### Why does my `.npy` file show the wrong time axis?
 
-A NumPy `.npy` file does not carry a sample rate. TRUE assumes 1000 Hz when no rate is supplied and shows a warning. The 0.1.0 open dialog does not provide a sample-rate field.
+A NumPy `.npy` file does not carry a sample rate. TRUE assumes 1000 Hz when no rate is supplied and shows a warning. The 0.2.0 open dialog does not provide a sample-rate field.
 
 If the real rate is not 1000 Hz, convert the data to a format that carries a sample rate, such as a text table with a time column or an EDF/BDF file, before opening it. Do not rely on the default for timing-sensitive analysis.
 
@@ -121,11 +121,11 @@ TRUE opens source recordings in place and does not rewrite them. It writes compa
 
 A `.sl` project stores analysis state, tab and view state, model choices, settings overrides, and annotation payloads. It references source recordings by path and a metadata fingerprint; it does not embed waveform samples. Keep the source recordings accessible when you reopen a project.
 
-New project saves are encrypted at rest. Older plaintext projects can be opened and are written back in the sealed format on the next save.
+New project saves are plaintext JSON (the current format since 2026-12-08). Legacy sealed projects can still be opened when the Windows-user keyring is available; saving one writes the current plaintext format after backing up the sealed file as `<name>.sealed-bak-<UTC>`. Plaintext saves are not encrypted by TRUE; use Windows disk encryption if you need encryption at rest.
 
 ### What is a `.hmu` autosave?
 
-A `.hmu` file is a recovery draft for unsaved project state. It can live next to the source recording or in the application data folder when no source is associated. It is encrypted at rest. It is not a substitute for saving and is not a backup.
+A `.hmu` file is a recovery draft for unsaved project state. It can live next to the source recording or in the application data folder when no source is associated. New drafts are plaintext JSON; legacy sealed drafts remain readable when the Windows-user keyring is available. It is not a substitute for saving and is not a backup.
 
 ### Where are my annotations saved?
 
@@ -134,21 +134,21 @@ A `.hmu` file is a recovery draft for unsaved project state. It can live next to
 | HRV peak and noise corrections | `*.hrv_anno.json` next to the recording |
 | HRV and lick window review | Review-queue archives in `%APPDATA%\com.truehrv.desktop\annotation\<domain>\` |
 | Respiration behavior intervals | Behavior workbook next to the recording |
-| Sleep scores | `.db3`, `.deepsleep`, or workbook files you open; exports as CSV or XLSX |
+| Sleep scores | `.db3`, `.deepsleep`, or workbook files you open; exports as CSV, XLSX, or a new DB3 file |
 | Project-level annotation payloads | Inside the `.sl` project and its autosave |
 
 Annotation files are not encrypted by TRUE. See [Data and privacy](data-and-privacy.md) for the full map.
 
 ### Can I move a project to another computer?
 
-You can move the `.sl` file, but a sealed project may not open under a different Windows account or machine. The project keyring is protected with Windows DPAPI for the current user profile, so copying `project-key.bin` alone may not be enough.
+You can move the `.sl` file, but a legacy sealed project may not open under a different Windows account or machine. The project keyring is protected with Windows DPAPI for the current user profile, so copying `project-key.bin` alone may not be enough. New plaintext saves do not depend on the keyring.
 
 To move work safely:
 
 1. Copy the source recordings and their companion files, keeping the same base names.
 2. Copy the `.sl` project.
 3. Copy the annotation files and export critical results to CSV, XLSX, or JSON as an independent copy.
-4. If you need the sealed project itself, keep the original Windows profile and keyring, or test the move on a copy before relying on it.
+4. If you need a legacy sealed project itself, keep the original Windows profile and keyring, or test the move on a copy before relying on it.
 
 ### Why can't TRUE open my project after I copied it?
 
@@ -179,11 +179,11 @@ Keep your own backups of important work.
 
 ### How do I update TRUE?
 
-See [Updating TRUE](updates.md). The 0.1.0 updater UI is implemented: TRUE checks for updates at startup and through manual checks in **Help > About TRUE** and **Settings > Updates**. When an update is offered, TRUE downloads the package after you choose to continue, verifies its signature, installs over the current version, and restarts. Published-release end-to-end validation is still pending.
+See [Updating TRUE](updates.md). The 0.2.0 updater UI is implemented: TRUE checks for updates at startup and through manual checks in **Help > About TRUE** and **Settings > Updates**. When an update is offered, TRUE downloads the package after you choose to continue, verifies its signature, installs over the current version, and restarts. The published-release 0.1.0 path passed end-to-end testing on 2026-12-09; a genuine 0.1.0 → 0.2.0 upgrade remains pending.
 
-### Is automatic update working in 0.1.0?
+### Is automatic update working in 0.2.0?
 
-The updater UI is implemented, but end-to-end tests on a published, signed release are still pending. Treat the update flow as implemented but not yet release-accepted, and keep backups. Once 0.1.0 is published, manual installation from the official Releases page is the intended fallback.
+The updater UI is implemented, and the published-release 0.1.0 update path passed end-to-end testing on 2026-12-09. A genuine 0.1.0 → 0.2.0 in-app upgrade and a 0.2.0 overwrite/uninstall run are still pending. Keep backups, and use manual installation from the official Releases page as the intended fallback.
 
 ### What does TRUE send to GitHub?
 
@@ -191,11 +191,11 @@ An update check requests the public manifest at `https://github.com/BuTrue/TRUE/
 
 ### Why does Windows SmartScreen warn about the installer?
 
-The 0.1.0 installer is not Authenticode-signed, so Windows may show **Unknown publisher** or **Windows protected your PC**. This is separate from TRUE's update signature. Confirm the download came from the official Releases page, compare the published SHA-256 checksum, and continue only if you trust the source. Do not disable SmartScreen globally. See [Security and trust](security.md).
+The 0.2.0 installer is not Authenticode-signed, so Windows may show **Unknown publisher** or **Windows protected your PC**. This is separate from TRUE's update signature. Confirm the download came from the official Releases page, compare the published SHA-256 checksum, and continue only if you trust the source. Do not disable SmartScreen globally. See [Security and trust](security.md).
 
 ### Will updating or uninstalling delete my data?
 
-The release is designed so that an overwrite install and a normal uninstall do not remove your settings, projects, recordings, annotations, or exports. This is an acceptance requirement and has not completed end-to-end testing. Back up important work before upgrading or uninstalling. See [Data and privacy](data-and-privacy.md#install-overwrite-and-uninstall-behavior).
+The release is designed so that an overwrite install and a normal uninstall do not remove your settings, projects, recordings, annotations, or exports. Preservation passed byte-for-byte on 0.1.0 on 2026-12-09; a 0.2.0 overwrite/uninstall run remains an acceptance item. Back up important work before upgrading or uninstalling. See [Data and privacy](data-and-privacy.md#install-overwrite-and-uninstall-behavior).
 
 ### Where does TRUE install?
 
@@ -217,13 +217,13 @@ No. Recordings, annotations, projects, analysis results, settings, and logs stay
 
 ### Does TRUE have telemetry?
 
-The 0.1.0 application source contains no analytics, advertising, or telemetry reporting client. ONNX Runtime telemetry is explicitly disabled. The only application-initiated network feature is the update check and update download.
+The 0.2.0 application source contains no analytics, advertising, or telemetry reporting client. ONNX Runtime telemetry is explicitly disabled. The only application-initiated network feature is the update check and update download.
 
 Windows, Microsoft Edge WebView2, GitHub, and other third-party components may make their own network requests under their own terms. This is not a compliance certification.
 
 ### Is my data encrypted?
 
-Only new `.sl` projects and `.hmu` autosaves use TRUE's sealed-container encryption. Settings, logs, annotation sidecars, review-queue archives, caches, behavior workbooks, and exports are ordinary local files and are not encrypted by TRUE. Use Windows disk encryption or your laboratory's controls if you need encryption at rest for those files.
+New `.sl` projects and `.hmu` autosaves are plaintext JSON (the current format since 2026-12-08). Legacy sealed files can still be opened when the Windows-user keyring is available. Settings, logs, annotation sidecars, review-queue archives, caches, behavior workbooks, and exports are ordinary local files and are not encrypted by TRUE. Use Windows disk encryption or your laboratory's controls if you need encryption at rest for those files.
 
 ### Where are the logs?
 
@@ -253,7 +253,7 @@ Open an issue at `https://github.com/BuTrue/TRUE/issues/new/choose`: choose **Bu
 
 ### Is TRUE open source?
 
-No. The application source code remains private, is not published in this repository, and is not offered through source-code requests or a phased publication plan. This repository distributes documentation, installers, and update metadata only; the 0.1.0 installer and update metadata are published on the Releases page. See the License section of the [README](../README.md#proprietary-license) for the current terms.
+No. The application source code remains private, is not published in this repository, and is not offered through source-code requests or a phased publication plan. This repository distributes documentation, installers, and update metadata only; the 0.2.0 installer and update metadata are published on the Releases page. See the License section of the [README](../README.md#proprietary-license) for the current terms.
 
 ### Can I contribute or collaborate?
 
@@ -261,7 +261,7 @@ Yes. The maintainer welcomes problem reports and discussion of model training, a
 
 ### Does TRUE support macOS, Linux, or Windows ARM64?
 
-No. The 0.1.0 release targets Windows 10/11 x64 only.
+No. The 0.2.0 release targets Windows 10/11 x64 only.
 
 ### Where can I find my TRUE version?
 
@@ -269,8 +269,8 @@ Open **Help > About TRUE**. The version is also listed in the release notes and 
 
 ### What are the known limitations?
 
-- LabChart `.adicht` support depends on the ADI SDK DLL. The 0.1.0 package includes a hash-matched DLL with its notice, but clean-machine end-to-end verification is pending.
+- LabChart `.adicht` support depends on the ADI SDK DLL. The 0.2.0 package includes a hash-matched DLL with its notice, but clean-machine end-to-end verification is pending.
 - The HRV R-peak model is excluded from this release. Other optional analyses depend on the models and ONNX Runtime included or imported for that build.
 - The installer is not Authenticode-signed, so SmartScreen may warn.
 - Automatic rollback is not promised.
-- The updater UI is implemented, but installer, published-release update E2E, bad-signature rejection, and upgrade/uninstall data-preservation acceptance are still pending.
+- The published-release 0.1.0 update path, bad-signature rejection, and upgrade/uninstall data preservation passed on 2026-12-09. A genuine 0.1.0 → 0.2.0 upgrade, a 0.2.0 overwrite/uninstall run, and clean-machine installation remain acceptance items.

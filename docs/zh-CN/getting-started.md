@@ -2,7 +2,7 @@
 
 > English: [Getting started](../getting-started.md)
 
-> **状态：TRUE 0.1.0 已发布。** 安装程序、minisign 签名、更新清单和校验和已上线[发布页面](https://github.com/BuTrue/TRUE/releases)。更新器界面已实现，但已发布版本的更新，以及升级/卸载时的数据保留路径尚未完成端到端验收测试。本页描述首个版本的已发布体验，并不表示发布验收已经完成。升级前请备份重要记录、项目和标注文件。发布范围与待验证项见[发布说明](release-notes.md)。
+> **状态：TRUE 0.2.0 已发布。** 安装程序、minisign 签名、更新清单和校验和已上线[发布页面](https://github.com/BuTrue/TRUE/releases)。已发布版本 0.1.0 的更新与数据保留路径已于 2026-12-09 通过端到端测试；真正的 0.1.0 → 0.2.0 升级，以及 0.2.0 覆盖安装/卸载运行仍待完成。升级前请备份重要记录、项目和标注文件。发布范围与待验证项见[发布说明](release-notes.md)。
 
 TRUE 是一款本地运行的 Windows 桌面工作区，面向四个分析域的生理记录：ECG / HRV、呼吸、睡眠和饮水（舔水）。它把波形审阅、各域分析、标注和导出集中到一个应用中。分析在本机运行；无需账户，记录不会上传。
 
@@ -25,25 +25,25 @@ TRUE 是一款本地运行的 Windows 桌面工作区，面向四个分析域的
 
 ### 关于 LabChart `.adicht` 文件
 
-读取 `.adicht` 文件依赖 ADInstruments Data File SDK 运行时。0.1.0 安装包包含许可证已清理、哈希匹配的 ADInstruments 运行时及其厂商声明，因此干净机器不应需要另行安装 LabChart。**干净机器端到端验证仍未完成。** 在发布说明另行确认之前，请将随包提供的 `.adicht` 支持视为已提供但尚未验证的能力。不要从非官方镜像下载 DLL。
+读取 `.adicht` 文件依赖 ADInstruments Data File SDK 运行时。0.2.0 安装包包含许可证已清理、哈希匹配的 ADInstruments 运行时及其厂商声明，因此干净机器不应需要另行安装 LabChart。**干净机器端到端验证仍未完成。** 在发布说明另行确认之前，请将随包提供的 `.adicht` 支持视为已提供但尚未验证的能力。不要从非官方镜像下载 DLL。
 
 ### 关于可选模型
 
-核心检测和基于阈值的分析无需 ONNX 即可运行。0.1.0 安装包随附 ONNX Runtime，以及 TRUE 自研的睡眠分期模型与叹息（sigh）集成模型（以实现和发布文档所述为准）。ONNX Runtime DLL 的字节级来源已核验（与官方 PyPI CPU wheel `onnxruntime-1.26.0` 中的 DLL 哈希一致，MIT 许可与声明保留）；运行时 CPU 推理与干净机器行为仍待验证。SleepGPT 及其他可选模型仍在规划中，尚未集成。HRV R-peak ONNX 模型**不包含**在内；内置的 Hamilton–Tompkins R 峰检测器仍可使用。其他可选模型可能需要额外的 `.onnx` 文件。最终资产清单见[发布说明](release-notes.md)。
+核心检测和基于阈值的分析无需 ONNX 即可运行。0.2.0 安装包随附 ONNX Runtime，以及 TRUE 自研的睡眠分期模型与叹息（sigh）集成模型（以实现和发布文档所述为准）。ONNX Runtime DLL 的字节级来源已核验（与官方 PyPI CPU wheel `onnxruntime-1.26.0` 中的 DLL 哈希一致，MIT 许可与声明保留）；运行时 CPU 推理与干净机器行为仍待验证。SleepGPT 及其他可选模型仍在规划中，尚未集成。HRV R-peak ONNX 模型**不包含**在内；内置的 Hamilton–Tompkins R 峰检测器仍可使用。其他可选模型可能需要额外的 `.onnx` 文件。最终资产清单见[发布说明](release-notes.md)。
 
 ## 2. 下载与校验
 
-1. 打开 [Releases 页面](https://github.com/BuTrue/TRUE/releases)，选择 0.1.0 版本。
-2. 下载该版本附带的 `.exe` 安装程序。0.1.0 的资产名为 `TRUE_0.1.0_x64-setup.exe`。
+1. 打开 [Releases 页面](https://github.com/BuTrue/TRUE/releases)，选择 0.2.0 版本。
+2. 下载该版本附带的 `.exe` 安装程序。0.2.0 的资产名为 `TRUE_0.2.0_x64-setup.exe`。
 3. 请在运行安装程序前，将下载文件与已发布的 SHA-256 校验和文件比对。在 PowerShell 中，使用实际资产文件名：
 
    ```powershell
-   Get-FileHash .\TRUE_0.1.0_x64-setup.exe -Algorithm SHA256
+   Get-FileHash .\TRUE_0.2.0_x64-setup.exe -Algorithm SHA256
    ```
 
    匹配说明下载文件与已发布文件逐字节一致。它不能证明发布者身份；请只从官方 Releases 页面下载。
 
-4. 0.1.0 安装程序没有 Authenticode 签名，因此 Windows SmartScreen 可能显示 **Windows 已保护你的电脑（Windows protected your PC）** 或 **未知发布者（Unknown publisher）**。请查看来源和发布者信息，必要时选择 **更多信息（More info）** 检查文件，只有在你信任本仓库时才继续。不要全局关闭 SmartScreen。TRUE 按当前用户安装设计；如果出现意外的管理员提权提示，应停止并重新核对下载文件。
+4. 0.2.0 安装程序没有 Authenticode 签名，因此 Windows SmartScreen 可能显示 **Windows 已保护你的电脑（Windows protected your PC）** 或 **未知发布者（Unknown publisher）**。请查看来源和发布者信息，必要时选择 **更多信息（More info）** 检查文件，只有在你信任本仓库时才继续。不要全局关闭 SmartScreen。TRUE 按当前用户安装设计；如果出现意外的管理员提权提示，应停止并重新核对下载文件。
 5. 应用内更新签名与 Windows SmartScreen 是两套独立机制。更新器预期在安装更新前校验已签名的 `.exe`；见[安全与信任](security.md)。
 
 ## 3. 安装
@@ -51,7 +51,7 @@ TRUE 是一款本地运行的 Windows 桌面工作区，面向四个分析域的
 1. 运行安装程序并按提示操作。
 2. 自定义 NSIS 安装程序配置为当前 Windows 用户安装到 `%LOCALAPPDATA%\Programs\TRUE`；不应需要管理员权限。如果 WebView2 缺失，安装程序预期会下载它，因此首次安装请保持联网。
 3. 从开始菜单启动 TRUE。
-4. 自定义卸载程序没有“删除应用数据”选项。正常卸载预期只移除应用程序，保留设置、项目、记录和标注。这一保留行为是 0.1.0 的验收要求，尚未完成端到端测试；请保留备份。
+4. 自定义卸载程序没有“删除应用数据”选项。正常卸载预期只移除应用程序，保留设置、项目、记录和标注。这一保留行为已于 2026-12-09 在 0.1.0 上逐字节通过；0.2.0 运行仍是验收项目。请保留备份。
 
 ## 4. 首次启动
 
@@ -150,9 +150,9 @@ TRUE 根据文件类型选择默认分析域：
 
 ## 9. 更新与卸载
 
-TRUE 会在启动时检查本仓库的发布，也可以在 **帮助 > 关于 TRUE**（Help > About TRUE）和 **设置 > 更新**（Settings > Updates）中手动检查。启动检查默认开启，可在 **设置 > 更新** 中关闭。已实现的更新流程会下载带 minisign 更新器签名的安装程序，校验其 `.exe.sig` 签名，覆盖安装当前版本并重启。签名校验失败的更新设计为拒绝安装。**更新器界面已实现，但已发布版本的端到端测试、错误签名拒绝测试以及保留性测试仍未完成；请把自动下载/安装/重启流程视为已实现但尚未通过发布验收。**
+TRUE 会在启动时检查本仓库的发布，也可以在 **帮助 > 关于 TRUE**（Help > About TRUE）和 **设置 > 更新**（Settings > Updates）中手动检查。启动检查默认开启，可在 **设置 > 更新** 中关闭。已实现的更新流程会下载带 minisign 更新器签名的安装程序，校验其 `.exe.sig` 签名，覆盖安装当前版本并重启。签名校验失败的更新设计为拒绝安装。**已发布版本 0.1.0 的更新路径、错误签名拒绝和保留性检查已于 2026-12-09 通过。真正的 0.1.0 → 0.2.0 应用内升级，以及 0.2.0 覆盖安装/卸载运行仍待完成。**
 
-更新预期只替换应用程序文件，保留设置、项目和标注。这一保留行为是 0.1.0 的验收要求，尚未完成端到端测试。更新前请保存工作，并备份重要记录、项目和标注文件。如果希望手动安装，请从官方 Releases 页面下载 `.exe`，关闭 TRUE 后运行。预期流程见[更新](updates.md)，更新错误见[故障排除](troubleshooting.md)。
+更新预期只替换应用程序文件，保留设置、项目和标注。这一保留行为已于 2026-12-09 在 0.1.0 上逐字节通过；0.2.0 运行仍是验收项目。更新前请保存工作，并备份重要记录、项目和标注文件。如果希望手动安装，请从官方 Releases 页面下载 `.exe`，关闭 TRUE 后运行。预期流程见[更新](updates.md)，更新错误见[故障排除](troubleshooting.md)。
 
 Windows SmartScreen 与应用内更新签名是不同的检查。未签名的 Windows 安装程序不会取消单独的更新签名校验。见[安全与信任](security.md)。
 
