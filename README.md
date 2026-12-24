@@ -122,4 +122,4 @@ Found a bug or have a feature request? Open an [issue](https://github.com/BuTrue
 
 ## License
 
-TRUE is proprietary software. Copyright (c) TRUE contributors. All rights reserved. Installers and documentation in this repository are provided for use with TRUE; no source code license is granted.
+TRUE is proprietary software. All rights reserved. Installers and documentation in this repository are provided for use with TRUE; no source code license is granted.
