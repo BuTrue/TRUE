@@ -39,17 +39,6 @@ TRUE 的分析和模型推理在本机执行。应用提供可配置的 CPU 线�
 
 请以上述公开渠道为准。报告应用问题时请勿附上机密记录、个人数据、凭据、许可证文件或私有配置。
 
-## 赞助支持
-
-TRUE 的开发得到以下科研支持计划的赞助：
-
-| [Qoder 科研支持计划](https://qoder.com/zh) | [StepThesis 阶跃科研助力计划](https://platform.stepfun.com/stepthesis) |
-|---|---|
-| <img src="../../assets/sponsors/qoder-research.png" alt="Qoder 科研支持计划" height="36"> | <img src="../../assets/sponsors/stepthesis.svg" alt="StepThesis 阶跃科研助力计划" height="36"> |
-| 感谢其对 TRUE 持续开发的赞助支持。 | 感谢其对 TRUE 持续开发的赞助支持。 |
-
-感谢两家赞助方对项目的支持。赞助不改变项目的所有权与决策，也不表示赞助方对 TRUE 的技术方案或输出作出背书。
-
 ## 相关链接
 
 - [中文 README](../../README.zh-CN.md)

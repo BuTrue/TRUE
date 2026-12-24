@@ -1,5 +1,25 @@
 # Release notes
 
+## TRUE 0.2.5 — Published (2026-12-23)
+
+Windows x64 feature and fix release. Adds **时段统计 / 连续段** one-click Excel copy with preview in the sleep toolbar, custom behavior labels with automatic registration from existing annotations and live updates across sidebar, rich metrics and visualization exports. Drinking (lick) analysis adds multi-channel water roles and export, Y-axis zoom memory, dual-bottle 2 s filtering and peak-marker synchronization, and bundles the water v10 classification model. Published on the [v0.2.5 release page](https://github.com/BuTrue/TRUE/releases/tag/v0.2.5).
+
+## TRUE 0.2.4 — Published (2026-12-22)
+
+Adds the sleep visual analytics workbench, visual analytics for respiration, drinking and ECG/HRV, and group statistics, plus drinking per-minute data and five-sheet Excel export and waveform annotation interaction fixes. Published on the [v0.2.4 release page](https://github.com/BuTrue/TRUE/releases/tag/v0.2.4).
+
+## TRUE 0.2.3 — Published (2026-12-17)
+
+Improves the sleep analysis workflow, EEG-specific baseline correction, rich metrics and advanced visualization, waveform rendering performance, dialogs and progress feedback, high-DPI scaling, and menus/settings across ECG, respiration and drinking modules. Published on the [v0.2.3 release page](https://github.com/BuTrue/TRUE/releases/tag/v0.2.3).
+
+## TRUE 0.2.2 — Published (2026-12-14)
+
+Reworks wide-viewport panning rendering, fixes dense waveform performance, and fixes rich-metric export and copy issues. Published on the [v0.2.2 release page](https://github.com/BuTrue/TRUE/releases/tag/v0.2.2).
+
+## TRUE 0.2.1 — Published (2026-12-12)
+
+Fixes stutter when dragging and wheel-panning wide-span EEG/EMG waveforms in maximized or fullscreen windows. Published on the [v0.2.1 release page](https://github.com/BuTrue/TRUE/releases/tag/v0.2.1).
+
 ## TRUE 0.2.0 — Published
 
 **Status: published (10 December 2026).** TRUE 0.2.0 is available on the [GitHub Releases page](https://github.com/BuTrue/TRUE/releases/tag/v0.2.0). The installer, minisign signature, update manifest, and checksums are uploaded and verified.
@@ -90,13 +110,3 @@ There is **no** separate `.nsis.zip` updater artifact.
 
 The authoritative, version-specific notes are available on the [GitHub Releases page](https://github.com/BuTrue/TRUE/releases/tag/v0.1.0).
 
-## Sponsors
-
-TRUE development is supported by the following research support programs:
-
-| [Qoder 科研支持计划 (Qoder Research Support Program)](https://qoder.com/zh) | [StepThesis 阶跃科研助力计划 (StepThesis Research Support Program)](https://platform.stepfun.com/stepthesis) |
-|---|---|
-| <img src="../assets/sponsors/qoder-research.png" alt="Qoder Research Support Program" height="36"> | <img src="../assets/sponsors/stepthesis.svg" alt="StepThesis Research Support Program" height="36"> |
-| Supports ongoing TRUE development. | Supports ongoing TRUE development. |
-
-We thank both sponsors for supporting the project. Sponsorship does not change project ownership or decision-making and does not imply endorsement of the software or its outputs.

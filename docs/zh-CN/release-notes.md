@@ -2,6 +2,26 @@
 
 > English: [Release notes](../release-notes.md)
 
+## TRUE 0.2.5 — 已发布（2026-12-23）
+
+Windows x64 功能与修复版本：睡眠分析新增「时段统计 / 连续段」一键复制与预览、自定义行为标签自动登记与全局实时更新；饮水分析补全多通道角色与导出、Y 轴缩放记忆、双瓶 2 s 滤波与峰标记同步，随包更新饮水 v10 分类模型。完整说明见 [v0.2.5 发布页](https://github.com/BuTrue/TRUE/releases/tag/v0.2.5)。
+
+## TRUE 0.2.4 — 已发布（2026-12-22）
+
+睡眠可视化升级为分析工作台，新增呼吸、饮水、心电/HRV 与分组统计可视化，补全饮水逐分钟数据与五表 Excel 导出，并修复饮水波形标注与交互问题。完整说明见 [v0.2.4 发布页](https://github.com/BuTrue/TRUE/releases/tag/v0.2.4)。
+
+## TRUE 0.2.3 — 已发布（2026-12-17）
+
+完善睡眠分析标注全流程、EEG 专用基线、富指标与高级可视化、波形渲染性能、弹窗与进度反馈、高分屏适配以及菜单/设置。完整说明见 [v0.2.3 发布页](https://github.com/BuTrue/TRUE/releases/tag/v0.2.3)。
+
+## TRUE 0.2.2 — 已发布（2026-12-14）
+
+重做全屏宽视口平移渲染，修复密集波形性能与富指标导出/复制问题。完整说明见 [v0.2.2 发布页](https://github.com/BuTrue/TRUE/releases/tag/v0.2.2)。
+
+## TRUE 0.2.1 — 已发布（2026-12-12）
+
+解决最大化/全屏窗口下宽跨度 EEG/EMG 波形拖动与滚轮平移卡顿问题。完整说明见 [v0.2.1 发布页](https://github.com/BuTrue/TRUE/releases/tag/v0.2.1)。
+
 ## TRUE 0.2.0 — 已发布
 
 **状态：已于 2026 年 12 月 10 日发布。** TRUE 0.2.0 已上线 [GitHub Releases 页面](https://github.com/BuTrue/TRUE/releases/tag/v0.2.0)。安装程序、minisign 签名、更新清单和校验和均已上传并验证。
@@ -92,13 +112,3 @@
 
 权威的版本专用说明位于 [GitHub Releases 页面](https://github.com/BuTrue/TRUE/releases/tag/v0.1.0)。
 
-## 赞助支持
-
-TRUE 的开发得到以下科研支持计划的赞助：
-
-| [Qoder 科研支持计划](https://qoder.com/zh) | [StepThesis 阶跃科研助力计划](https://platform.stepfun.com/stepthesis) |
-|---|---|
-| <img src="../../assets/sponsors/qoder-research.png" alt="Qoder 科研支持计划" height="36"> | <img src="../../assets/sponsors/stepthesis.svg" alt="StepThesis 阶跃科研助力计划" height="36"> |
-| 感谢其对 TRUE 持续开发的赞助支持。 | 感谢其对 TRUE 持续开发的赞助支持。 |
-
-感谢两家赞助方对项目的支持。赞助不改变项目的所有权与决策，也不表示赞助方对软件或其输出作出背书。
