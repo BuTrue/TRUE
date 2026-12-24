@@ -1,5 +1,29 @@
 # Release notes
 
+## TRUE 0.2.6 — Published (2026-12-25)
+
+**Status: published (25 December 2026).** TRUE 0.2.6 is available on the [GitHub release page](https://github.com/BuTrue/TRUE/releases/tag/v0.2.6) and the [Gitee release page](https://gitee.com/MeRanSeTi/TRUE/releases/tag/v0.2.6); the installer, minisign signature, update manifests, and checksums are uploaded and verified on both channels. TRUE 0.2.6 adds a dual update channel (GitHub and Gitee) with a configurable channel, saves sleep annotations automatically as `.sl` and discovers a same-named `.sl` when a raw recording opens, adds custom behavior labels and micro-arousal metrics to the stage and continuous-bout copy tables, fixes EMG tail display and different-sample-rate adaptation, uses a local disk cache when memory is short (released after the file closes), adds "show more" in Recent with a remembered EEG/EMG channel choice, and continues to refine the sleep timeline, colors, and close-confirmation interaction. The installer and the updater both refuse downgrades; the update package continues to be signature- and version-checked.
+
+**Validation.** Published on both official channels (GitHub `BuTrue/TRUE` v0.2.6 and Gitee `MeRanSeTi/TRUE` v0.2.6). The tag-pinned installer URLs and their `.sig` files hash-match locally, and both `latest.json` manifests report 0.2.6 with the same verified signature (key ID `0648F100CEF895D5`, signed version 0.2.6). The isolated installer suite passed 15 / 0 / 1 — the one blocked item (a restart on a private window station) was later covered on WinSta0 — covering fresh install, the 0.2.5 → 0.2.6 upgrade, downgrade refusal, uninstall preservation, and real-user non-interference. The live post-publication WinSta0 updater end-to-end run passed for both selected channels: a 0.2.5 test driver found 0.2.6 on the GitHub channel and the Gitee channel, downloaded it, verified the signature, installed, restarted under a new QA-owned PID, matched the installed payload SHA-256 to the signed release, reported version 0.2.6, persisted the selected channel, reported up to date on the next check, and left the `.sl` sentinel unchanged.
+
+Still open gates: clean-machine installation (including clean-machine `.adicht` import) and Authenticode signing. Bad-signature rejection and network-fallback are covered by unit tests, not a live end-to-end run.
+
+### Update channels
+
+The same signed installer and signature are published on both official channels. Choose the channel in **Settings > Updates** — **auto**, **gitee**, or **github**:
+
+- **auto** (default) prefers Gitee and can fall back to the other official channel on a transport failure.
+- **gitee** and **github** prefer the selected mirror and also have transport-level fallback to the other official channel.
+
+Fallback is limited to transport failures within the same version; signature or version failures never switch mirrors.
+
+| Channel | Release page | Update manifest |
+|---|---|---|
+| GitHub | `https://github.com/BuTrue/TRUE/releases/latest` | `https://github.com/BuTrue/TRUE/releases/latest/download/latest.json` |
+| Gitee | `https://gitee.com/MeRanSeTi/TRUE/releases` | `https://gitee.com/MeRanSeTi/TRUE/raw/update/latest.json` (stable) |
+
+Release asset URLs are pinned to a version tag. Update checks and downloads send no recordings, annotations, projects, settings, logs, or local filenames.
+
 ## TRUE 0.2.5 — Published (2026-12-23)
 
 Windows x64 feature and fix release. Adds **时段统计 / 连续段** one-click Excel copy with preview in the sleep toolbar, custom behavior labels with automatic registration from existing annotations and live updates across sidebar, rich metrics and visualization exports. Drinking (lick) analysis adds multi-channel water roles and export, Y-axis zoom memory, dual-bottle 2 s filtering and peak-marker synchronization, and bundles the water v10 classification model. Published on the [v0.2.5 release page](https://github.com/BuTrue/TRUE/releases/tag/v0.2.5).

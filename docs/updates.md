@@ -1,19 +1,23 @@
 # Updating TRUE
 
-TRUE is a Windows desktop application for physiological signal analysis. This page describes how TRUE 0.2.0 checks for updates, what it verifies before installing one, and what happens to your data.
+TRUE is a Windows desktop application for physiological signal analysis. This page describes how TRUE 0.2.6 checks for updates, what it verifies before installing one, and what happens to your data.
 
 ## Release status
 
-**Status: 10 December 2026.** This page describes the update behavior of TRUE 0.2.0. The updater UI is implemented. The published-release 0.1.0 update path passed end-to-end testing on 2026-12-09: download, signature check, overwrite install, restart, signature rejection, and preservation. A genuine 0.1.0 → 0.2.0 in-app upgrade, a 0.2.0 overwrite/uninstall run, and clean-machine installation remain pending. Items not yet exercised on 0.2.0 are marked pending in the status table.
+**Status: published (25 December 2026).** This page describes the update behavior of TRUE 0.2.6, which adds a dual update channel: the same signed release is published on GitHub and on Gitee. TRUE 0.2.6 is available on both official channels.
+
+Published on both official channels (GitHub `BuTrue/TRUE` v0.2.6 and Gitee `MeRanSeTi/TRUE` v0.2.6). A clean signed build passed independent minisign verification; the tag-pinned installer URLs and `.sig` files hash-match locally, and both `latest.json` manifests report 0.2.6 with the same verified signature (key ID `0648F100CEF895D5`). The isolated installer suite passed 15 / 0 / 1 (the blocked item, a restart on a private window station, was later covered on WinSta0): fresh install, 0.2.5 → 0.2.6 upgrade, downgrade refusal, uninstall preservation, and real-user non-interference. The live post-publication WinSta0 updater end-to-end run passed for both selected channels. Still open: clean-machine installation (including clean-machine `.adicht` import) and Authenticode signing; bad-signature rejection and network-fallback are unit-tested, not run live. Earlier releases established the update path: the published-release 0.1.0 update, signature-rejection, overwrite-install, and uninstall-preservation run passed end-to-end on 2026-12-09.
 
 | Area | Status |
 |---|---|
-| Windows x64 NSIS installer, current-user install, WebView2 online bootstrapper | Published; per-user installation verified on the test machine; clean-machine verification pending |
+| Windows x64 NSIS installer, current-user install, WebView2 online bootstrapper | Clean signed 0.2.6 build verified; isolated installer/upgrade/uninstall preservation passed; clean-machine verification pending |
 | Startup check and manual checks from About or Settings > Updates | Implemented; exercised in the 0.1.0 published-release E2E run |
-| Update signature verification | Implemented; bad-signature rejection verified on 0.1.0 (2026-12-09) |
-| Download, install over the current version, relaunch | Verified on 0.1.0 (2026-12-09); genuine 0.1.0 → 0.2.0 upgrade pending |
+| Dual update channel (GitHub + Gitee; auto / Gitee / GitHub) | Implemented in 0.2.6; live post-publication download verified on both channels (WinSta0) |
+| Update signature verification | Independent minisign verification of the 0.2.6 build passed; bad-signature rejection verified on 0.1.0 (2026-12-09) |
+| Download, install over the current version, relaunch | Isolated installer/upgrade/uninstall preservation passed; live post-publication updater E2E verified on both channels (WinSta0) |
+| NSIS downgrade refusal | Fixed and verified in 0.2.6 |
 | Bundled ADI SDK for LabChart `.adicht` | License-cleared, hash-matched copy bundled with its vendor notice; clean-machine end-to-end testing still pending |
-| Settings, projects, and annotation preservation | Verified byte-for-byte on 0.1.0 (2026-12-09); 0.2.0 overwrite/uninstall run pending |
+| Settings, projects, and annotation preservation | Isolated installer/upgrade/uninstall preservation passed for 0.2.6; a clean-machine run remains pending |
 
 Button and status labels in this page describe the implemented update UI; minor wording may change between releases.
 
@@ -29,7 +33,23 @@ This release targets Windows x64 only. It is not a macOS, Linux, or Windows ARM6
 
 ## How TRUE checks for updates
 
-TRUE uses the public release channel at `https://github.com/BuTrue/TRUE/releases`. It is designed to check at startup and when you ask it to; it does not continuously poll.
+TRUE has two official release channels: **GitHub** (`https://github.com/BuTrue/TRUE/releases/latest`) and **Gitee** (`https://gitee.com/MeRanSeTi/TRUE/releases`). It is designed to check at startup and when you ask it to; it does not continuously poll.
+
+### Update channel
+
+Choose the channel in **Settings > Updates**. The values are **auto**, **gitee**, and **github**.
+
+- **auto** (the default) prefers Gitee and, if a check or download fails at the transport level, can fall back to the other official channel.
+- **gitee** and **github** prefer the selected mirror and also have transport-level fallback to the other official channel.
+
+Fallback applies only to transport failures and only within the same version: a download that fails for transport reasons may retry the other mirror for the same release. Signature and version failures never switch mirrors — a release that fails signature or version verification is refused, not retried elsewhere. Both channels publish the same signed installer and signature, so the update you install is identical whichever channel serves it.
+
+The manifests TRUE reads are:
+
+- GitHub: `https://github.com/BuTrue/TRUE/releases/latest/download/latest.json`
+- Gitee (stable): `https://gitee.com/MeRanSeTi/TRUE/raw/update/latest.json`
+
+Release asset URLs are pinned to a version tag, so a downloaded installer always corresponds to the release it belongs to. You can also download manually from either official release page.
 
 ### Startup check
 
@@ -38,7 +58,7 @@ The startup check is implemented and enabled by default; it can be disabled in *
 - The check does not block the window or interrupt analysis.
 - If no update is available, TRUE stays quiet; the result remains available in **About TRUE** and **Settings > Updates**.
 - If an update is available, TRUE shows a non-blocking notice announcing the new version and directing you to **About TRUE** or **Settings > Updates** for details. It does not download or install anything until you choose to continue.
-- If the check fails (offline, proxy, GitHub unreachable), TRUE also stays quiet; the error is shown in those update panels and the application remains usable. You can retry from either panel.
+- If the check fails (offline, proxy, or the selected update channel unreachable), TRUE also stays quiet; the error is shown in those update panels and the application remains usable. You can retry from either panel.
 
 ### Manual checks from About or Settings > Updates
 
@@ -49,17 +69,17 @@ Manual checks are implemented in both **Help > About TRUE** and **Settings > Upd
 3. Select **Check for updates**.
 4. TRUE shows one of: checking, up to date, update available (with version and notes), or a check error.
 
-Both locations use the same release channel as the startup check. If you install an update offered by the check, the updater applies the same signature verification. It is the quickest way to confirm whether a new version exists.
+Both locations use the update channel configured in **Settings > Updates**. If you install an update offered by the check, the updater applies the same signature verification. It is the quickest way to confirm whether a new version exists.
 
 ## Installing an update
 
-The download, install, and relaunch flow was exercised end to end on the published 0.1.0 release on 2026-12-09; a genuine 0.1.0 → 0.2.0 upgrade remains pending. The intended flow is:
+The download, install, and relaunch flow passed end to end on the published 0.1.0 release on 2026-12-09. For 0.2.6, isolated installer/upgrade/uninstall preservation passed, and the live post-publication updater end-to-end run passed for both channels on WinSta0. The intended flow is:
 
 When an update is available:
 
 1. Review the new version and release notes.
 2. Choose **Download and install**.
-3. TRUE downloads the signed installer from the public release assets and shows progress.
+3. TRUE downloads the signed installer from the selected channel's public release assets and shows progress.
 4. Before running the installer, TRUE verifies its update signature. If verification fails, TRUE is designed to refuse the install and report an error.
 5. The installer replaces the application files in place, for the current user. It is expected not to remove your settings, projects, or annotations.
 6. TRUE restarts and shows the new version in **About TRUE**.
@@ -70,7 +90,7 @@ Save your work before starting an update. The application restarts during instal
 
 ## Release assets
 
-The 0.2.0 release publishes these assets. The installer and signature names are `TRUE_0.2.0_x64-setup.exe` and `TRUE_0.2.0_x64-setup.exe.sig`.
+Each release publishes the same assets on both official channels, with names pinned to the version tag. The installer and signature follow the `TRUE_<version>_x64-setup.exe` and `TRUE_<version>_x64-setup.exe.sig` naming.
 
 | Asset | Purpose |
 |---|---|
@@ -92,10 +112,10 @@ Windows and TRUE check two different things. A warning from one does not mean th
 
 Key points:
 
-- The 0.2.0 release is not Authenticode-signed; purchasing a commercial code-signing certificate is outside the 0.2.0 release scope. Windows may therefore show **Unknown publisher** or **Windows protected your PC**.
+- TRUE 0.2.6 is not Authenticode-signed; a commercial code-signing certificate is outside its release scope. Windows may therefore show **Unknown publisher** or **Windows protected your PC**.
 - The updater signature check is implemented and separate. An unsigned Windows installer does not remove the updater-signature check.
 - The updater signature does not give Windows a publisher identity, and it does not remove SmartScreen warnings. SmartScreen and the updater signature solve different problems.
-- Manual installer downloads are not checked by the in-app updater. Download only from the official Releases page, and compare the published SHA-256 checksum. A checksum detects a corrupted download; it is not a publisher identity check.
+- Manual installer downloads are not checked by the in-app updater. Download only from an official release page (GitHub or Gitee), and compare the published SHA-256 checksum. A checksum detects a corrupted download; it is not a publisher identity check.
 - Do not disable SmartScreen globally, and do not bypass a signature-verification error. See [Troubleshooting](troubleshooting.md) if Windows or TRUE refuses the update.
 
 ## WebView2 and the online bootstrapper
@@ -104,13 +124,13 @@ TRUE uses Microsoft Edge WebView2 to display its interface.
 
 - Windows 11 normally includes WebView2.
 - Windows 10 may not. If WebView2 is missing, the TRUE installer runs Microsoft's WebView2 bootstrapper, which downloads and installs the runtime. This is the configured online `downloadBootstrapper` behavior.
-- Because the bootstrapper downloads from Microsoft, the first install needs an internet connection on a machine without WebView2. The 0.2.0 installer does not embed the offline WebView2 runtime.
+- Because the bootstrapper downloads from Microsoft, the first install needs an internet connection on a machine without WebView2. The installer does not embed the offline WebView2 runtime.
 - On a machine that is offline, install the Microsoft Edge WebView2 Runtime first (Microsoft publishes an Evergreen standalone installer), then run the TRUE installer.
 - If WebView2 is already installed, TRUE can use the installed runtime without downloading it again. The updater is designed to run the same NSIS installer, which also uses the online bootstrapper, but a running TRUE already has WebView2.
 
 ## What is preserved
 
-The release is designed so that an overwrite install and a normal uninstall do not remove your work. Preservation passed byte-for-byte on 0.1.0 on 2026-12-09; a 0.2.0 overwrite/uninstall run remains an acceptance item.
+The release is designed so that an overwrite install and a normal uninstall do not remove your work. Preservation passed byte-for-byte on 0.1.0 on 2026-12-09, and isolated installer/upgrade/uninstall preservation passed for 0.2.6; a clean-machine run remains an acceptance item.
 
 | Data | Where it lives | Expected effect of an update |
 |---|---|---|
@@ -124,7 +144,7 @@ The release is designed so that an overwrite install and a normal uninstall do n
 Notes:
 
 - Project files (`.sl`) store analysis state, view memory, settings overrides, and annotation payloads, not the waveform samples. Keep the source recordings accessible; a project reopens them by reference.
-- The custom NSIS uninstaller is designed to remove application files from `%LOCALAPPDATA%\Programs\TRUE` and has no "delete app data" option; settings are expected to remain in your user profile, and projects, annotations, and source recordings remain where you saved them. This preservation behavior passed on 0.1.0 on 2026-12-09; a 0.2.0 run remains pending.
+- The custom NSIS uninstaller is designed to remove application files from `%LOCALAPPDATA%\Programs\TRUE` and has no "delete app data" option; settings are expected to remain in your user profile, and projects, annotations, and source recordings remain where you saved them. This preservation behavior passed on 0.1.0 on 2026-12-09 and in isolated 0.2.6 installer/upgrade/uninstall checks; a clean-machine run remains pending.
 - Back up projects and exported annotations before a downgrade, manual cleanup, or repair that removes application files.
 - Do not store the only copy of important work inside the installation folder.
 
@@ -132,21 +152,21 @@ Notes:
 
 If you prefer not to use the in-app updater:
 
-1. Open the [latest release](https://github.com/BuTrue/TRUE/releases/latest).
+1. Open the latest release on [GitHub](https://github.com/BuTrue/TRUE/releases/latest) or [Gitee](https://gitee.com/MeRanSeTi/TRUE/releases).
 2. Download the `.exe` installer (`TRUE_<version>_x64-setup.exe`). The matching `.exe.sig` and `latest.json` assets are for the updater, not for manual installation.
 3. Compare the installer's SHA-256 value with the published checksum file before running it.
 4. Close TRUE.
 5. Run the installer and follow the prompts. The installer is per-user; administrator rights are not expected.
 6. Start TRUE and confirm the version in **Help > About TRUE**.
 
-A manual install follows the same expected preservation rules as an in-app update. Windows SmartScreen may warn because the 0.2.0 installer is not Authenticode-signed.
+A manual install follows the same expected preservation rules as an in-app update. Windows SmartScreen may warn because the installer is not Authenticode-signed.
 
 ## Rollback and failed updates
 
 TRUE does not promise automatic rollback. If an update fails or a new version causes a problem:
 
 - The previous version may still be installed and usable; try starting TRUE again.
-- If the application is missing or will not start, reinstall the current or previous installer from the Releases page.
+- If the application is missing or will not start, reinstall the current or previous installer from an official release page.
 - To return to an earlier version, install that version's `.exe` if it is still available, after backing up projects and exporting critical annotations. Older versions may not read project files saved by a newer version.
 - Do not delete application data or the install folder as a first response. See [Troubleshooting](troubleshooting.md) for logs and recovery steps.
 
@@ -154,6 +174,6 @@ TRUE does not promise automatic rollback. If an update fails or a new version ca
 
 - [Troubleshooting](troubleshooting.md): SmartScreen, WebView2, network failures, signature errors, reinstall, rollback, logs, and `.adicht` support, including the bundled ADI SDK.
 - [Security and trust](security.md): local processing, signature model, checksum verification, and vulnerability reporting.
-- [Data and privacy](data-and-privacy.md): data locations, backup guidance, and what an update check sends to GitHub.
+- [Data and privacy](data-and-privacy.md): data locations, backup guidance, and what an update check sends to the selected update provider.
 - [FAQ](faq.md): short answers about updates, installation, and data.
 - [README](../README.md): download and install overview.

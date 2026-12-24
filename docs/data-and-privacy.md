@@ -1,6 +1,6 @@
 # Data and privacy in TRUE
 
-**Status: 10 December 2026.** This page describes TRUE 0.2.0 on Windows 10/11 x64. Storage paths and the current project-file format were checked against the 0.2.0 application source. The published-release 0.1.0 install, update, and preservation path passed end-to-end testing on 2026-12-09; a genuine 0.1.0 → 0.2.0 upgrade and a 0.2.0 overwrite/uninstall run remain pending. Keep backups of important work.
+**Status: TRUE 0.2.6, published (25 December 2026).** This page describes TRUE 0.2.6 on Windows 10/11 x64. Storage paths and the current project-file format were checked against the 0.2.0 application source and are expected to be unchanged. TRUE 0.2.6 adds a dual update channel (GitHub and Gitee). The published-release 0.1.0 install, update, and preservation path passed end-to-end testing on 2026-12-09, and isolated installer/upgrade/uninstall preservation passed for 0.2.6; the live post-publication updater run passed on both channels, while clean-machine installation remains pending. Keep backups of important work.
 
 For the update flow itself, see [Updating TRUE](updates.md). For signatures, checksums, and vulnerability reporting, see [Security and trust](security.md).
 
@@ -8,11 +8,11 @@ For the update flow itself, see [Updating TRUE](updates.md). For signatures, che
 
 - TRUE is a local analysis workspace. Signal processing, detection, scoring, and analysis run on your machine.
 - TRUE does not require an account and does not upload recordings, annotations, projects, analysis results, settings, or logs.
-- The application design has no analytics or telemetry reporting path. The only application-initiated network feature is the release update check and, if you accept an update, the update download from this repository's GitHub Releases.
+- The application design has no analytics or telemetry reporting path. The only application-initiated network feature is the release update check and, if you accept an update, the update download from one of TRUE's two official release channels (GitHub or Gitee, selected in **Settings > Updates**).
 - Recordings are opened where they are stored. TRUE does not copy them into its installation folder.
 - Settings, logs, and project keys live in your Windows user profile. HRV sidecars, autosave drafts, behavior workbooks, and analysis caches live beside your recordings by default; analysis caches can be redirected to a separate folder. Review-queue archives and annotation export packages live in the application configuration folder.
 - New `.sl` projects and `.hmu` autosave drafts are written as plaintext JSON (the current format since 2026-12-08); legacy sealed containers remain readable when the Windows-user keyring is available. Settings, logs, annotation sidecars, review-queue archives, caches, and workbooks are not encrypted by TRUE.
-- Uninstalling TRUE is intended to remove the application, not your settings, projects, recordings, or annotations. Preservation passed byte-for-byte in the published-release 0.1.0 end-to-end run on 2026-12-09; a 0.2.0 overwrite/uninstall run remains an acceptance item.
+- Uninstalling TRUE is intended to remove the application, not your settings, projects, recordings, or annotations. Preservation passed byte-for-byte in the published-release 0.1.0 end-to-end run on 2026-12-09 and in isolated 0.2.6 installer/upgrade/uninstall checks; a clean-machine run remains an acceptance item.
 
 ## Status at a glance
 
@@ -21,8 +21,8 @@ For the update flow itself, see [Updating TRUE](updates.md). For signatures, che
 | Local storage paths and file names | Checked against the 0.2.0 application source |
 | Project and autosave file format | New saves are plaintext JSON; checked against the 0.2.0 application source. Legacy sealed files remain readable. |
 | No in-app analytics or telemetry reporting path | Source review found no reporting path; ONNX Runtime telemetry is disabled. This is not a third-party audit or compliance certification. |
-| Update check and update download | Implemented; the published-release 0.1.0 path passed E2E on 2026-12-09. A genuine 0.1.0 → 0.2.0 upgrade remains pending. |
-| Overwrite-install and uninstall preservation | Verified byte-for-byte on 0.1.0 on 2026-12-09; a 0.2.0 overwrite/uninstall run remains an acceptance item. |
+| Update check and update download | Implemented; the published-release 0.1.0 path passed E2E on 2026-12-09. TRUE 0.2.6 adds a dual channel (GitHub + Gitee); the live post-publication updater run passed on both channels. |
+| Overwrite-install and uninstall preservation | Verified byte-for-byte on 0.1.0 on 2026-12-09; isolated installer/upgrade/uninstall preservation passed for 0.2.6; a clean-machine run remains an acceptance item. |
 | ADI SDK DLL, approved TRUE models, and ONNX Runtime in the installer | Bundled with third-party notices. ONNX Runtime byte-level provenance and license verified (hash-identical to the official PyPI CPU wheel DLL, MIT notices preserved); clean-machine behavior still pending verification. The HRV R-peak model is excluded. |
 
 ## Where TRUE stores data
@@ -110,24 +110,25 @@ TRUE does not automatically delete old log files. Remove them manually if you no
 
 The WebView2 profile and cache are stored under `%LOCALAPPDATA%\com.truehrv.desktop`. Deleting that folder can reset interface state, remove the fallback inference cache, and force the app to recreate its web cache. Do not delete it while TRUE is running.
 
-## What TRUE sends to GitHub for update checks
+## What TRUE sends for update checks
 
-The 0.2.0 release design uses the public update manifest at:
+TRUE checks and downloads updates from one of its two official channels, selected in **Settings > Updates** (**auto**, **gitee**, or **github**; **auto** prefers Gitee and can fall back to the other official channel). The public update manifests are:
 
-`https://github.com/BuTrue/TRUE/releases/latest/download/latest.json`
+- GitHub: `https://github.com/BuTrue/TRUE/releases/latest/download/latest.json`
+- Gitee (stable): `https://gitee.com/MeRanSeTi/TRUE/raw/update/latest.json`
 
-An update check is an HTTPS GET request for that manifest. In the Tauri updater design, the request carries a generic updater user agent and asks for JSON. It does not include your recordings, annotations, project contents, settings, logs, or local file names.
+An update check is an HTTPS GET request for the selected channel's manifest. In the Tauri updater design, the request carries a generic updater user agent and asks for JSON. It does not include your recordings, annotations, project contents, settings, logs, or local file names.
 
-GitHub, like any HTTPS service, receives ordinary request metadata: for example, the requesting IP address, the time of the request, the requested URL, the user agent, and transport-level information. A proxy, VPN, firewall, or TLS-inspection appliance on your network can also observe or log the request. GitHub's own privacy statement applies to GitHub's handling of that metadata.
+The selected provider (GitHub or Gitee), like any HTTPS service, receives ordinary request metadata: for example, the requesting IP address, the time of the request, the requested URL, the user agent, and transport-level information. A proxy, VPN, firewall, or TLS-inspection appliance on your network can also observe or log the request. The provider's own privacy statement applies to its handling of that metadata.
 
-If you accept an update, TRUE downloads the update package from the release assets on GitHub. That download also goes to GitHub and exposes the same kind of request metadata. The update flow verifies the package against TRUE's update public key before installation; the published-release 0.1.0 path passed on 2026-12-09, and a genuine 0.1.0 → 0.2.0 update remains pending. See [Updating TRUE](updates.md) and [Security and trust](security.md) for the signature model.
+If you accept an update, TRUE downloads the update package from the selected channel's release assets. That download also goes to that provider and exposes the same kind of request metadata. The update flow verifies the package against TRUE's update public key before installation; the published-release 0.1.0 path passed on 2026-12-09, and isolated installer/upgrade/uninstall preservation passed for 0.2.6, while the live post-publication updater run passed on both channels. See [Updating TRUE](updates.md) and [Security and trust](security.md) for the signature model.
 
 Other network activity to be aware of:
 
 - **WebView2 bootstrapper:** If the Microsoft Edge WebView2 Runtime is missing, the installer runs Microsoft's online bootstrapper, which downloads the runtime from Microsoft. This is installer behavior, not application analysis behavior.
-- **Third-party platform behavior:** Windows, Microsoft Edge WebView2, and GitHub may make their own network requests under their own terms. TRUE does not control those requests.
+- **Third-party platform behavior:** Windows, Microsoft Edge WebView2, GitHub, and Gitee may make their own network requests under their own terms. TRUE does not control those requests.
 
-The 0.2.0 application source contains no analytics, advertising, or telemetry reporting client, and no upload path for recordings or analysis data. ONNX Runtime telemetry is explicitly disabled in the shared runtime setup. This is a source-level statement about TRUE, not a certification of Windows, WebView2, GitHub, or other third-party components.
+The 0.2.0 application source contains no analytics, advertising, or telemetry reporting client, and no upload path for recordings or analysis data. ONNX Runtime telemetry is explicitly disabled in the shared runtime setup. This is a source-level statement about TRUE, not a certification of Windows, WebView2, GitHub, Gitee, or other third-party components.
 
 ## Privacy boundaries
 
@@ -210,9 +211,9 @@ Never delete a project keyring while you still need a legacy sealed project; new
 - **Verified end to end on 0.1.0 (2026-12-09):** update check, update download, signature rejection, overwrite installation, restart, and uninstall preservation. A genuine 0.1.0 → 0.2.0 upgrade and a 0.2.0 overwrite/uninstall run remain pending.
 - **Verified in the published 0.1.0 package:** the hash-matched ADI SDK DLL with its notice, approved TRUE models, and the ONNX Runtime DLL and notices. Clean-machine behavior remains pending. The HRV R-peak model is excluded.
 - **Not claimed:** that every local file is encrypted, that uninstall removes every trace, that updates can be rolled back automatically, or that TRUE meets a compliance standard.
-- **Third-party components:** Windows, Microsoft Edge WebView2, GitHub, and other components have their own behavior and terms.
+- **Third-party components:** Windows, Microsoft Edge WebView2, GitHub, Gitee, and other components have their own behavior and terms.
 
-For current release status, see [Release notes](release-notes.md) and the published GitHub Releases page.
+For current release status, see [Release notes](release-notes.md) and the official release pages (GitHub or Gitee).
 
 ## Related documentation
 

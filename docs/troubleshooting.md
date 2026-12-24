@@ -10,8 +10,8 @@ The published-release 0.1.0 update path, bad-signature rejection, and overwrite/
 
 | Symptom | First action | Section |
 |---|---|---|
-| "Windows protected your PC" or "Unknown publisher" | Confirm the download came from the official Releases page; open **More info** and continue only if you trust the source | [SmartScreen](#windows-smartscreen-and-unknown-publisher) |
-| "Could not check for updates" or no update notice | Check internet, proxy/VPN, firewall, GitHub access, and system time; retry from **Help > About TRUE** or **Settings > Updates**; install manually if needed | [Network and update check failures](#network-and-update-check-failures) |
+| "Windows protected your PC" or "Unknown publisher" | Confirm the download came from an official release page (GitHub or Gitee); open **More info** and continue only if you trust the source | [SmartScreen](#windows-smartscreen-and-unknown-publisher) |
+| "Could not check for updates" or no update notice | Check internet, proxy/VPN, firewall, GitHub/Gitee access, and system time; retry from **Help > About TRUE** or **Settings > Updates**; install manually if needed | [Network and update check failures](#network-and-update-check-failures) |
 | Update found, but download stops or fails | Retry; check disk space and network; use the manual installer | [Download and install failures](#download-and-install-failures) |
 | "Update signature could not be verified" | Stop; retry; download the installer from the official release; report with logs | [Signature verification failures](#signature-verification-failures) |
 | Installer stops at WebView2 | Connect to the internet and retry, or install the WebView2 Runtime first | [WebView2 problems](#webview2-problems) |
@@ -29,18 +29,18 @@ The published-release 0.1.0 update path, bad-signature rejection, and overwrite/
 
 ### What to try
 
-1. Confirm the machine has internet access and can open `https://github.com/BuTrue/TRUE/releases`. The update check requests the public manifest at `https://github.com/BuTrue/TRUE/releases/latest/download/latest.json`.
+1. Confirm the machine has internet access and can open the selected channel's release page (GitHub `https://github.com/BuTrue/TRUE/releases` or Gitee `https://gitee.com/MeRanSeTi/TRUE/releases`). The update check requests that channel's public manifest: GitHub `https://github.com/BuTrue/TRUE/releases/latest/download/latest.json` or Gitee `https://gitee.com/MeRanSeTi/TRUE/raw/update/latest.json`.
 2. Retry the manual check from **Help > About TRUE** or **Settings > Updates**.
-3. Check proxy, VPN, firewall, and DNS settings. Corporate networks and some regions block GitHub or its release download hosts. Allow `github.com` and GitHub release asset downloads, or use a network that can reach them.
+3. Check proxy, VPN, firewall, and DNS settings. Corporate networks and some regions block GitHub or Gitee or their release download hosts. Allow `github.com` and `gitee.com` and their release asset downloads, or use a network that can reach them.
 4. Confirm the Windows date and time are correct. A large clock error can cause TLS certificate failures.
-5. If a proxy or TLS-inspection appliance is in use, try a direct connection or ask your network administrator to allow the GitHub release endpoints.
-6. If the check still fails, download the `.exe` installer from the official Releases page on another machine and copy it over. Verify the SHA-256 checksum against the published `SHA256SUMS.txt`.
+5. If a proxy or TLS-inspection appliance is in use, try a direct connection or ask your network administrator to allow the release endpoints (GitHub or Gitee).
+6. If the check still fails, download the `.exe` installer from an official release page (GitHub or Gitee) on another machine and copy it over. Verify the SHA-256 checksum against the published `SHA256SUMS.txt`.
 7. On an offline machine, install the WebView2 Runtime first if it is missing, then run the TRUE installer.
 
 ### Why no update appeared
 
 - TRUE compares the installed version with the version in the public update manifest. A release with the same or lower version is not offered.
-- GitHub's `latest` release endpoint excludes drafts and pre-releases. A version that is still a draft or marked pre-release is not offered to normal update checks.
+- On the GitHub channel, the `latest` release endpoint excludes drafts and pre-releases. A version that is still a draft or marked pre-release is not offered to normal update checks.
 - The release tooling must publish a valid `latest.json` alongside the signed installer. The Tauri CLI does not generate `latest.json`; if the manifest is missing or points to a missing file, the check fails or reports no usable update.
 - If a newer installer exists but is not offered, use the manual installer and report the version and date.
 
@@ -78,7 +78,7 @@ This is separate from TRUE's in-app update signature. The updater signature veri
 
 ### What to do
 
-1. Confirm the file came from the official [TRUE Releases page](https://github.com/BuTrue/TRUE/releases). Do not use third-party download sites or mirrors.
+1. Confirm the file came from an official TRUE release page ([GitHub](https://github.com/BuTrue/TRUE/releases) or [Gitee](https://gitee.com/MeRanSeTi/TRUE/releases)). Do not use third-party download sites.
 2. If the release publishes a checksum file, compare the installer's SHA-256 value with the published value.
 3. For a SmartScreen warning, select **More info** and review the app and publisher. Continue only if you trust the source.
 4. If Windows asks for administrator rights, stop and verify the file. TRUE is designed as a per-user install and does not require administrator rights; an unexpected elevation prompt is a reason to re-check the download.
@@ -103,7 +103,7 @@ Possible causes:
 
 1. Do not edit `latest.json` or the `.exe.sig` file, and do not try to disable signature checking.
 2. Retry the check and download on a stable connection.
-3. If you need to keep working, download the `.exe` installer from the official Releases page, verify its SHA-256 checksum against the published value, and install manually. The manual installer is not checked by the in-app updater; treat SmartScreen separately. If the checksum is unavailable or does not match, stop and report the signature failure instead of installing.
+3. If you need to keep working, download the `.exe` installer from an official release page (GitHub or Gitee), verify its SHA-256 checksum against the published value, and install manually. The manual installer is not checked by the in-app updater; treat SmartScreen separately. If the checksum is unavailable or does not match, stop and report the signature failure instead of installing.
 4. If the error repeats, record the version, time, exact message, and relevant log lines, and report it. A persistent signature failure may indicate a release-packaging problem that must be fixed by the distributor.
 
 ## Download and install failures
@@ -112,8 +112,8 @@ Possible causes:
 
 - Retry the update check and download.
 - Check free space on the system drive; the installer and temporary files need room.
-- Disable or reconfigure a VPN/proxy that blocks GitHub release downloads, then retry.
-- If the in-app download keeps failing, install manually from the official Releases page.
+- Disable or reconfigure a VPN/proxy that blocks the release downloads (GitHub or Gitee), then retry.
+- If the in-app download keeps failing, install manually from an official release page (GitHub or Gitee).
 
 The updater is expected to reject a partial download. If the version in **About TRUE** has not changed, the update was not applied.
 
@@ -158,7 +158,7 @@ Running the latest `.exe` installer over the current installation replaces appli
 1. Save your work and close TRUE.
 2. Back up projects (`.sl`), exported annotations, and any source recordings you need.
 3. Uninstall TRUE. The custom NSIS uninstaller is designed to remove application files only and has no "delete app data" option; settings are expected to remain in your user profile.
-4. Install the latest `.exe` from the official Releases page.
+4. Install the latest `.exe` from an official release page (GitHub or Gitee).
 5. Open a project and confirm your annotations and settings.
 
 Projects and exported annotations live outside the install folder, so removing the application is not expected to remove them. Settings live in your Windows user profile. This preservation behavior passed on 0.1.0 on 2026-12-09; a 0.2.0 run remains pending.
@@ -168,7 +168,7 @@ Projects and exported annotations live outside the install folder, so removing t
 TRUE does not promise automatic rollback; do not rely on a previous-version copy being retained. If a new version causes a problem:
 
 1. Back up projects and export critical annotations.
-2. Check the Releases page for the earlier `.exe` installer.
+2. Check an official release page (GitHub or Gitee) for the earlier `.exe` installer.
 3. Install the earlier version over the current one, or uninstall and reinstall it; the custom uninstaller is designed to keep application data.
 4. Open a copy of a project and verify it. Older versions may not read project files saved by a newer version, and newer settings may not be understood by older builds.
 5. If the earlier version is not available, install the latest fixed release.

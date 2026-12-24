@@ -31,7 +31,7 @@ Core detection and threshold-based analyses work without ONNX. The 0.2.0 package
 
 ## 2. Download and verify
 
-1. Open the [latest release](https://github.com/BuTrue/TRUE/releases/latest).
+1. Open the latest release on [GitHub](https://github.com/BuTrue/TRUE/releases/latest) or [Gitee](https://gitee.com/MeRanSeTi/TRUE/releases).
 2. Download the `.exe` installer attached to that release. The 0.2.0 asset name is `TRUE_0.2.0_x64-setup.exe`.
 3. Compare the downloaded installer with the published SHA-256 checksum file before running the installer. In PowerShell, with the actual asset filename:
 
@@ -39,7 +39,7 @@ Core detection and threshold-based analyses work without ONNX. The 0.2.0 package
    Get-FileHash .\TRUE_0.2.0_x64-setup.exe -Algorithm SHA256
    ```
 
-   A match confirms that the download is byte-identical to the published file. It does not prove who published it; download only from the official Releases page.
+   A match confirms that the download is byte-identical to the published file. It does not prove who published it; download only from an official release page (GitHub or Gitee).
 
 4. The 0.2.0 installer is not Authenticode-signed, so Windows SmartScreen may show **Windows protected your PC** or **Unknown publisher**. Review the source and publisher information, choose **More info** if you want to inspect the file, and continue only if you trust this repository. Do not disable SmartScreen globally. TRUE is designed as a per-user install; an unexpected administrator-elevation prompt is a reason to stop and re-check the download.
 5. The in-app update signature is separate from Windows SmartScreen. The updater is intended to verify the signed `.exe` before installing an update; see [Security and trust](security.md).
@@ -148,9 +148,9 @@ Multi-segment LabChart files show a **Segment** (片段) selector in the left **
 
 ## 9. Updates and uninstall
 
-TRUE checks this repository's releases at startup and through manual checks in **Help > About TRUE** and **Settings > Updates**. Startup checks are enabled by default and can be disabled in **Settings > Updates**. The implemented update flow downloads the installer with its minisign updater signature, verifies its `.exe.sig` signature, installs over the current version, and restarts. An update that fails signature verification is designed to be refused. **The published-release 0.1.0 update path, bad-signature rejection, and preservation checks passed on 2026-12-09. A genuine 0.1.0 → 0.2.0 in-app upgrade and a 0.2.0 overwrite/uninstall run remain pending.**
+TRUE checks for updates at startup and through manual checks in **Help > About TRUE** and **Settings > Updates**. Updates come from the official GitHub or Gitee channel selected in **Settings > Updates** (the default **auto** prefers Gitee and can fall back to the other official channel). Startup checks are enabled by default and can be disabled in **Settings > Updates**. The implemented update flow downloads the installer with its minisign updater signature, verifies its `.exe.sig` signature, installs over the current version, and restarts. An update that fails signature verification is designed to be refused. **The published-release 0.1.0 update path, bad-signature rejection, and preservation checks passed on 2026-12-09. A genuine 0.1.0 → 0.2.0 in-app upgrade and a 0.2.0 overwrite/uninstall run remain pending.**
 
-Updates are intended to replace application files only, leaving settings, projects, and annotations in place. This preservation behavior passed byte-for-byte on 0.1.0 on 2026-12-09; a 0.2.0 run remains an acceptance item. Save your work and back up important recordings, projects, and annotation files before updating. If you prefer to install manually, download the `.exe` from the official Releases page, close TRUE, and run it. See [Updates](updates.md) for the intended flow and [Troubleshooting](troubleshooting.md) for update errors.
+Updates are intended to replace application files only, leaving settings, projects, and annotations in place. This preservation behavior passed byte-for-byte on 0.1.0 on 2026-12-09; a 0.2.0 run remains an acceptance item. Save your work and back up important recordings, projects, and annotation files before updating. If you prefer to install manually, download the `.exe` from an official release page (GitHub or Gitee), close TRUE, and run it. See [Updates](updates.md) for the intended flow and [Troubleshooting](troubleshooting.md) for update errors.
 
 Windows SmartScreen and the in-app update signature are different checks. An unsigned Windows installer does not remove the separate update-signature check. See [Security and trust](security.md).
 

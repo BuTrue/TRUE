@@ -18,6 +18,8 @@
 <p align="center">
   <a href="https://github.com/BuTrue/TRUE/releases/latest"><strong>Download for Windows</strong></a>
   &nbsp;·&nbsp;
+  <a href="https://gitee.com/MeRanSeTi/TRUE/releases">Gitee</a>
+  &nbsp;·&nbsp;
   <a href="#features">Features</a>
   &nbsp;·&nbsp;
   <a href="#formats">Formats</a>
@@ -77,7 +79,7 @@ Across all four domains:
 
 ## Install
 
-1. Open [**Releases**](https://github.com/BuTrue/TRUE/releases/latest) and download `TRUE_<version>_x64-setup.exe`.
+1. Open [**Releases on GitHub**](https://github.com/BuTrue/TRUE/releases/latest) or [**Releases on Gitee**](https://gitee.com/MeRanSeTi/TRUE/releases) and download `TRUE_<version>_x64-setup.exe`. Both are official channels and carry the same signed installer and signature; you can download manually from either release page.
 2. *(Optional)* Verify the SHA-256 checksum against `SHA256SUMS.txt` in the release assets:
    ```powershell
    Get-FileHash .\TRUE_<version>_x64-setup.exe -Algorithm SHA256
@@ -100,7 +102,7 @@ The interface defaults to **Simplified Chinese**. A partial English interface is
 
 - All signal processing, staging, and model inference run **locally**.
 - TRUE does not upload your recordings, annotations, or results and includes no telemetry or analytics client.
-- Network access is limited to update checks/downloads from this repository's GitHub Releases and, when missing, WebView2 runtime download from Microsoft.
+- Network access is limited to update checks/downloads from the official GitHub or Gitee release channels (configured in **Settings → Updates**; the default **auto** tries Gitee first and can fall back to the other official channel) and, when missing, the WebView2 runtime download from Microsoft. Update checks send no recordings, annotations, projects, settings, logs, or local filenames.
 - See [Data and privacy](docs/data-and-privacy.md) for cache locations and project file details.
 
 ## Documentation

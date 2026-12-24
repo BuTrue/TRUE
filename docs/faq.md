@@ -183,15 +183,15 @@ See [Updating TRUE](updates.md). The 0.2.0 updater UI is implemented: TRUE check
 
 ### Is automatic update working in 0.2.0?
 
-The updater UI is implemented, and the published-release 0.1.0 update path passed end-to-end testing on 2026-12-09. A genuine 0.1.0 → 0.2.0 in-app upgrade and a 0.2.0 overwrite/uninstall run are still pending. Keep backups, and use manual installation from the official Releases page as the intended fallback.
+The updater UI is implemented, and the published-release 0.1.0 update path passed end-to-end testing on 2026-12-09. A genuine 0.1.0 → 0.2.0 in-app upgrade and a 0.2.0 overwrite/uninstall run are still pending. Keep backups, and use manual installation from an official release page (GitHub or Gitee) as the intended fallback.
 
-### What does TRUE send to GitHub?
+### What does TRUE send when it checks for updates?
 
-An update check requests the public manifest at `https://github.com/BuTrue/TRUE/releases/latest/download/latest.json` over HTTPS. The request does not include your recordings, annotations, project contents, settings, logs, or local file names. GitHub receives ordinary request metadata such as IP address, time, requested URL, and user agent. See [Data and privacy](data-and-privacy.md#what-true-sends-to-github-for-update-checks).
+TRUE checks and downloads updates from one of its two official channels (GitHub or Gitee), selected in **Settings > Updates**. The manifests are `https://github.com/BuTrue/TRUE/releases/latest/download/latest.json` (GitHub) and `https://gitee.com/MeRanSeTi/TRUE/raw/update/latest.json` (Gitee, stable), both over HTTPS. The request does not include your recordings, annotations, project contents, settings, logs, or local file names. The selected provider receives ordinary request metadata such as IP address, time, requested URL, and user agent. See [Data and privacy](data-and-privacy.md#what-true-sends-for-update-checks).
 
 ### Why does Windows SmartScreen warn about the installer?
 
-The 0.2.0 installer is not Authenticode-signed, so Windows may show **Unknown publisher** or **Windows protected your PC**. This is separate from TRUE's update signature. Confirm the download came from the official Releases page, compare the published SHA-256 checksum, and continue only if you trust the source. Do not disable SmartScreen globally. See [Security and trust](security.md).
+The 0.2.0 installer is not Authenticode-signed, so Windows may show **Unknown publisher** or **Windows protected your PC**. This is separate from TRUE's update signature. Confirm the download came from an official release page (GitHub or Gitee), compare the published SHA-256 checksum, and continue only if you trust the source. Do not disable SmartScreen globally. See [Security and trust](security.md).
 
 ### Will updating or uninstalling delete my data?
 

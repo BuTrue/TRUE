@@ -185,15 +185,15 @@ TRUE 原地打开源记录，不会重写它们。它会写入伴生文件和新
 
 ### 0.2.0 的自动更新可用吗？
 
-更新器界面已实现，已发布版本 0.1.0 的更新路径已于 2026-12-09 通过端到端测试。真正的 0.1.0 → 0.2.0 应用内升级，以及 0.2.0 覆盖安装/卸载运行仍待完成。请保留备份；从官方 Releases 页面手动安装是预期的回退方式。
+更新器界面已实现，已发布版本 0.1.0 的更新路径已于 2026-12-09 通过端到端测试。真正的 0.1.0 → 0.2.0 应用内升级，以及 0.2.0 覆盖安装/卸载运行仍待完成。请保留备份；从官方发布页（GitHub 或 Gitee）手动安装是预期的回退方式。
 
-### TRUE 向 GitHub 发送什么？
+### TRUE 检查更新时会发送什么？
 
-更新检查将通过 HTTPS 请求 `https://github.com/BuTrue/TRUE/releases/latest/download/latest.json` 上的公开清单。请求不包含你的记录、标注、项目内容、设置、日志或本地文件名。GitHub 会收到普通请求元数据，例如 IP 地址、时间、请求 URL 和 user agent。见[数据与隐私](data-and-privacy.md#true-向-github-发送哪些更新检查数据)。
+TRUE 从两个官方通道之一（GitHub 或 Gitee）检查和下载更新，通道在 **设置 > 更新** 中选择。清单为 `https://github.com/BuTrue/TRUE/releases/latest/download/latest.json`（GitHub）和 `https://gitee.com/MeRanSeTi/TRUE/raw/update/latest.json`（Gitee，稳定），均通过 HTTPS。请求不包含你的记录、标注、项目内容、设置、日志或本地文件名。所选服务会收到普通请求元数据，例如 IP 地址、时间、请求 URL 和 user agent。见[数据与隐私](data-and-privacy.md#更新检查发送哪些数据)。
 
 ### 为什么 Windows SmartScreen 对安装程序发出警告？
 
-0.2.0 安装程序没有 Authenticode 签名，因此 Windows 可能显示 **未知发布者** 或 **Windows 已保护你的电脑**。这与 TRUE 的更新签名是分开的。请确认下载来自官方 Releases 页面，并与已发布的 SHA-256 校验和进行比对，只有在你信任来源时才继续。不要全局关闭 SmartScreen。见[安全与信任](security.md)。
+0.2.0 安装程序没有 Authenticode 签名，因此 Windows 可能显示 **未知发布者** 或 **Windows 已保护你的电脑**。这与 TRUE 的更新签名是分开的。请确认下载来自官方发布页（GitHub 或 Gitee），并与已发布的 SHA-256 校验和进行比对，只有在你信任来源时才继续。不要全局关闭 SmartScreen。见[安全与信任](security.md)。
 
 ### 更新或卸载会删除我的数据吗？
 

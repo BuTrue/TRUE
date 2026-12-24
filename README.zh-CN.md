@@ -18,6 +18,8 @@
 <p align="center">
   <a href="https://github.com/BuTrue/TRUE/releases/latest"><strong>下载 Windows 安装包</strong></a>
   &nbsp;·&nbsp;
+  <a href="https://gitee.com/MeRanSeTi/TRUE/releases">Gitee</a>
+  &nbsp;·&nbsp;
   <a href="#核心功能">核心功能</a>
   &nbsp;·&nbsp;
   <a href="#支持格式">支持格式</a>
@@ -79,7 +81,7 @@ TRUE 将多通道波形查看、检测与模型分析、手动标注和结果导
 
 ## 安装
 
-1. 打开 [**Releases 发布页**](https://github.com/BuTrue/TRUE/releases/latest)，下载 `TRUE_<版本>_x64-setup.exe`。
+1. 打开 [**GitHub 发布页**](https://github.com/BuTrue/TRUE/releases/latest) 或 [**Gitee 发布页**](https://gitee.com/MeRanSeTi/TRUE/releases)，下载 `TRUE_<版本>_x64-setup.exe`。两个都是官方通道，提供相同的已签名安装程序与签名；可从任一发布页手动下载。
 2. *（可选）* 使用发布资产中的 `SHA256SUMS.txt` 校验安装包完整性：
    ```powershell
    Get-FileHash .\TRUE_<版本>_x64-setup.exe -Algorithm SHA256
@@ -103,7 +105,7 @@ TRUE 将多通道波形查看、检测与模型分析、手动标注和结果导
 
 - 所有信号处理、睡眠分期和模型推理均在**本机离线**完成。
 - 不上传原始记录、标注或分析结果，不包含任何用户行为分析或遥测模块。
-- 联网仅用于检查/下载本仓库 GitHub Releases 的版本更新，以及在缺失时从微软下载 WebView2 运行时。
+- 联网仅用于从官方 GitHub 或 Gitee 更新通道检查/下载版本更新（在 **设置 → 更新** 中配置；默认 **auto** 优先 Gitee，下载失败时可切换另一官方通道），以及在缺失时从微软下载 WebView2 运行时。更新检查不会发送记录、标注、项目、设置、日志或本地文件名。
 - 缓存位置与项目文件细节见[数据与隐私说明](docs/zh-CN/data-and-privacy.md)。
 
 <a id="使用文档"></a>

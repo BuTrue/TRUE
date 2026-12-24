@@ -2,6 +2,30 @@
 
 > English: [Release notes](../release-notes.md)
 
+## TRUE 0.2.6 — 已发布（2026-12-25）
+
+**状态：已于 2026 年 12 月 25 日发布。** TRUE 0.2.6 已上线 [GitHub 发布页](https://github.com/BuTrue/TRUE/releases/tag/v0.2.6) 和 [Gitee 发布页](https://gitee.com/MeRanSeTi/TRUE/releases/tag/v0.2.6)，两个通道的安装程序、minisign 签名、更新清单和校验和均已上传并验证。TRUE 0.2.6 新增 GitHub 与 Gitee 双更新通道及可配置通道；睡眠标注自动保存为 `.sl`，打开原始记录时自动发现同名 `.sl`；时段统计、连续段复制表支持自定义行为标签与微觉醒指标；修复 EMG 后段显示及不同采样率适配；内存不足时使用本地磁盘缓存，关闭文件后释放临时缓存；最近打开支持“显示更多”并记忆上次 EEG/EMG 通道选择；睡眠时序、配色和关闭确认交互持续优化。安装包与更新程序均禁止降级，更新包继续进行签名和版本校验。
+
+**验证。** 已在两个官方通道发布（GitHub `BuTrue/TRUE` v0.2.6 与 Gitee `MeRanSeTi/TRUE` v0.2.6）。固定到版本标签的安装程序 URL 及其 `.sig` 本地哈希匹配，两个 `latest.json` 清单均报告 0.2.6，且签名一致并已校验（密钥 ID `0648F100CEF895D5`，签名版本 0.2.6）。隔离安装程序套件 15 通过 / 0 失败 / 1 受阻（受阻项为在私有窗口站上重启，随后已在 WinSta0 覆盖）：全新安装、0.2.5 → 0.2.6 升级、拒绝降级、卸载保留与真实用户不干扰。发布后真实 WinSta0 更新器端到端在所选两个通道均通过：0.2.5 测试驱动在 GitHub 通道与 Gitee 通道均发现 0.2.6，下载、校验签名、安装，以新的 QA 专属 PID 重启，安装负载 SHA-256 与签名版本一致，版本变为 0.2.6，所选通道被保留，更新后检查报告已是最新，`.sl` 哨兵未改变。
+
+仍开放的验收关口：干净机器安装（包括干净机器 `.adicht` 导入）与 Authenticode 签名。错误签名拒绝与网络回退由单元测试覆盖，未做真实端到端运行。
+
+### 更新通道
+
+同一个已签名安装程序与签名会发布到两个官方通道。在 **设置 > 更新** 中选择通道——**auto**、**gitee** 或 **github**：
+
+- **auto**（默认）优先 Gitee，传输失败时可回退到另一官方通道。
+- **gitee** 和 **github** 优先所选镜像，同样具备到另一官方通道的传输层回退。
+
+回退仅适用于同一版本内的传输失败；签名或版本失败绝不切换镜像。
+
+| 通道 | 发布页 | 更新清单 |
+|---|---|---|
+| GitHub | `https://github.com/BuTrue/TRUE/releases/latest` | `https://github.com/BuTrue/TRUE/releases/latest/download/latest.json` |
+| Gitee | `https://gitee.com/MeRanSeTi/TRUE/releases` | `https://gitee.com/MeRanSeTi/TRUE/raw/update/latest.json`（稳定） |
+
+发布资产 URL 固定到版本标签。更新检查和下载不会发送记录、标注、项目、设置、日志或本地文件名。
+
 ## TRUE 0.2.5 — 已发布（2026-12-23）
 
 Windows x64 功能与修复版本：睡眠分析新增「时段统计 / 连续段」一键复制与预览、自定义行为标签自动登记与全局实时更新；饮水分析补全多通道角色与导出、Y 轴缩放记忆、双瓶 2 s 滤波与峰标记同步，随包更新饮水 v10 分类模型。完整说明见 [v0.2.5 发布页](https://github.com/BuTrue/TRUE/releases/tag/v0.2.5)。

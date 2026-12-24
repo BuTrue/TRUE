@@ -608,4 +608,4 @@ Logs are local but can contain file paths, recording names, model identifiers, a
 - **Not a medical device.** TRUE reports computational measurements for research and laboratory data; it does not provide automated diagnosis or replace clinical judgment.
 - **No compliance certification.** The documentation describes intended behavior and source-level findings; it is not a claim of HIPAA, GDPR, or other compliance.
 
-For the current release status, see [Release notes](release-notes.md), [Updates](updates.md), and the [published Releases page](https://github.com/BuTrue/TRUE/releases).
+For the current release status, see [Release notes](release-notes.md), [Updates](updates.md), and the official release pages ([GitHub](https://github.com/BuTrue/TRUE/releases) or [Gitee](https://gitee.com/MeRanSeTi/TRUE/releases)).

@@ -610,4 +610,4 @@ TRUE 在本地处理记录。它不需要账户，不上传记录或分析结果
 - **不是医疗器械。** TRUE 报告面向研究和实验室数据的计算结果；它不提供自动诊断，也不替代临床判断。
 - **没有合规认证。** 文档描述预期行为和源代码层面的发现；它不声称符合 HIPAA、GDPR 或其他合规标准。
 
-当前发布状态见[发布说明](release-notes.md)、[更新](updates.md)和[已发布版本页面](https://github.com/BuTrue/TRUE/releases)。
+当前发布状态见[发布说明](release-notes.md)、[更新](updates.md)和官方发布页（[GitHub](https://github.com/BuTrue/TRUE/releases) 或 [Gitee](https://gitee.com/MeRanSeTi/TRUE/releases)）。
