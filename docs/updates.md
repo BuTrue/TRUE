@@ -4,17 +4,17 @@ TRUE is a Windows desktop application for physiological signal analysis. This pa
 
 ## Release status
 
-**Status: published (25 December 2026).** This page describes the update behavior of TRUE 0.2.6, which adds a dual update channel: the same signed release is published on GitHub and on Gitee. TRUE 0.2.6 is available on both official channels.
+**Status: TRUE 0.2.7 published (25 December 2026).** This page describes the update behavior of TRUE 0.2.7. The dual update channel (the same signed release on GitHub and Gitee) was introduced in 0.2.6 and is unchanged in 0.2.7; 0.2.7 replaces the raw plain-text notes with a release-notes card. TRUE 0.2.7 is available on both official channels.
 
-Published on both official channels (GitHub `BuTrue/TRUE` v0.2.6 and Gitee `MeRanSeTi/TRUE` v0.2.6). A clean signed build passed independent minisign verification; the tag-pinned installer URLs and `.sig` files hash-match locally, and both `latest.json` manifests report 0.2.6 with the same verified signature (key ID `0648F100CEF895D5`). The isolated installer suite passed 15 / 0 / 1 (the blocked item, a restart on a private window station, was later covered on WinSta0): fresh install, 0.2.5 → 0.2.6 upgrade, downgrade refusal, uninstall preservation, and real-user non-interference. The live post-publication WinSta0 updater end-to-end run passed for both selected channels. Still open: clean-machine installation (including clean-machine `.adicht` import) and Authenticode signing; bad-signature rejection and network-fallback are unit-tested, not run live. Earlier releases established the update path: the published-release 0.1.0 update, signature-rejection, overwrite-install, and uninstall-preservation run passed end-to-end on 2026-12-09.
+0.2.7 is published on GitHub `BuTrue/TRUE` v0.2.7 and Gitee `MeRanSeTi/TRUE` v0.2.7; its signed build passed independent minisign verification. For 0.2.6: published on both channels and verified as follows; the tag-pinned installer URLs and `.sig` files hash-match locally, and both `latest.json` manifests reported 0.2.6 with the same verified signature (key ID `0648F100CEF895D5`). The isolated installer suite passed 15 / 0 / 1 (the blocked item, a restart on a private window station, was later covered on WinSta0): fresh install, 0.2.5 → 0.2.6 upgrade, downgrade refusal, uninstall preservation, and real-user non-interference. The live post-publication WinSta0 updater end-to-end run passed for both selected channels. Still open: clean-machine installation (including clean-machine `.adicht` import) and Authenticode signing; bad-signature rejection and network-fallback are unit-tested, not run live. Earlier releases established the update path: the published-release 0.1.0 update, signature-rejection, overwrite-install, and uninstall-preservation run passed end-to-end on 2026-12-09.
 
 | Area | Status |
 |---|---|
-| Windows x64 NSIS installer, current-user install, WebView2 online bootstrapper | Clean signed 0.2.6 build verified; isolated installer/upgrade/uninstall preservation passed; clean-machine verification pending |
+| Windows x64 NSIS installer, current-user install, WebView2 online bootstrapper | Signed 0.2.7 build passed minisign and payload GUI run; isolated install/upgrade/uninstall passed on 0.2.6 (not re-run on clean accounts for 0.2.7); clean-machine verification pending |
 | Startup check and manual checks from About or Settings > Updates | Implemented; exercised in the 0.1.0 published-release E2E run |
 | Dual update channel (GitHub + Gitee; auto / Gitee / GitHub) | Implemented in 0.2.6; live post-publication download verified on both channels (WinSta0) |
-| Update signature verification | Independent minisign verification of the 0.2.6 build passed; bad-signature rejection verified on 0.1.0 (2026-12-09) |
-| Download, install over the current version, relaunch | Isolated installer/upgrade/uninstall preservation passed; live post-publication updater E2E verified on both channels (WinSta0) |
+| Update signature verification | Independent minisign verification of the 0.2.7 and 0.2.6 builds passed; bad-signature rejection verified on 0.1.0 (2026-12-09) |
+| Download, install over the current version, relaunch | Verified on 0.2.6 (isolated install/upgrade/uninstall plus live updater E2E on both channels, WinSta0); 0.2.7 installer update E2E pending |
 | NSIS downgrade refusal | Fixed and verified in 0.2.6 |
 | Bundled ADI SDK for LabChart `.adicht` | License-cleared, hash-matched copy bundled with its vendor notice; clean-machine end-to-end testing still pending |
 | Settings, projects, and annotation preservation | Isolated installer/upgrade/uninstall preservation passed for 0.2.6; a clean-machine run remains pending |
@@ -112,7 +112,7 @@ Windows and TRUE check two different things. A warning from one does not mean th
 
 Key points:
 
-- TRUE 0.2.6 is not Authenticode-signed; a commercial code-signing certificate is outside its release scope. Windows may therefore show **Unknown publisher** or **Windows protected your PC**.
+- TRUE is not Authenticode-signed; a commercial code-signing certificate is outside its release scope. Windows may therefore show **Unknown publisher** or **Windows protected your PC**.
 - The updater signature check is implemented and separate. An unsigned Windows installer does not remove the updater-signature check.
 - The updater signature does not give Windows a publisher identity, and it does not remove SmartScreen warnings. SmartScreen and the updater signature solve different problems.
 - Manual installer downloads are not checked by the in-app updater. Download only from an official release page (GitHub or Gitee), and compare the published SHA-256 checksum. A checksum detects a corrupted download; it is not a publisher identity check.
