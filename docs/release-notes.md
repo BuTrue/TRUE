@@ -1,5 +1,26 @@
 # Release notes
 
+## TRUE 0.2.8 — Published (2026-12-25)
+
+**Status: published (25 December 2026).** TRUE 0.2.8 is available on the [GitHub release page](https://github.com/BuTrue/TRUE/releases/tag/v0.2.8) and the [Gitee release page](https://gitee.com/MeRanSeTi/TRUE/releases/tag/v0.2.8). Installer, minisign signature, update manifests, and checksums are uploaded to both channels.
+
+### Fixed
+
+- **No more autosave-draft prompt over saved `.sl` annotations:** opening a previously annotated recording (for example `cih-7day.adicht` with a sibling `cih-7day.sl` and a leftover `cih-7day.hmu`) loaded the waveform and colored it from `.sl`, then still popped up **发现自动保存草稿** for the old `.hmu` draft — and clicking **恢复** took a long time. Now, whenever the saved project (`.sl`) exists for the recording, TRUE uses `.sl` directly and does **not** show the draft recovery prompt. Existing `.hmu` files are left untouched (never deleted), and a pure draft with **no** `.sl` project still prompts for recovery as before.
+
+### Improved
+
+- **Consistent open-and-color behavior:** opening previously annotated data shows the waveform and automatically colors it from the corresponding `.sl`. For multi-channel files opened manually, channels with existing annotations restore their historical annotations while channels never analyzed stay unannotated.
+
+### Validation
+
+- **Passed for 0.2.8:** Rust `cargo test -p truehrv-tauri --lib` (single-threaded) **948 passed / 0 failed / 10 ignored**; `tsc --noEmit` clean; frontend suite **6168 passed / 0 failed / 1 skipped** (6169 total, includes the new autosave-recovery suppression contract test). Signed NSIS installer built via Tauri CLI `--features custom-protocol` (21,264,313 bytes, SHA-256 `f0f32cce184730f6f9ed598ddfe0b68aa6d8531dd1b6862ecfcf9200b48a7d81`) and verified with independent minisign verification (key ID `0648F100CEF895D5`, `version:0.2.8`).
+- **Paired real-GUI A/B run on the final signed installer payload vs the installed 0.2.7 binary** (zero page-JS hooks; isolated `TRUEHRV_HOME` / WebView2 profile; fresh per-run test folder on another drive holding `cih-7day.adicht` plus `cih-7day.sl` (921 annotations, backdated 1 hour) and `cih-7day.hmu` (mtime now, strictly newer than `.sl`); native Open Recording dialog, then manual role dialog EEG #0 / EMG #1):
+  - **Released 0.2.7 control:** reproduced the user bug — after the waveform loaded and colored from `.sl` (**921** annotations), the **发现自动保存草稿** dialog appeared with `...\cih-7day.hmu`, `项目最后保存于 ...` and `恢复会载入草稿中的标签与标注；忽略会删除草稿且不可撤销。` (screenshot archived).
+  - **TRUE 0.2.8 installer payload:** restored **921** `.sl` annotations with waveform coloring, **no** 发现自动保存草稿 dialog at any point (including a post-load watch window), `cih-7day.hmu` still present on disk, `.sl` SHA-256 unchanged.
+  - Original data-root files (`G:\DATA\NXJ\原始文件` `.sl` / `.hmu`) hashes unchanged across all runs (`protectedGDataUnchanged = true`). Backend `project_autosave_probe` returned `projectExists: true, verdict: "newer"` in both runs, confirming the change is in frontend prompt suppression rather than hiding draft detection.
+- **Not run for 0.2.8:** clean-machine install, clean-account isolated install/upgrade/uninstall suite, installer-restart update E2E, and Authenticode signing. Post-publication live update checks and local overwrite-install results are recorded below after they are actually run.
+
 ## TRUE 0.2.7 — Published (2026-12-25)
 
 **Status: published (25 December 2026).** TRUE 0.2.7 is available on the [GitHub release page](https://github.com/BuTrue/TRUE/releases/tag/v0.2.7) and the [Gitee release page](https://gitee.com/MeRanSeTi/TRUE/releases/tag/v0.2.7). Installer, minisign signature, update manifests, and checksums are uploaded to both channels.

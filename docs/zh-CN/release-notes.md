@@ -2,6 +2,27 @@
 
 > English: [Release notes](../release-notes.md)
 
+## TRUE 0.2.8 — 已发布（2026-12-25）
+
+**状态：已于 2026 年 12 月 25 日发布。** TRUE 0.2.8 已上线 [GitHub 发布页](https://github.com/BuTrue/TRUE/releases/tag/v0.2.8) 与 [Gitee 发布页](https://gitee.com/MeRanSeTi/TRUE/releases/tag/v0.2.8)，安装程序、minisign 签名、更新清单与校验和同步上传两个通道。
+
+### 修复
+
+- **不再在已保存的 `.sl` 之上弹出自动保存草稿恢复框**：此前打开已标注记录（例如目录里有 `cih-7day.sl` 也留有旧的 `cih-7day.hmu` 的 `cih-7day.adicht`）时，软件已经加载波形并按 `.sl` 自动上色，却仍反复弹出「发现自动保存草稿」，点「恢复」还要等很久。现在只要对应的 `.sl` 项目文件存在，就直接采用 `.sl` 标注，不再弹出草稿恢复提示；原有 `.hmu` 文件保持原样（不会被删除），没有 `.sl` 的纯草稿仍照常提示恢复。
+
+### 改进
+
+- **打开即上色保持一致**：打开以前标注过的数据后照常显示波形并自动按对应 `.sl` 上色；多通道文件手动打开时，已标注过的通道恢复历史标注，未分析过的通道保持未标注状态。
+
+### 验证情况
+
+- **0.2.8 已通过：** Rust `cargo test -p truehrv-tauri --lib`（单线程）**948 通过 / 0 失败 / 10 忽略**；`tsc --noEmit` 无错误；前端测试 **6168 通过 / 0 失败 / 1 跳过**（共 6169 项，含新增草稿恢复抑制契约测试）。用 Tauri CLI `--features custom-protocol` 打出签名 NSIS 安装包（21,264,313 字节，SHA-256 `f0f32cce184730f6f9ed598ddfe0b68aa6d8531dd1b6862ecfcf9200b48a7d81`），独立 minisign 验签通过（密钥 ID `0648F100CEF895D5`，`version:0.2.8`）。
+- **最终签名安装包负载 vs 已安装 0.2.7 的真实 GUI 成对 A/B 对照**（零页面 JS 注入、隔离 `TRUEHRV_HOME` 与 WebView2 目录、每次全新测试目录存放 `cih-7day.adicht`、回拨 1 小时的 `cih-7day.sl`（921 段标注）与修改时间为当前的更新 `cih-7day.hmu`；原生「打开记录」对话框 → 手动角色框选 EEG #0 / EMG #1）：
+  - **已发布 0.2.7 对照：** 复现用户遇到的缺陷——波形加载并按 `.sl` 上色（**921** 段）后弹出「发现自动保存草稿」，正文含 `...\cih-7day.hmu`、`项目最后保存于 ...` 和「恢复会载入草稿中的标签与标注；忽略会删除草稿且不可撤销。」（截图已归档）。
+  - **0.2.8 安装包负载：** 恢复 **921** 段 `.sl` 标注并正常上色，全程（含加载后观察窗口）**未出现**「发现自动保存草稿」；磁盘上 `cih-7day.hmu` 仍在，`.sl` SHA-256 未变。
+  - 原始数据根（`G:\DATA\NXJ\原始文件`）的 `.sl` / `.hmu` 哈希全程零变化（`protectedGDataUnchanged = true`）。两次运行后端 `project_autosave_probe` 均返回 `projectExists: true, verdict: "newer"`，证明改动是在前端抑制多余提示，而非屏蔽草稿探测。
+- **0.2.8 未执行：** 干净机器安装、干净账号隔离安装/升级/卸载套件、安装后重启升级端到端、Authenticode 签名。发布后线上更新检查与本机覆盖安装的实测结果在真实运行后补充到下文。
+
 ## TRUE 0.2.7 — 已发布（2026-12-25）
 
 **状态：已于 2026 年 12 月 25 日发布。** TRUE 0.2.7 已上线 [GitHub 发布页](https://github.com/BuTrue/TRUE/releases/tag/v0.2.7) 与 [Gitee 发布页](https://gitee.com/MeRanSeTi/TRUE/releases/tag/v0.2.7)，安装程序、minisign 签名、更新清单与校验和同步上传两个通道。
