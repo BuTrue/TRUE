@@ -2,9 +2,9 @@
 
 > English: [Release notes](../release-notes.md)
 
-## TRUE 0.2.9 — 发布前验证（2026-12-26）
+## TRUE 0.2.9 — 已发布（2026-12-26）
 
-**状态：发布候选验证已通过（2026 年 12 月 26 日）。** 发布地址：[GitHub v0.2.9](https://github.com/BuTrue/TRUE/releases/tag/v0.2.9) 与 [Gitee v0.2.9](https://gitee.com/MeRanSeTi/TRUE/releases/tag/v0.2.9)。发布后的线上实测结果在真实运行后补充到下文。
+**状态：已于 2026 年 12 月 26 日在 GitHub 与 Gitee 双官方通道发布。** 发布地址：[GitHub v0.2.9](https://github.com/BuTrue/TRUE/releases/tag/v0.2.9) 与 [Gitee v0.2.9](https://gitee.com/MeRanSeTi/TRUE/releases/tag/v0.2.9)。发布后的线上实测结果见下文。
 
 ### 饮水模型升级
 
@@ -28,6 +28,13 @@
   - 同进程内模型热切换（新 128 维模型 ↔ 旧 15 维 `lick_model`，4 次切换）全部成功，重复切换结果完全一致。
   - 真机 UI 纯手动标注验证：不点 `water_analyze` 直接手动加峰后，四个页签提示全部消失、舔水次数与后端会话报告一致，富指标 ILI 等于会话峰时间间隔（吸附后 200.5 ms 与计算值 200.5 ms 完全一致）；绕过包装器的原始 IPC 写入经 2 s 轮询更新；真实工具栏「编辑峰」+ 键盘 `a` 加峰在 0.2 s 内经事件通知立即更新；写入 `.sl` 项目标注结构后不点一键分析即出统计；删光当前查看通道的峰后通道切换条剔除该空通道并切到剩余有峰通道、不残留旧计数；一键分析后再手动加 3 个峰，计数从 1101 更新到 1104（界面显示 `1,104`）。
 - **0.2.9 未执行：** 干净机器安装、干净账号隔离安装/升级/卸载套件、安装后重启升级端到端、Authenticode 签名。仓库根目录的 `tests/results-responsiveness.test.mjs` 在未改动的 `HEAD` 上本就有 2 项与饮水无关的失败（旧锚点 `liveReport` 与睡眠/呼吸渲染计数 / `useId` 断言），未被任何 `package.json`/CI 门禁引用，本次保持原样未改。
+
+### 发布后线上实测补充（2026-12-26）
+
+- 分别从 `https://github.com/BuTrue/TRUE/releases/latest/download/latest.json` 与 Gitee `update` 分支（`https://gitee.com/MeRanSeTi/TRUE/raw/update/latest.json`）拉取的 `latest.json` 均为 `0.2.9`，下载地址指向各自官方通道的 `v0.2.9` 固定标签。
+- 从 GitHub 与 Gitee 的 `v0.2.9` 标签地址重新下载安装包与 `.sig`：与本地已签名文件逐字节一致（21,521,695 字节，SHA-256 `eeb9e6304a66d94a76d742d0976cc977e4d3252299211a5bacd2e3474b723a8a`），独立 minisign 验签均通过（密钥 ID `0648F100CEF895D5`，可信注释含 `version:0.2.9`）。
+- 用**线上已发布** `v0.2.8` 安装包（minisign 验签通过，密钥 ID `0648F100CEF895D5`）解包在隔离配置目录启动 0.2.8 客户端联网检查更新（隔离 `TRUEHRV_HOME` 与 WebView2 配置目录，不碰用户安装目录）：GitHub 与 Gitee 检查中 `update_check_channel` 均返回版本 `0.2.9` 与完整更新正文（595 字符，以 `【饮水模型升级】\n• 默认饮水模型升级为新一代单架构 LightGBM 模型「L` 开头），更新浮层分别显示「发现新版本 0.2.9（GitHub 源）」「发现新版本 0.2.9（Gitee 国内源）」以及「下载并安装」和 `饮水模型升级` 卡片标题。该隔离 0.2.8 实例最终经 `WM_CLOSE` 干净退出（未强杀）。（下拉选择器细节如实说明：浮层测试中选择「国内 Gitee」的选择器匹配到了菜单项 `自动（国内 Gitee 优先）`（`sel = ok:auto`），该自动检查实际选中了 Gitee 通道——浮层显示「发现新版本 0.2.9（Gitee 国内源）」，且 `update_check_channel` 返回 Gitee 下载地址 `https://gitee.com/MeRanSeTi/TRUE/releases/download/v0.2.9/TRUE_0.2.9_x64-setup.exe`，端到端独立证明 Gitee 源可用。）
+- **本机真实覆盖安装：** 本次**有意跳过**对本机已安装实例的覆盖安装——测试时用户自己的 TRUE 0.2.8 主窗口（PID 40000）正处于打开运行状态，全程未向其发送 `WM_CLOSE`、未代点任何对话框、未强杀，完全保持原样。本机可通过软件内置更新器（`设置 > 更新` 或更新按钮；上文线上实测已证明 0.2.8 在两个通道均能检测到 0.2.9）或直接关闭软件后运行 0.2.9 安装包完成升级。干净机器安装、干净账号隔离安装/升级/卸载套件、安装后重启升级端到端与 Authenticode 签名仍如上所述未执行。
 
 ## TRUE 0.2.8 — 已发布（2026-12-25）
 

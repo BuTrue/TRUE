@@ -1,8 +1,8 @@
 # Release notes
 
-## TRUE 0.2.9 — Pre-release validation (2026-12-26)
+## TRUE 0.2.9 — Published (2026-12-26)
 
-**Status: release candidate validated (26 December 2026).** Publication links: [GitHub v0.2.9](https://github.com/BuTrue/TRUE/releases/tag/v0.2.9) and [Gitee v0.2.9](https://gitee.com/MeRanSeTi/TRUE/releases/tag/v0.2.9). Post-publication live verification results are appended below once they are actually run.
+**Status: published on both official channels (26 December 2026).** Release links: [GitHub v0.2.9](https://github.com/BuTrue/TRUE/releases/tag/v0.2.9) and [Gitee v0.2.9](https://gitee.com/MeRanSeTi/TRUE/releases/tag/v0.2.9). Post-publication live verification results are recorded below.
 
 ### Lick (water) model
 
@@ -26,6 +26,13 @@
   - In-process model hot-switch (new 128-feature model ↔ legacy 15-feature `lick_model`, 4 switches) succeeded on every step with identical results on repeated switches.
   - Manual-only stats on real UI: adding peaks without `water_analyze` removed all four tabs' prompts, matched backend session counts, and produced ILI values computed from the exact session peak times (e.g. 200.5 ms ILI from 200 ms-spaced annotated positions after snap); raw-IPC edits updated via 2 s polling, real toolbar `编辑峰` + keyboard `a` gesture updated in <0.2 s via event notification, `.sl` annotation apply populated stats without one-click analysis, clearing a channel's peaks pruned it from the switch bar and switched stats to the remaining annotated channel without stale counts, and adding 3 manual peaks after one-click analysis moved counts 1101 → 1104 (`1,104` in the UI).
 - **Not run for 0.2.9:** clean-machine install, clean-account isolated install/upgrade/uninstall suite, installer-restart update E2E, and Authenticode signing. The root repository test `tests/results-responsiveness.test.mjs` has 2 pre-existing failures on clean `HEAD` unrelated to lick (stale anchor `liveReport` and sleep/respi render-count / `useId` assertions); it is not wired into any `package.json`/CI gate and was left unmodified.
+
+### Post-publication live verification (2026-12-26)
+
+- `latest.json` fetched from both `https://github.com/BuTrue/TRUE/releases/latest/download/latest.json` and Gitee's `update` branch (`https://gitee.com/MeRanSeTi/TRUE/raw/update/latest.json`) reports `0.2.9` with channel-correct `v0.2.9` tag-pinned URLs.
+- Tag-pinned `TRUE_0.2.9_x64-setup.exe` (21,521,695 bytes, SHA-256 `eeb9e6304a66d94a76d742d0976cc977e4d3252299211a5bacd2e3474b723a8a`) and `.sig` were downloaded again from both GitHub (`v0.2.9`) and Gitee (`v0.2.9`): both match the local signed artifacts byte-for-byte and pass independent minisign verification (key ID `0648F100CEF895D5`, trusted comment `version:0.2.9`).
+- An isolated client unpacked from the **published** `v0.2.8` installer (minisign verified, key ID `0648F100CEF895D5`; isolated `TRUEHRV_HOME` and WebView2 profile, user installation untouched) checked for updates over the network: both GitHub and Gitee checks reported version `0.2.9` from `update_check_channel` with the full release notes body (595 characters, starting `【饮水模型升级】\n• 默认饮水模型升级为新一代单架构 LightGBM 模型「L`), and the update popover showed `发现新版本 0.2.9（GitHub 源）` / `发现新版本 0.2.9（Gitee 国内源）` with `下载并安装` and the `饮水模型升级` card heading. The isolated 0.2.8 client exited cleanly on `WM_CLOSE` (no force-kill). (Selector transparency: the popover Gitee-label selector matched the `自动（国内 Gitee 优先）` menu item (`sel = ok:auto`), and that auto check selected the Gitee channel — the popover displayed `发现新版本 0.2.9（Gitee 国内源）` and `update_check_channel` returned the Gitee URL `https://gitee.com/MeRanSeTi/TRUE/releases/download/v0.2.9/TRUE_0.2.9_x64-setup.exe`, independently confirming Gitee serving end-to-end.)
+- **Local in-place overwrite install on this machine:** deliberately skipped because the user's own installed TRUE 0.2.8 session (PID 40000) was actively running with its window open and was left completely undisturbed (no `WM_CLOSE`, no dialog clicks, no force-kill). On this machine the app can update through its built-in updater (`Settings > Updates` / update button, which the live 0.2.8 check above verified finds 0.2.9 on both channels) or by running the downloaded 0.2.9 installer after closing the app. Clean-machine install, clean-account isolated install/upgrade/uninstall suite, installer-restart update E2E, and Authenticode signing remain unrun as stated above.
 
 ## TRUE 0.2.8 — Published (2026-12-25)
 
