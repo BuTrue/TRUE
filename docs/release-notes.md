@@ -1,8 +1,8 @@
 # Release notes
 
-## TRUE 0.2.10 — Release candidate validated (2026-12-27)
+## TRUE 0.2.10 — Published (2026-12-27)
 
-**Status: release candidate validated (27 December 2026).** Publication links: [GitHub v0.2.10](https://github.com/BuTrue/TRUE/releases/tag/v0.2.10) and [Gitee v0.2.10](https://gitee.com/MeRanSeTi/TRUE/releases/tag/v0.2.10). Post-publication live verification results are appended below once they are actually run.
+**Status: published on both channels (27 December 2026).** Publication links: [GitHub v0.2.10](https://github.com/BuTrue/TRUE/releases/tag/v0.2.10) and [Gitee v0.2.10](https://gitee.com/MeRanSeTi/TRUE/releases/tag/v0.2.10). Post-publication live verification results are appended below once they are actually run.
 
 ### Lick (water) model library
 
@@ -22,6 +22,12 @@
 - **Blind B with the selectable DL models (same payload):** SplineFTTransformer-64维-3层-128维-旧23 F1 = 0.986486, SplineMLP-256-128-64-128维-旧23 F1 = 0.986486.
 - **All 7 held-out new sources, default model, end-to-end:** **F1 = 0.98681** (TP 12943 / FP 157 / FN 189); prob(>=0.95) F1 = 0.98681.
 - **Not run for 0.2.10:** clean-machine install, clean-account isolated install/upgrade/uninstall suite, installer-restart update E2E, Authenticode signing, and the cross-sampling-rate sweep (feature extraction code unchanged since 0.2.9).
+
+### Post-publication live verification (2026-12-27)
+
+- Both channels serve `latest.json` version 0.2.10 with tag-pinned v0.2.10 download URLs; the installer and `.sig` downloaded from GitHub and from Gitee hash-match the local signed build and pass independent minisign verification (key ID `0648F100CEF895D5`, `version:0.2.10`).
+- A real published 0.2.9 client (extracted from the published v0.2.9 installer, isolated home and WebView2 profile) detected 0.2.10 on both the GitHub and the Gitee channel: the update popover shows the new version with its download entry, and `update_check_channel` returns the full 0.2.10 notes body. The isolated instance was closed cleanly via WM_CLOSE.
+- Live verification summary: 8/8 checks passed.
 
 ## TRUE 0.2.9 — Published (2026-12-26)
 

@@ -2,9 +2,9 @@
 
 > English: [Release notes](../release-notes.md)
 
-## TRUE 0.2.10 — 发布候选验证通过（2026-12-27）
+## TRUE 0.2.10 — 已发布（2026-12-27）
 
-**状态：发布候选已于 2026 年 12 月 27 日验证通过。** 发布地址：[GitHub v0.2.10](https://github.com/BuTrue/TRUE/releases/tag/v0.2.10) 与 [Gitee v0.2.10](https://gitee.com/MeRanSeTi/TRUE/releases/tag/v0.2.10)。发布后的线上实测结果在实际运行后补充到下文。
+**状态：已于 2026 年 12 月 27 日在双通道发布。** 发布地址：[GitHub v0.2.10](https://github.com/BuTrue/TRUE/releases/tag/v0.2.10) 与 [Gitee v0.2.10](https://gitee.com/MeRanSeTi/TRUE/releases/tag/v0.2.10)。发布后的线上实测结果在实际运行后补充到下文。
 
 ### 饮水模型库
 
@@ -24,6 +24,12 @@
 - **可选深度学习模型在同一负载上的 Blind B：** SplineFTTransformer-64维-3层-128维-旧23 F1 = 0.986486，SplineMLP-256-128-64-128维-旧23 F1 = 0.986486。
 - **全部 7 个留出新源、默认模型、端到端：** **F1 = 0.986810**（TP 12943 / FP 157 / FN 189）；prob(≥0.95) F1 = 0.98681。
 - **0.2.10 未运行的项目：** 干净机器安装、干净账号隔离安装/升级/卸载套件、安装程序重启更新端到端、Authenticode 签名，以及跨采样率扫描（特征提取代码自 0.2.9 起未变）。
+
+### 发布后线上实测（2026-12-27）
+
+- 双通道的 `latest.json` 均报告版本 0.2.10，下载 URL 指向 v0.2.10 tag；从 GitHub 与 Gitee 下载的安装包及 `.sig` 与本地签名构建哈希完全一致，并通过独立 minisign 校验（密钥 ID `0648F100CEF895D5`，`version:0.2.10`）。
+- 真实的线上 0.2.9 旧客户端（从已发布的 v0.2.9 安装包解包，使用隔离 home 与 WebView2 Profile）在 GitHub 与 Gitee 双通道均检测到 0.2.10：更新浮层显示新版本及下载入口，`update_check_channel` 返回完整的 0.2.10 更新正文。该隔离实例已通过 WM_CLOSE 干净退出。
+- 线上实测汇总：8/8 项全部通过。
 
 ## TRUE 0.2.9 — 已发布（2026-12-26）
 
