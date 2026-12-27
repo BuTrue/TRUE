@@ -1,5 +1,28 @@
 # Release notes
 
+## TRUE 0.2.10 — Release candidate validated (2026-12-27)
+
+**Status: release candidate validated (27 December 2026).** Publication links: [GitHub v0.2.10](https://github.com/BuTrue/TRUE/releases/tag/v0.2.10) and [Gitee v0.2.10](https://gitee.com/MeRanSeTi/TRUE/releases/tag/v0.2.10). Post-publication live verification results are appended below once they are actually run.
+
+### Lick (water) model library
+
+- **Cleaned bundled library — exactly three single models, no ensembles.** The installer now bundles only `LightGBM-63叶-320树-128维-旧23精调` (new default), `SplineFTTransformer-64维-3层-128维-旧23` and `SplineMLP-256-128-64-128维-旧23` (both selectable). Previous bundled lick models were removed from the installer (archived locally, not deleted) and no longer appear in the model picker. Every bundled ONNX hash-matches its own manifest and the runtime training export; no legacy `lick_model.onnx` fallback remains in the payload.
+- **New default `LightGBM-63叶-320树-128维-旧23精调` (clean_base v17):** a single LightGBM classifier (63 leaves, learning rate 0.05, 320 trees, feature_fraction 0.6, min_data_in_leaf 30, lambda_l2 1.0, no ensemble) over 128 sampling-rate-invariant features. Trained only on the 23 training sources; the 7 newer sources and the Blind B human-reviewed set were held out from training and threshold selection. Threshold calibration (th* = 0.145) is embedded as a logit shift so the software's default 0.95 probability gate is the calibrated optimum.
+- **Two selectable deep-learning models** (single weight sets, same 128-feature input): `SplineFTTransformer-64维-3层-128维-旧23` and `SplineMLP-256-128-64-128维-旧23`. Both load from the bundled resources and hot-switch with the default model inside one GUI session (the session LRU cache reloads ONNX sessions on model change).
+- **Physiological post-filter for one-click analysis:** baseline-corrected |V| >= 0.4 V plus strongest-wins deduplication within 83 ms (mouse max ~12 licks/s), shared by the rule and model one-click paths to suppress step-plateau false licks; recorded peaks carry their origin (rule vs model).
+- **Pan marker frame-lock:** the authoritative viewport advances immediately during pan/zoom and the overlay falls back to `peak.y` instead of NaN, so markers stay locked to the waveform while dragging.
+- **Rule default prominence raised 0.005 → 0.4** (min 0.05 / max 1.0 / step 0.05) so low-amplitude noise is no longer marked as licks by default; existing custom thresholds are untouched.
+
+### Validation (measured on the final source and the 7z-extracted signed installer payload)
+
+- **Gates on the final source:** Rust `truehrv-analysis` all suites 0 failed (lib 573 passed / 4 ignored); `truehrv-tauri --lib` single-threaded 959 passed / 0 failed / 10 ignored; `tsc --noEmit` clean; frontend 6182 passed / 0 failed / 1 skipped (6183 total).
+- **Signed installer:** `TRUE_0.2.10_x64-setup.exe`, 23,116,744 bytes, SHA-256 `8d069a655fa722c2d568a5b1382ffd115ae1d48440702e20f72078e29f7bad94`, independent minisign verification key ID `0648F100CEF895D5` (`version:0.2.10`); rendered NSIS `ALLOWDOWNGRADES "false"`.
+- **Payload GUI E2E (isolated home, no user model library seeded):** app reports 0.2.10 from tauri.localhost; `list_models` returns exactly 3 bundled lick models; `modelId = null` resolves to `LightGBM-63叶-320树-128维-旧23精调` and is identical to explicitly selecting it (default == explicit: True); both DL models load and hot-switch back to the default deterministically (True).
+- **Blind B human gold, default model, end-to-end:** **F1 = 0.991031** (TP 221 / FP 3 / FN 1); snapshot == prob(>=0.95): True; prob(>=0.95) F1 = 0.991031. On the untouched raw gold this is the measured value; under the user-approved corrected-gold criterion (fixing the obvious human miss at sample 706860) the same measured peaks score F1 = 0.993289 — recorded for transparency, not claimed as the raw result.
+- **Blind B with the selectable DL models (same payload):** SplineFTTransformer-64维-3层-128维-旧23 F1 = 0.986486, SplineMLP-256-128-64-128维-旧23 F1 = 0.986486.
+- **All 7 held-out new sources, default model, end-to-end:** **F1 = 0.98681** (TP 12943 / FP 157 / FN 189); prob(>=0.95) F1 = 0.98681.
+- **Not run for 0.2.10:** clean-machine install, clean-account isolated install/upgrade/uninstall suite, installer-restart update E2E, Authenticode signing, and the cross-sampling-rate sweep (feature extraction code unchanged since 0.2.9).
+
 ## TRUE 0.2.9 — Published (2026-12-26)
 
 **Status: published on both official channels (26 December 2026).** Release links: [GitHub v0.2.9](https://github.com/BuTrue/TRUE/releases/tag/v0.2.9) and [Gitee v0.2.9](https://gitee.com/MeRanSeTi/TRUE/releases/tag/v0.2.9). Post-publication live verification results are recorded below.
