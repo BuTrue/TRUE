@@ -1,5 +1,38 @@
 # Release notes
 
+## TRUE 0.2.12 — Published (2026-12-30)
+
+**Status: published on both channels (30 December 2026).** Publication links: [GitHub v0.2.12](https://github.com/BuTrue/TRUE/releases/tag/v0.2.12) and [Gitee v0.2.12](https://gitee.com/MeRanSeTi/TRUE/releases/tag/v0.2.12).
+
+### Fixed
+
+- **First Ctrl+S after water annotation failed with `文件无法打开，可能已损坏或被占用` and only succeeded on a second press:** a freshly written temporary file was briefly held open by local security/indexing/cloud-sync software before its atomic rename (Windows error 32, sharing violation). Atomic writes now retry transient lock errors (OS error 5/32/33) with bounded backoff before failing, and save errors report the real OS reason and target path instead of the generic `文件损坏/被占用` message.
+- **Leftover `.sl.tmp-…` / `.hmu.tmp-…` files in experiment folders:** when a failed rename also failed to delete the temporary file once, cleanup gave up and leaked the full temporary file. Cleanup now retries after external readers release the file, and transient-lock retries cover both `.sl` saves and `.hmu` autosaves.
+- **Ctrl+S reported success but `xxx.sl` did not appear next to the source recording:** remembered `.sl` save targets (and multi-file project saves) could map every open recording onto one `.sl` path, so Ctrl+S overwrote another recording's `.sl`. Save targets are now validated to share the source's directory, stem (or `-local`), and channel suffix (`-chN`); invalid remembered mappings self-heal on read and ignored mappings are replaced by `<stem>.sl` (`<stem>-ch2.sl` for channel 2, and so on).
+- **Ctrl+S after water peak annotation saved other open files or mixed channels into `xxx.sl`:** a sidecar save now writes a single-source snapshot containing only the active source and its current analysis channel's peaks; saving `<stem>-ch2.sl` no longer overwrites `<stem>.sl`.
+- **Opening `xxx.sl` restored a different recording than its filename:** `.sl` files whose internal active tab or tab list pointed at another recording now select the tab matching the `.sl` file's stem (and `-chN` channel hint) before falling back to the stored active tab.
+- **Merely opening a water recording generated `.hmu` drafts and `.tmp-` files every 15 s without any edits:** restored peak IDs were renumbered internally, and empty lick shells (`{path, peaks: [], analysisChannel: 0}`) counted as annotation content, producing a permanent false-dirty baseline mismatch. Autosave comparison now ignores internal peak IDs and sorts peaks by sample, lick emptiness requires real peaks, autosave and manual saves run through one serialized write queue, failed autosaves back off instead of retrying every 15 s, and autosave never runs while project restore or busy loading is in progress.
+
+### Improved
+
+- **Faster pre-save header check on legacy sealed projects:** checking whether an existing `.sl`/`.hmu` is an old encrypted container now reads only the 8-byte header (with transient-lock retry) instead of reading the whole file.
+
+### Validation (measured on the final source, the signed installer payload, and the published release)
+
+- **Gates on the final source:** TypeScript `tsc --noEmit` clean (exit 0); Rust `truehrv-project` all targets 7 + 6 + 15 + 1 passed / 0 failed (including new Windows transient-lock rename retry and temp cleanup retry tests); `truehrv-tauri --lib` single-threaded 971 passed / 0 failed / 10 ignored (project-file suite 64/64, including transient read-lock retry without quarantine and header-only sealed check); frontend node test suite 6323 passed / 0 failed / 1 skipped (6324 total).
+- **Signed installer:** `TRUE_0.2.12_x64-setup.exe`, 23,117,981 bytes, SHA-256 `55795c8f06ab5b99efa896fb43a846a671a2b31d113a90859dac30548fadd63e`, independent minisign verification key ID `0648F100CEF895D5` (`version:0.2.12`); preflight 19/19 passed.
+- **Hotfix-specific real-GUI E2E on the 7z-extracted installer payload (isolated copies of the user's water experiment folder):** 24/24 checks passed — first Ctrl+S after annotation succeeds and creates `<stem>.sl` with only that source; poisoned localStorage save targets ignored; repeated Ctrl+S clean; second channel writes `<stem>-ch2.sl` without touching `<stem>.sl`; idle >60 s autosave window creates zero `.hmu` and zero `.tmp-*`; cross-polluted `.sl` restores the stem-matched source and its peaks.
+- **Payload GUI E2E on the extracted installer:** 12/12 checks passed (minisign + payload hash match, bundled three-model lick library integrity, `app_info` 0.2.12, Blind B prefill with bundled default model F1 = 0.991031).
+- **Full real-GUI E2E matrix on the final extracted payload:** sections 11/11 all OK (water editing/lag/Save As/channel `.sl` isolation, ECG, respiration stats copy, sleep, menus/dialogs, plotting and source-data baseline checks).
+- **Plotting real-GUI E2E on the final payload:** 15/15 checks passed.
+- **Not run for 0.2.12:** clean-machine install, clean-account isolated install/upgrade/uninstall suite, installer-restart update E2E, Authenticode signing. Upgrade from 0.2.11 to 0.2.12 is verified at the metadata, signature, download and update-detection level (`update_check_channel` and update UI on a published 0.2.11 client).
+
+### Post-publication live verification (30 December 2026)
+
+- Both channels serve `latest.json` version 0.2.12 with tag-pinned `v0.2.12` download URLs; the installer and `.sig` downloaded from GitHub and from Gitee hash-match the local signed build (SHA-256 `55795c8f06ab5b99efa896fb43a846a671a2b31d113a90859dac30548fadd63e`) and pass independent minisign verification (key ID `0648F100CEF895D5`, `version:0.2.12`).
+- A real published 0.2.11 client (extracted from the published `v0.2.11` installer, isolated home and WebView2 profile) detected 0.2.12 on both GitHub and Gitee channels: the update card / update popover shows 0.2.12 with its release notes and download action, and `update_check_channel` returns the full 0.2.12 notes body (`version: 0.2.12`). The 7z-extracted 0.2.12 payload queried against live metadata reports `已是最新版本` on both channels. All isolated instances were closed cleanly via WM_CLOSE.
+- Live verification summary: 12/12 checks passed.
+
 ## TRUE 0.2.10 — Published (2026-12-27)
 
 **Status: published on both channels (27 December 2026).** Publication links: [GitHub v0.2.10](https://github.com/BuTrue/TRUE/releases/tag/v0.2.10) and [Gitee v0.2.10](https://gitee.com/MeRanSeTi/TRUE/releases/tag/v0.2.10). Post-publication live verification results are appended below once they are actually run.
